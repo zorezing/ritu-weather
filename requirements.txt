@@ -1,5 +1,6 @@
 # Phase 0-1 (MOS baseline)
 requests
+truststore  # OS trust store: fixes SSL failures behind antivirus HTTPS inspection on Windows
 pandas
 numpy
 scikit-learn

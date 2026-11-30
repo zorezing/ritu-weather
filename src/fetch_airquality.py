@@ -27,6 +27,15 @@ import pandas as pd
 import requests
 import yaml
 
+# See fetch_openmeteo.py: use the OS trust store when available so
+# antivirus SSL inspection on Windows laptops doesn't break fetches.
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "configs" / "delhi_ncr.yaml"
 OUT_DIR = ROOT / "data" / "airquality"
@@ -49,13 +58,13 @@ def fetch_point(point: dict, start: str, end: str) -> pd.DataFrame:
             "end_date": chunk_end.strftime("%Y-%m-%d"),
             "timezone": "Asia/Kolkata",
         }
-        for attempt in range(3):
+        for attempt in range(6):
             try:
                 r = requests.get(API, params=params, timeout=60)
                 r.raise_for_status()
                 break
             except requests.RequestException:
-                if attempt == 2:
+                if attempt == 5:
                     raise
                 time.sleep(5 * (attempt + 1))
         hourly = r.json()["hourly"]
@@ -75,8 +84,14 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for point in load_points():
-        df = fetch_point(point, args.start, args.end)
         path = out_dir / f"cams_{point['name']}.csv.gz"
+        if path.exists():
+            existing = pd.read_csv(path, usecols=["time"])
+            expected = ((pd.Timestamp(args.end) - pd.Timestamp(args.start)).days + 1) * 24
+            if len(existing) == expected:
+                print(f"skip {path.name}: already complete")
+                continue
+        df = fetch_point(point, args.start, args.end)
         df.to_csv(path, index=False, compression="gzip")
         print(f"{point['name']}: {len(df)} rows -> {path}")
 

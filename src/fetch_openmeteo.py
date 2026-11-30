@@ -32,6 +32,17 @@ import pandas as pd
 import requests
 import yaml
 
+# On Windows laptops with antivirus SSL inspection, requests' bundled
+# CA store rejects the intercepted chain ("self-signed certificate in
+# certificate chain"). If `truststore` is installed, use the OS trust
+# store instead (which trusts the AV root cert). No-op elsewhere.
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "configs" / "delhi_ncr.yaml"
 OUT_DIR = ROOT / "data" / "openmeteo"
@@ -74,7 +85,7 @@ def month_chunks(start: pd.Timestamp, end: pd.Timestamp):
         cur = chunk_end + pd.Timedelta(days=1)
 
 
-def get_json(url: str, params: dict, retries: int = 4) -> dict:
+def get_json(url: str, params: dict, retries: int = 8) -> dict:
     last_err: Exception | None = None
     for attempt in range(retries):
         try:
@@ -88,6 +99,24 @@ def get_json(url: str, params: dict, retries: int = 4) -> dict:
                   file=sys.stderr)
             time.sleep(wait)
     raise RuntimeError(f"Failed after {retries} retries: {url} {params}") from last_err
+
+
+def already_complete(path: Path, start: pd.Timestamp, end: pd.Timestamp) -> bool:
+    """True if `path` already holds every hour in [start, end].
+
+    Lets a crashed fetch resume: re-running skips finished points
+    instead of refetching the whole year.
+    """
+    if not path.exists():
+        return False
+    try:
+        times = pd.read_csv(path, usecols=["time"], parse_dates=["time"])["time"]
+    except Exception:  # noqa: BLE001 - unreadable file -> refetch
+        return False
+    expected = ((end - start).days + 1) * 24
+    return (len(times) == expected
+            and times.min() == start
+            and times.max() == end + pd.Timedelta(hours=23))
 
 
 def hourly_frame(payload: dict) -> pd.DataFrame:
@@ -156,15 +185,21 @@ def main() -> None:
           f"models={MODELS}, leads={[d * 24 for d in LEAD_DAYS]}h")
 
     for point in points:
-        prev = fetch_previous_runs(point, start, end)
         prev_path = out_dir / f"previous_runs_{point['name']}.csv.gz"
-        prev.to_csv(prev_path, index=False, compression="gzip")
-        print(f"wrote {prev_path} ({len(prev)} rows, {len(prev.columns)} cols)")
+        if already_complete(prev_path, start, end):
+            print(f"skip {prev_path.name}: already complete")
+        else:
+            prev = fetch_previous_runs(point, start, end)
+            prev.to_csv(prev_path, index=False, compression="gzip")
+            print(f"wrote {prev_path} ({len(prev)} rows, {len(prev.columns)} cols)")
 
-        arch = fetch_archive(point, start, end)
         arch_path = out_dir / f"archive_{point['name']}.csv.gz"
-        arch.to_csv(arch_path, index=False, compression="gzip")
-        print(f"wrote {arch_path} ({len(arch)} rows, {len(arch.columns)} cols)")
+        if already_complete(arch_path, start, end):
+            print(f"skip {arch_path.name}: already complete")
+        else:
+            arch = fetch_archive(point, start, end)
+            arch.to_csv(arch_path, index=False, compression="gzip")
+            print(f"wrote {arch_path} ({len(arch)} rows, {len(arch.columns)} cols)")
 
     print("Done. ERA5 archive = interim truth only; Gate 0 (IMD/CPCB truth) still open.")
 

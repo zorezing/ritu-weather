@@ -553,7 +553,7 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   (wrapper generated from the SHA-256-verified official zip and
   pinned with `distributionSha256Sum`), Compose BOM 2026.09.00.
 - **Environment differences from the task brief:** SDK is at
-  `D:dfiles` (not `%LOCALAPPDATA%\Android\Sdk`; that's what
+  `D:\adfiles` (not `%LOCALAPPDATA%\Android\Sdk`; that's what
   Android Studio is configured with). Android Studio's JBR is JDK 25,
   not 17; it builds fine, emitting Java 17 bytecode. Only platform 37.0
   is installed, but Compose BOM 2026.11.01 (Compose 1.13) needs

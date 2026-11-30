@@ -1,0 +1,64 @@
+# Ritu Weather — Delhi NCR Forecast
+
+A lightweight, free-data weather forecasting project for **Delhi NCR**:
+Delhi (Safdarjung/Palam), Gurugram, Noida, Ghaziabad, Faridabad, and Greater Noida.
+
+> Status: **planning / Phase 0**. No model is trained yet and no forecast
+> from this repo should be treated as an official warning. Official
+> forecasts and warnings come from IMD.
+
+## What this project will do
+
+- Produce +6 h / +12 h / +24 h / +48 h forecasts per NCR city for
+  temperature, humidity/dewpoint, wind, and precipitation probability/amount.
+- Add Delhi-specific derived products: heat index, fog risk, PM2.5/AQI,
+  and ventilation (dispersion) index.
+- Verify every model against IMD/CPCB observations — never against
+  reanalysis alone — with seasonal and per-city error charts.
+
+## Approach (see docs/PLAN_v2.md)
+
+1. **Phase 0:** Score raw GFS/ECMWF and persistence against IMD/CPCB truth.
+2. **Phase 1:** LightGBM MOS baseline (bias-correct the global models).
+3. **Phase 4 (gated):** A small ConvGRU "upwind halo" model is built only
+   if it beats the MOS baseline by a pre-registered margin on the same
+   held-out test period.
+
+## Data
+
+All v1 data sources are free/open. See [DATA_SOURCES.md](DATA_SOURCES.md)
+for licenses and attribution. Note: Open-Meteo's free tier is
+**non-commercial only**; IMD data terms must be checked per series.
+
+## Layout
+
+```
+docs/PLAN_v2.md        Revised Delhi NCR plan (start here)
+docs/PLAN_v1_original.md  Original generic India plan, kept for reference
+docs/EVALUATION.md     Metrics, splits, and decision gates
+configs/delhi_ncr.yaml Forecast points, boxes, leads, variables
+src/                   Fetch / features / train / evaluate / predict code
+tests/                 Leakage tests (no feature may use future data)
+```
+
+## Getting started
+
+Phase 0 (started 2026-11-30):
+
+```bash
+pip install -r requirements.txt
+python src/fetch_openmeteo.py --start 2024-01-01 --end 2024-12-31
+python src/evaluate.py   # writes outputs/phase0_raw_scores.{csv,md}
+pytest tests/
+```
+
+The first score table uses ERA5 as **interim** truth for plumbing only;
+Gate 0 (IMD/CPCB headline truth) is still open — see `docs/PLAN_v2.md`.
+Planned stack: Python 3.11+, `requests`, `xarray`, `lightgbm`,
+`scikit-learn`, and PyTorch only if Phase 4 is gated in.
+
+## License
+
+Code license: TBD by the project owner. Data licenses are per-source;
+see DATA_SOURCES.md. Weather data by Open-Meteo.com (CC BY 4.0),
+Copernicus/ECMWF, NOAA, NASA/JAXA GPM, IMD, and CPCB where used.

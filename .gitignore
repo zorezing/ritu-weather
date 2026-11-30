@@ -1,0 +1,27 @@
+# Data and model binaries are not committed; commit data/model cards instead.
+data/
+models/
+*.nc
+*.zarr/
+*.grib
+*.grib2
+*.joblib
+*.pkl
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Notebooks / outputs
+.ipynb_checkpoints/
+outputs/*.html
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

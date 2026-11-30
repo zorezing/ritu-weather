@@ -1,0 +1,64 @@
+# Ritu Weather - Delhi NCR configuration
+# Coordinates are approximate city/station locations.
+# Verify exact IMD/CPCB station coordinates before training.
+
+points:
+  - name: delhi_safdarjung
+    label: Delhi (Safdarjung)
+    lat: 28.58
+    lon: 77.21
+    headline: true
+  - name: delhi_palam
+    label: Delhi (Palam)
+    lat: 28.56
+    lon: 77.10
+  - name: gurugram
+    label: Gurugram
+    lat: 28.46
+    lon: 77.03
+  - name: noida
+    label: Noida
+    lat: 28.54
+    lon: 77.39
+  - name: ghaziabad
+    label: Ghaziabad
+    lat: 28.67
+    lon: 77.45
+  - name: faridabad
+    label: Faridabad
+    lat: 28.41
+    lon: 77.31
+  - name: greater_noida
+    label: Greater Noida
+    lat: 28.47
+    lon: 77.51
+
+boxes:
+  outer_halo:        # advection context, coarse
+    lat_min: 25.5
+    lat_max: 31.5
+    lon_min: 73.5
+    lon_max: 80.5
+    resolution_deg: 0.25
+  inner_ncr:         # prediction box, ERA5-Land 9 km
+    lat_min: 28.0
+    lat_max: 29.1
+    lon_min: 76.7
+    lon_max: 77.9
+    resolution_deg: 0.1
+
+leads_hours: [6, 12, 24, 48]
+
+targets:
+  continuous: [temperature_2m, dewpoint_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m]
+  precipitation: [precip_probability_gt_0p5mm, precip_amount_mm]
+  air_quality: [pm2_5, pm10]
+  derived: [heat_index, wet_bulb_temperature, fog_risk, ventilation_index]
+
+seasons:
+  winter: [1, 2]
+  pre_monsoon: [3, 4, 5]
+  monsoon: [6, 7, 8, 9]
+  post_monsoon: [10, 11, 12]
+
+timezone: Asia/Kolkata

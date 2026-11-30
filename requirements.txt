@@ -1,0 +1,19 @@
+# Phase 0-1 (MOS baseline)
+requests
+pandas
+numpy
+scikit-learn
+lightgbm
+matplotlib
+plotly
+pyyaml
+
+# Phase 2+ (gridded data)
+xarray
+rioxarray
+netCDF4
+cdsapi
+boto3
+
+# Phase 4 only (gated ConvGRU) - uncomment when gated in
+# torch

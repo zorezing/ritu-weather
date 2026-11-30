@@ -41,11 +41,14 @@ and `docs/HANDOFF_FOR_APP_TEAM.md` before changing anything.
    absolute values. (Absolute training failed: ECMWF dewpoint
    MAE 4.18 vs raw 1.06.)
 3. Features come only from forecasts + calendar + static
-   point data, plus ONE approved exception (2026-11-30):
-   persistence = truth at (valid_time − lead_hours), the
-   latest observation available at issue time. Past-only, so
-   not leakage; live operation needs a recent-observations
-   feed. Any other truth-derived feature is leakage.
+   point data, plus approved past-observation exceptions:
+   persistence = truth at (valid_time − lead_hours), and
+   observed covariates (e.g. ERA5 boundary layer height,
+   wind) lagged so every hour used is before issue time
+   (daily AQI models use previous-day aggregates). Same-day
+   observed aggregates are leakage. Live operation needs a
+   recent-observations feed. Any other truth-derived
+   feature is leakage.
 4. Truth labelling: IMD/CPCB = headline truth. ERA5/CAMS =
    interim stand-ins; any score or UI text using them must
    say so. Never quote ERA5 scores as Delhi skill.

@@ -83,6 +83,10 @@ def daily_frame() -> pd.DataFrame:
         df = df.merge(fires[["date", "fires_total"]], on="date", how="left")
         df["fires_lag1"] = df["fires_total"].shift(1)
         df = df.drop(columns=["fires_total"])
+    # Lag observed BLH/wind one day (past-only at issue time).
+    df["blh_mean"] = df["blh_mean"].shift(1)
+    df["blh_min"] = df["blh_min"].shift(1)
+    df["wind_today"] = df["wind_today"].shift(1)
     df["ventilation"] = df["wind_today"] * df["blh_mean"]
     df["pm25_lag2"] = df["pm25_mean"].shift(1)
     df["pm25_7d"] = df["pm25_mean"].rolling(7).mean()

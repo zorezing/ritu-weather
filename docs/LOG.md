@@ -213,3 +213,11 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   hourly IST) via OpenAQ key. Context: CPCB 2024 downloads
   404; OpenAQ CPCB sensors gap Oct 2022–Feb 2025 (local
   agent, 2026-12-01).
+- BLH reproducibility + leakage fix (2026-12-01): added
+  `src/fetch_blh.py` (ERA5 archive BLH for all points;
+  laptops run it once). Daily AQI trainers now use
+  PREVIOUS-day BLH/wind/ventilation aggregates (same-day
+  observed aggregates would include post-issue hours).
+  AGENTS.md invariant 3 updated: past observations lagged
+  to before issue time are approved; same-day observed
+  aggregates are leakage. Scores re-run after the fix.

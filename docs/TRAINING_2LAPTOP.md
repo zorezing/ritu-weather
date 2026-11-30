@@ -40,18 +40,49 @@ python -c "import torch; print(torch.cuda.is_available())"   :: want True
 python src\fetch_openmeteo.py --start 2024-01-01 --end 2024-12-31
 ```
 
-## Pick how the laptops share the queue
+## How the laptops sync: git (chosen setup)
 
-Both laptops must point `--shared-dir` at the **same** folder:
+The two laptops sync through the GitHub repo itself — no shared
+folder needed. The launcher (with `--sync git`, already set in
+`start_training.bat`) does this automatically:
 
-1. **Windows shared folder** on the same Wi-Fi (best): share a folder
-   on laptop A, use `\\LAPTOP-A\ritu-runs` on laptop B.
-2. **OneDrive / Google Drive folder** synced on both (simplest).
-3. **Git sync:** keep `runs/` in the repo and add `--sync git` to the
-   launcher — it pulls before claiming and pushes after each job.
+1. `git pull` — sees the other laptop's claims and finished jobs.
+2. Claims a job, then **commits and pushes the claim immediately**.
+   If both laptops grabbed the same job, the loser's push collides;
+   it pulls, sees the claim is owned by the other laptop, and backs
+   off. No job ever trains twice.
+3. Trains, then commits and pushes the result + metrics.
 
-Edit `SHARED=` in `start_training.bat` / `start_dashboard.bat` if
-you use option 1 or 2.
+Only per-job files sync (`runs/claims/`, `runs/results/`,
+`runs/metrics/`). `runs/registry.json` (a local cache) and
+`runs/status/` heartbeats are gitignored — committing those would
+cause constant conflicts. Trained models (`models/`) and data
+(`data/`) also stay local to each laptop.
+
+**One-time git setup on each laptop** (after installing
+[Git for Windows](https://git-scm.com/download/win)):
+
+```bat
+git clone https://github.com/zorezing/ritu-weather
+cd ritu-weather
+git config user.name "Your Name"
+git config user.email "you@example.com"
+```
+
+The first `git push` (done for you by the launcher) opens Git
+Credential Manager — sign in to GitHub once and it remembers.
+
+**Dashboard caveat with git sync:** live progress (heartbeats) is
+per-laptop. Each laptop's dashboard shows its own live training;
+the *other* laptop's finished jobs appear after it pushes and you
+pull (the launcher pulls before every job; the dashboard reads the
+local files, so run `git pull` or restart the launcher to refresh
+cross-laptop results).
+
+Alternatives if you ever want true live cross-laptop progress:
+point `--shared-dir` at a Windows shared folder on the same Wi-Fi
+(`\\LAPTOP-A\ritu-runs`) or a OneDrive/Google Drive folder, with
+`--sync none`.
 
 ## Daily use (one click)
 

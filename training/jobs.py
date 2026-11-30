@@ -104,7 +104,42 @@ class Registry:
             self.save({j.job_id: asdict(j) for j in all_jobs()})
 
     def load(self) -> dict[str, dict]:
-        return json.loads(self.path.read_text())
+        """Job status, derived so git sync works across laptops.
+
+        `registry.json` is only a local cache (gitignored). The files
+        that actually sync via git -- claims/<job>.claim and
+        results/<job>.json -- are overlaid on top and win, so after a
+        `git pull` a laptop immediately sees the other laptop's claims
+        and finished jobs even with a stale local cache.
+        """
+        data = {j.job_id: asdict(j) for j in all_jobs()}
+        if self.path.exists():
+            try:
+                saved = json.loads(self.path.read_text())
+            except json.JSONDecodeError:
+                saved = {}
+            for job_id, entry in saved.items():
+                if job_id in data:
+                    data[job_id].update(entry)
+        for p in (self.dir / "claims").glob("*.claim"):
+            if p.stem in data and data[p.stem]["status"] == "pending":
+                try:
+                    claim = json.loads(p.read_text())
+                except json.JSONDecodeError:
+                    claim = {}
+                data[p.stem].update(status="running",
+                                    worker=claim.get("worker"),
+                                    claimed_at=claim.get("at"))
+        for p in (self.dir / "results").glob("*.json"):
+            if p.stem in data:
+                try:
+                    summary = json.loads(p.read_text())
+                except json.JSONDecodeError:
+                    continue
+                data[p.stem].update(
+                    status="failed" if "error" in summary else "done",
+                    summary=summary)
+        return data
 
     def save(self, data: dict[str, dict]) -> None:
         tmp = self.path.with_suffix(".json.tmp")

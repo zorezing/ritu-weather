@@ -25,3 +25,9 @@ outputs/*.html
 .DS_Store
 .vscode/
 .idea/
+
+# Training git-sync: commit runs/claims, runs/results, runs/metrics only.
+# registry.json is a per-laptop cache and status/ heartbeats change every
+# few seconds -- committing either would cause constant push conflicts.
+runs/registry.json
+runs/status/

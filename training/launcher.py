@@ -31,33 +31,74 @@ from training.jobs import MINIMAL_JOB_IDS, Registry
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def git_sync(shared_dir: Path, push: bool) -> None:
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def git_pull() -> bool:
+    """Pull the other laptop's claims/results. False if it failed."""
     if not (ROOT / ".git").exists():
         print("[sync] no .git here -- skipping git sync")
-        return
+        return False
+    r = _git("pull", "--rebase")
+    if r.returncode != 0:
+        print(f"[sync] pull failed: {r.stderr.strip()[:200]}")
+        return False
+    return True
+
+
+def git_commit_push(shared_dir: Path, message: str) -> bool:
+    """Commit claims/results/metrics and push; retry once after a pull.
+
+    Only per-job files are committed (never registry.json or
+    heartbeats -- see .gitignore), so two laptops pushing at the same
+    time almost never conflict. Returns False if the push still fails
+    after the retry (caller re-checks claim ownership).
+    """
+    if not (ROOT / ".git").exists():
+        return False
+    for sub in ("claims", "results", "metrics"):
+        _git("add", str(shared_dir / sub))
+    if _git("diff", "--cached", "--quiet").returncode == 0:
+        return True  # nothing new to commit
+    _git("commit", "-m", message)
+    if _git("push").returncode == 0:
+        print(f"[sync] pushed: {message}")
+        return True
+    print("[sync] push rejected -- pulling and retrying once")
+    if git_pull() and _git("push").returncode == 0:
+        print(f"[sync] pushed after pull: {message}")
+        return True
+    print("[sync] push still failing -- check git status on this laptop")
+    return False
+
+
+def claim_owner(registry: Registry, job_id: str) -> str | None:
+    p = registry.dir / "claims" / f"{job_id}.claim"
     try:
-        if push:
-            subprocess.run(["git", "add", str(shared_dir)], cwd=ROOT, check=True,
-                           capture_output=True)
-            subprocess.run(["git", "commit", "-m", "training runs update"],
-                           cwd=ROOT, capture_output=True)
-            subprocess.run(["git", "push"], cwd=ROOT, check=True, capture_output=True)
-            print("[sync] pushed runs/")
-        else:
-            subprocess.run(["git", "pull", "--rebase"], cwd=ROOT, check=True,
-                           capture_output=True)
-            print("[sync] pulled")
-    except subprocess.CalledProcessError as e:
-        print(f"[sync] git sync failed (continuing): {e}")
+        return json.loads(p.read_text()).get("worker")
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
 def run_one(registry: Registry, worker: str, kind: str | None,
-            minimal: bool = False) -> bool:
+            minimal: bool = False, sync: str = "none") -> bool:
+    if sync == "git":
+        git_pull()
     job = registry.claim_next(worker, kind=kind,
                               job_ids=MINIMAL_JOB_IDS if minimal else None)
     if job is None:
         return False
     print(f"[{worker}] claimed {job.job_id}")
+    if sync == "git":
+        # Publish the claim immediately. If the other laptop claimed
+        # the same job first, our push collides -- pull, re-check who
+        # owns the claim file, and back off if we lost the race.
+        if not git_commit_push(registry.dir, f"claim {job.job_id} by {worker}"):
+            git_pull()
+            if claim_owner(registry, job.job_id) != worker:
+                print(f"[{worker}] lost race for {job.job_id} -- skipping")
+                return True
     registry.heartbeat(worker, {"job_id": job.job_id, "phase": "starting",
                                 "progress": 0.0, "host": socket.gethostname()})
     try:
@@ -72,6 +113,8 @@ def run_one(registry: Registry, worker: str, kind: str | None,
         registry.finish(job.job_id, "failed", {"error": f"{type(e).__name__}: {e}"})
         print(f"[{worker}] FAILED {job.job_id}: {e}", file=sys.stderr)
     registry.heartbeat(worker, {"job_id": None, "phase": "idle", "progress": 0.0})
+    if sync == "git":
+        git_commit_push(registry.dir, f"result {job.job_id} by {worker}")
     return True
 
 
@@ -101,11 +144,8 @@ def main() -> None:
     print(f"[{args.worker}] watching {Path(args.shared_dir).resolve()} "
           f"(kind={args.kind or 'all'})")
     while True:
-        if args.sync == "git":
-            git_sync(Path(args.shared_dir), push=False)
-        did = run_one(registry, args.worker, args.kind, minimal=args.minimal)
-        if args.sync == "git" and did:
-            git_sync(Path(args.shared_dir), push=True)
+        did = run_one(registry, args.worker, args.kind,
+                      minimal=args.minimal, sync=args.sync)
         if args.once:
             break
         if not did:

@@ -2,3 +2,21 @@
 {"round": 50, "val": 2020.070869194475, "at": 1796029164.3381977}
 {"round": 100, "val": 2240.0353792579185, "at": 1796029164.4490848}
 {"final": true, "mae": 32.54372837274776, "rmse": 44.79067023693452, "bias": -6.018219229863364, "mae_persistence": 33.825806451612905, "rmse_persistence": 45.74797956640929, "bias_persistence": -1.0459677419354834, "best_iteration": 4, "n_train": 5137, "n_test": 744, "truth": "CAMS-interim (modelled, NOT measured)", "baseline": "persistence (PM2.5 24h ago)", "split": "train<2024-10-01, val<2024-12-01, test>=Dec 2024", "at": 1796029164.4627376}
+{"round": 0, "val": 274.8419404009296, "at": 1796058040.6602657}
+{"round": 50, "val": 348.70356590744285, "at": 1796058040.7028432}
+{"round": 100, "val": 396.2655614550496, "at": 1796058040.7413273}
+{"final": true, "mae": 32.232829685851485, "rmse": 44.772023296381086, "bias": -9.954020525467513, "mae_persistence": 33.825806451612905, "rmse_persistence": 45.74797956640929, "bias_persistence": -1.0459677419354834, "best_iteration": 10, "n_train": 745, "n_test": 744, "truth": "CAMS-interim (modelled, NOT measured)", "baseline": "persistence (PM2.5 24h ago)", "split": "train<2024-04-01, val<2024-06-01, test>=Dec 2024", "at": 1796058040.7576194}
+{"round": 0, "val": 399.3247190313492, "at": 1796058040.8134143}
+{"round": 50, "val": 383.683146779628, "at": 1796058040.8771958}
+{"round": 100, "val": 373.8105264370151, "at": 1796058040.9345334}
+{"final": true, "mae": 32.30553607925535, "rmse": 45.59937425207166, "bias": -14.128613103008593, "mae_persistence": 33.825806451612905, "rmse_persistence": 45.74797956640929, "bias_persistence": -1.0459677419354834, "best_iteration": 14, "n_train": 2209, "n_test": 744, "truth": "CAMS-interim (modelled, NOT measured)", "baseline": "persistence (PM2.5 24h ago)", "split": "train<2024-06-01, val<2024-08-01, test>=Dec 2024", "at": 1796058040.9560237}
+{"round": 0, "val": 437.09426986926775, "at": 1796058041.0145953}
+{"round": 50, "val": 347.76552520931773, "at": 1796058041.093754}
+{"round": 100, "val": 347.46055352123676, "at": 1796058041.1602392}
+{"round": 150, "val": 349.757009269051, "at": 1796058041.2298315}
+{"round": 200, "val": 352.50979843779237, "at": 1796058041.2947953}
+{"final": true, "mae": 38.29470558237789, "rmse": 54.32692378664947, "bias": -31.913528191938365, "mae_persistence": 33.825806451612905, "rmse_persistence": 45.74797956640929, "bias_persistence": -1.0459677419354834, "best_iteration": 113, "n_train": 3673, "n_test": 744, "truth": "CAMS-interim (modelled, NOT measured)", "baseline": "persistence (PM2.5 24h ago)", "split": "train<2024-08-01, val<2024-10-01, test>=Dec 2024", "at": 1796058041.328169}
+{"round": 0, "val": 1093.3145876172812, "at": 1796058041.3907878}
+{"round": 50, "val": 2020.070869194475, "at": 1796058041.5196562}
+{"round": 100, "val": 2240.0353792579185, "at": 1796058041.5905793}
+{"final": true, "mae": 32.54372837274776, "rmse": 44.79067023693452, "bias": -6.018219229863364, "mae_persistence": 33.825806451612905, "rmse_persistence": 45.74797956640929, "bias_persistence": -1.0459677419354834, "best_iteration": 4, "n_train": 5137, "n_test": 744, "truth": "CAMS-interim (modelled, NOT measured)", "baseline": "persistence (PM2.5 24h ago)", "split": "train<2024-10-01, val<2024-12-01, test>=Dec 2024", "at": 1796058041.6007068}

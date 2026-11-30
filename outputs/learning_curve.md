@@ -1,4 +1,4 @@
-# Learning curve â€” test score vs training-data size
+# Learning curve — test score vs training-data size
 
 Bare-minimum jobs retrained with increasing training data;
 test set fixed (Dec 2024) so scores are comparable. Truth:

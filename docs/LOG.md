@@ -221,3 +221,41 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   AGENTS.md invariant 3 updated: past observations lagged
   to before issue time are approved; same-day observed
   aggregates are leakage. Scores re-run after the fix.
+
+## 2026-12-01 — first CPCB-measured truth: Safdarjung daily AQI (local agent)
+
+- **CPCB data in:** the user downloaded by hand the CPCB CCR raw 1-hour
+  2024 file for **site_109 "IMD Lodhi Road, Delhi - IITM"** (Mausam
+  Bhawan, 2.1 km from the Safdarjung point). Converted to
+  `data/cpcb/cpcb_delhi_safdarjung.csv`: 8,673 of 8,784 hours valid
+  (98.7%), no duplicates or stuck values; monthly means range from Aug 23
+  to Nov 186 µg/m³. Mapping is in `DATA_SOURCES.md`.
+- Laptop setup after Kavi's 6e895c3: ran `src/fetch_blh.py` (7 points)
+  and `src/fetch_airquality.py` (the CAMS files for the 6 non-Safdarjung
+  points were missing on the laptop).
+- `train_daily_aqi.py` (lagged BLH/wind, after 6e895c3): delhi_safdarjung
+  truth = **CPCB-measured**; the other 6 = CAMS-interim. The CAMS points
+  match Kavi's server run exactly.
+- **Safdarjung, Dec 2024 test, truth CPCB-measured (30 days):** model MAE
+  28.0 vs persistence 28.1 µg/m³; AQI category accuracy 60% vs 60%;
+  alerts (AQI>300) TP 11 / FP 1 / FN 1. **best_iteration = 1**: early
+  stopping kept a single tree, so the forecast is persistence. Every
+  forecast AQI equals the previous day's actual. **No skill over
+  persistence on measured truth.** The alerts are persistence alerts.
+  The 1 FP is 28 Dec (forecast 308, actual 107). The earlier CAMS score
+  for Safdarjung (24.0 vs 25.7, 70%) does not hold up on measured
+  truth.
+- Likely cause (not yet tested): CPCB 2024 only gives 9 training months
+  (Jan–Sep, mean 62 µg/m³). Validation (Oct–Nov, mean 136) is a different
+  regime, so the residual model can't improve on persistence.
+  Ideas for Kavi: train on 2023 CPCB as well (if the user can download
+  it), or validate with a time-series CV over the training data. Do not
+  tune on Dec.
+- **Trainer issues for Kavi (outputs not committed because of them):**
+  (1) `daily_aqi_scores.md` header and chart subtitle use
+  `out["truth"].iloc[0]`, so they say "Truth: CPCB-measured" over 6
+  CAMS rows, and the mean MAE mixes truth sources. Truth should be
+  labelled per row and CPCB/CAMS means reported separately.
+  (2) `write_text()` has no `encoding=` and crashes on Windows (cp1252
+  cannot encode "→"); the run on the laptop needed `PYTHONUTF8=1`.
+

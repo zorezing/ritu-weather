@@ -69,12 +69,18 @@ python -m training.dashboard --port 8765          # http://localhost:8765
 On Windows just double-click `start_training.bat` and
 `start_dashboard.bat`.
 
-Bare-minimum mode (4 headline jobs only — Safdarjung temperature +
-dewpoint, +24 h, GFS + ECMWF):
+Bare-minimum mode (5 headline jobs — Safdarjung temperature +
+dewpoint, +24 h, GFS + ECMWF, plus PM2.5 pollution +24 h):
 
 ```bash
-python -m training.launcher --worker laptop-a --minimal --once  # x4
+python -m training.launcher --worker laptop-a --minimal --once  # x5
 ```
+
+Pollution: `python src/fetch_airquality.py` fetches CAMS PM2.5/PM10
+(interim modelled target); measured CPCB truth via
+`src/fetch_cpcb.py` is still blocked from the dev VM — see
+`DATA_SOURCES.md`. The pollution trainer
+(`training/train_pollution.py`) auto-switches to CPCB when present.
 Planned stack: Python 3.11+, `requests`, `xarray`, `lightgbm`,
 `scikit-learn`, and PyTorch only if Phase 4 is gated in.
 

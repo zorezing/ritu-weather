@@ -104,6 +104,8 @@ def run_one(registry: Registry, worker: str, kind: str | None,
     try:
         if job.kind == "mos":
             from training.train_mos import train_job
+        elif job.kind == "pollution":
+            from training.train_pollution import train_job
         else:
             from training.train_convgru import train_job
         summary = train_job(job, registry, worker)
@@ -124,7 +126,7 @@ def main() -> None:
                     help="unique name for this laptop, e.g. laptop-a")
     ap.add_argument("--shared-dir", default="runs",
                     help="shared registry dir (LAN folder / synced folder / runs/)")
-    ap.add_argument("--kind", choices=["mos", "convgru"], default=None)
+    ap.add_argument("--kind", choices=["mos", "convgru", "pollution"], default=None)
     ap.add_argument("--once", action="store_true", help="train one job then exit")
     ap.add_argument("--minimal", action="store_true",
                     help="bare minimum: only the 4 headline jobs "

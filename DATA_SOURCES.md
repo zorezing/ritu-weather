@@ -12,6 +12,16 @@ dataset is first fetched. Do not remove attribution rows.
 | Open-Meteo Ensemble API | Ensemble mean/spread features | https://open-meteo.com/en/features | Free for non-commercial use, CC BY 4.0 |
 | Open-Meteo Air Quality API (CAMS) | PM2.5/PM10/dust forecast features | https://open-meteo.com/en/features | Free for non-commercial use, CC BY 4.0 |
 | CPCB CAAQMS stations | Measured PM2.5/PM10 truth for Delhi NCR | data.gov.in; `vayuayan` package https://pypi.org/project/vayuayan/ | Attribute CPCB / data.gov.in per its terms |
+
+Pollution status (2026-11-30): CAMS PM2.5/PM10 hourly 2024 fetched for
+all 7 points (`src/fetch_airquality.py`, `data/airquality/`). CPCB
+measured history still NOT downloaded — `vayuayan` city/station
+endpoints unreachable from the dev VM (retried 2026-11-30, city +
+site_301; airquality.cpcb.gov.in times out). `training/train_pollution.py`
+therefore trains against CAMS as interim target and auto-switches to
+`data/cpcb/cpcb_<point>.csv` (time,pm2_5) when CPCB data lands —
+retry `src/fetch_cpcb.py` from an India network (laptop). OpenAQ v3
+is an alternative measured source but needs a free API key.
 | IMD gridded rainfall & temperature | Daily rain 0.25 deg, Tmax/Tmin 1 deg truth | IMD Pune; `imdlib` https://pypi.org/project/imdlib/0.4.0/ | Check IMD Data Supply Portal terms per series; commercial use needs permission |
 | IMD station data (Safdarjung/Palam) | Headline verification truth if obtainable | IMD Data Supply Portal | Some series open, others enrolment/charges — verify before use |
 | NASA IMERG (GPM) | Satellite rain verification, 0.1 deg half-hourly | https://registry.opendata.aws/nasa-gpm3imergde/ | CC BY 4.0, attribute NASA/JAXA GPM |

@@ -66,7 +66,8 @@ async function refresh(){
   document.getElementById('jobs').innerHTML='<table><tr><th>job</th><th>status</th><th>worker</th><th>result</th></tr>'+
     jobs.sort((a,b)=>a.job_id.localeCompare(b.job_id)).map(j=>{
       const s=j.summary||{};
-      const res=s.mae!==undefined?('MAE '+s.mae.toFixed(2)+' (raw '+(s.mae_raw??0).toFixed(2)+')'):
+      const res=s.mae_persistence!==undefined?('MAE '+s.mae.toFixed(2)+' (persistence '+s.mae_persistence.toFixed(2)+')'):
+                s.mae!==undefined?('MAE '+s.mae.toFixed(2)+' (raw '+(s.mae_raw??0).toFixed(2)+')'):
                 s.brier!==undefined?('Brier '+s.brier.toFixed(3)+' (raw '+(s.brier_raw??0).toFixed(3)+')'):
                 s.best_val_mae!==undefined?('val MAE '+s.best_val_mae.toFixed(3)):
                 s.error?('<span class=failed>'+s.error.slice(0,60)+'</span>'):'';

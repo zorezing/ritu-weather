@@ -29,14 +29,14 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "configs" / "delhi_ncr.yaml"
 
-# Bare-minimum set: headline point, two targets, +24 h, both models.
-# Train only these when you want a quick sanity result instead of the
-# full 112-job MOS sweep (launcher --minimal).
+# Bare-minimum set: headline point, two targets, +24 h, both models,
+# plus one pollution job. Train only these when you want a quick
+# sanity result instead of the full sweep (launcher --minimal).
 MINIMAL_JOB_IDS = [
     f"mos-delhi_safdarjung-{target}-24h-{model}"
     for target in ("temperature_2m", "dew_point_2m")
     for model in ("gfs_seamless", "ecmwf_ifs025")
-]
+] + ["pollution-delhi_safdarjung-pm2_5-24h"]
 
 MOS_TARGETS = ["temperature_2m", "dew_point_2m", "relative_humidity_2m",
                "precipitation"]
@@ -81,6 +81,12 @@ def all_jobs() -> list[Job]:
                 kind="convgru",
                 params={"seed": seed, "fold": fold},
             ))
+    for point in load_points():
+        jobs.append(Job(
+            job_id=f"pollution-{point['name']}-pm2_5-24h",
+            kind="pollution",
+            params={"point": point["name"], "lead_hours": 24},
+        ))
     return jobs
 
 

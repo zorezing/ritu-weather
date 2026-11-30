@@ -205,3 +205,11 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   on 2025 instead, using the new CPCB sensors on OpenAQ. That moves
   the test period away from Dec 2024 and needs a human decision.
 
+- US Embassy measured-truth scoring ready (`src/score_aqi_embassy.py`):
+  scores Safdarjung daily AQI vs US Embassy New Delhi PM2.5
+  (OpenAQ, ~6 km away), labelled US-Embassy-measured, CPCB
+  auto-switch untouched. Waiting on local agent to deliver
+  `data/embassy/us_embassy_newdelhi_2024.csv` (time,pm2_5
+  hourly IST) via OpenAQ key. Context: CPCB 2024 downloads
+  404; OpenAQ CPCB sensors gap Oct 2022–Feb 2025 (local
+  agent, 2026-12-01).

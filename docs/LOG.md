@@ -116,6 +116,29 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   leverage. 2022 GFS Previous Runs may exist — worth a
   probe later.
 
+## 2026-11-30 — hackathon build (demo within hours)
+
+- Problem statement (MoES, shortlisted): next-day AQI/PM2.5
+  forecaster with weather features + error chart + threshold
+  alert. Built `src/train_daily_aqi.py`: tomorrow's 24h-mean
+  PM2.5 per point → CPCB AQI/category, residual over
+  persistence, ECMWF weather + boundary layer height
+  (ERA5 archive; not in Previous Runs) + ventilation index
+  features. Outputs: `daily_aqi_scores.{csv,md}`,
+  `daily_aqi_alerts_dec2024.csv`, error chart
+  `outputs/presentation/06_aqi_error_chart.png`.
+- Results (Dec 2024 vs **CAMS interim — modelled, NOT
+  measured**): mean MAE 25.1 vs persistence 25.3 µg/m³;
+  AQI category accuracy 62% vs 63% — essentially tied.
+  Alerts (AQI>300): high precision (1-2 FP/point), 2-3 FN.
+  CAMS is smooth model output, so persistence is hard to
+  beat; do not quote these as skill. Trainer auto-switches
+  to CPCB when `data/cpcb/cpcb_<point>.csv` lands.
+- Two-agent coordination: `docs/AGENT_COORDINATION.md`.
+  Local agent owns CPCB fetch/OpenAQ/FIRMS/demo polish;
+  Kavi owns modeling code/docs. As of 23:28 IST no local-
+  agent commits were on GitHub yet (head f1eebfbd).
+
 ## Open items
 
 - CPCB measured PM2.5 (retry from laptop / OpenAQ key).

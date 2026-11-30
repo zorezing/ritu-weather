@@ -82,7 +82,8 @@ def _metrics(pred: np.ndarray, truth: np.ndarray) -> dict:
             "bias": float(err.mean())}
 
 
-def train_job(job: Job, registry: Registry, worker: str) -> dict:
+def train_job(job: Job, registry: Registry, worker: str,
+              train_end: str = TRAIN_END, val_end: str = VAL_END) -> dict:
     import lightgbm as lgb
 
     cfg = yaml.safe_load(TRAIN_CFG_PATH.read_text())["mos"]
@@ -91,8 +92,8 @@ def train_job(job: Job, registry: Registry, worker: str) -> dict:
 
     y = df["truth"] - df["persistence"]  # residual over persistence
     X = df.drop(columns=["time", "truth", "persistence"])
-    train = df["time"] < TRAIN_END
-    val = (df["time"] >= TRAIN_END) & (df["time"] < VAL_END)
+    train = df["time"] < train_end
+    val = (df["time"] >= train_end) & (df["time"] < val_end)
     test = df["time"] >= VAL_END
 
     dtrain = lgb.Dataset(X[train], y[train])
@@ -123,9 +124,10 @@ def train_job(job: Job, registry: Registry, worker: str) -> dict:
     summary.update({f"{k}_persistence": v for k, v in
                     _metrics(df.loc[test, "persistence"].to_numpy(), truth_test).items()})
     summary.update({"best_iteration": int(model.best_iteration),
-                    "n_test": int(test.sum()), "truth": truth_source,
+                    "n_train": int(train.sum()), "n_test": int(test.sum()),
+                    "truth": truth_source,
                     "baseline": "persistence (PM2.5 24h ago)",
-                    "split": f"train<{TRAIN_END}, val<{VAL_END}, test>=Dec 2024"})
+                    "split": f"train<{train_end}, val<{val_end}, test>=Dec 2024"})
 
     MODELS_DIR.mkdir(exist_ok=True)
     model.save_model(str(MODELS_DIR / f"{job.job_id}.txt"))

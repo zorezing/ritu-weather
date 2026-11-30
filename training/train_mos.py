@@ -73,7 +73,8 @@ def _metrics(pred: np.ndarray, truth: np.ndarray) -> dict:
             "bias": float(err.mean())}
 
 
-def train_job(job: Job, registry: Registry, worker: str) -> dict:
+def train_job(job: Job, registry: Registry, worker: str,
+              train_end: str = TRAIN_END, val_end: str = VAL_END) -> dict:
     import lightgbm as lgb
 
     cfg = yaml.safe_load(TRAIN_CFG_PATH.read_text())["mos"]
@@ -86,8 +87,8 @@ def train_job(job: Job, registry: Registry, worker: str) -> dict:
     # absolute value (see module docstring).
     y = (df["truth"] > 0.5).astype(int) if is_rain else (df["truth"] - df["raw"])
     X = df.drop(columns=["time", "truth", "raw"])
-    train = df["time"] < TRAIN_END
-    val = (df["time"] >= TRAIN_END) & (df["time"] < VAL_END)
+    train = df["time"] < train_end
+    val = (df["time"] >= train_end) & (df["time"] < val_end)
     test = df["time"] >= VAL_END
 
     params = dict(objective="binary" if is_rain else "regression",
@@ -127,8 +128,9 @@ def train_job(job: Job, registry: Registry, worker: str) -> dict:
         summary.update({f"{k}_raw": v for k, v in
                         _metrics(df.loc[test, "raw"].to_numpy(), truth_test).items()})
     summary.update({"best_iteration": int(model.best_iteration),
-                    "n_test": int(test.sum()), "truth": "ERA5-interim",
-                    "split": f"train<{TRAIN_END}, val<{VAL_END}, test>=Dec 2024"})
+                    "n_train": int(train.sum()), "n_test": int(test.sum()),
+                    "truth": "ERA5-interim",
+                    "split": f"train<{train_end}, val<{val_end}, test>=Dec 2024"})
 
     MODELS_DIR.mkdir(exist_ok=True)
     model.save_model(str(MODELS_DIR / f"{job.job_id}.txt"))

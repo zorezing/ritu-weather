@@ -43,8 +43,11 @@ API = "https://air-quality-api.open-meteo.com/v1/air-quality"
 VARIABLES = ["pm2_5", "pm10"]
 
 
-def load_points() -> list[dict]:
-    return yaml.safe_load(CONFIG_PATH.read_text())["points"]
+def load_points(only: list[str] | None = None) -> list[dict]:
+    points = yaml.safe_load(CONFIG_PATH.read_text())["points"]
+    if only:
+        points = [p for p in points if p["name"] in only]
+    return points
 
 
 def fetch_point(point: dict, start: str, end: str) -> pd.DataFrame:
@@ -79,11 +82,13 @@ def main() -> None:
     ap.add_argument("--start", default="2024-01-01")
     ap.add_argument("--end", default="2024-12-31")
     ap.add_argument("--out-dir", default=str(OUT_DIR))
+    ap.add_argument("--points", nargs="*", default=None,
+                    help="Point names from configs/delhi_ncr.yaml (default: all)")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    for point in load_points():
+    for point in load_points(args.points):
         path = out_dir / f"cams_{point['name']}.csv.gz"
         if path.exists():
             existing = pd.read_csv(path, usecols=["time"])

@@ -23,31 +23,37 @@ therefore trains against CAMS as interim target and auto-switches to
 retry `src/fetch_cpcb.py` from an India network (laptop). OpenAQ v3
 is an alternative measured source but needs a free API key.
 
-CPCB station → point mapping (2026-11-30, local agent). **Candidate
-only: no CPCB data downloaded yet**, so no `data/cpcb/cpcb_<point>.csv`
-exists and the trainers still use CAMS. Nearest CAAQMS station per
-point, with coordinates from vayuayan's bundled directory and great-circle distance:
+CPCB station → point mapping. **All 7 delivered on 2026-12-01** as
+`data/cpcb/cpcb_<point>.csv` (time,pm2_5; hourly IST, labelled by hour
+start). Each is the nearest CAAQMS station to its point; distances are
+great-circle.
 
-| Point | Point lat, lon | CPCB station | Station lat, lon | Dist (km) |
-|---|---|---|---|---|
-| delhi_safdarjung | 28.58, 77.21 | **site_109 IMD Lodhi Road, Delhi - IITM** (Mausam Bhawan) — DELIVERED | 28.5918, 77.2273 | 2.1 |
-| delhi_palam | 28.56, 77.10 | site_106 IGI Airport (T3), Delhi - IITM | 28.5628, 77.1180 | 1.8 |
-| gurugram | 28.46, 77.03 | site_146 Vikas Sadan, Gurugram - HSPCB | 28.4501, 77.0263 | 1.2 |
-| noida | 28.54, 77.39 | site_5122 Sector-116, Noida - UPPCB | — | 3.3 |
-| ghaziabad | 28.67, 77.45 | site_5081 Sanjay Nagar, Ghaziabad - UPPCB | 28.6854, 77.4538 | 1.8 |
-| faridabad | 28.41, 77.31 | site_5340 New Industrial Town, Faridabad - HSPCB | 28.3907, 77.3006 | 2.3 |
-| greater_noida | 28.47, 77.51 | site_1541 Knowledge Park-III, Greater Noida - UPPCB | 28.4727, 77.4820 | 2.8 |
+| Point | Point lat, lon | CPCB station (used) | Station lat, lon | Dist (km) | Valid hours kept | Flatline h dropped |
+|---|---|---|---|---|---|---|
+| delhi_safdarjung | 28.58, 77.21 | site_109 IMD Lodhi Road, Delhi - IITM (Mausam Bhawan) | 28.5918, 77.2273 | 2.1 | 8,673 (98.7%) | 0 |
+| delhi_palam | 28.56, 77.10 | site_106 IGI Airport (T3), Delhi - IITM | 28.5628, 77.1180 | 1.8 | 8,711 (99.2%) | 0 |
+| gurugram | 28.46, 77.03 | site_146 Vikas Sadan, Gurugram - HSPCB | 28.4501, 77.0263 | 1.2 | 8,293 (94.4%) | 37 |
+| noida | 28.54, 77.39 | site_5122 Sector-116, Noida - UPPCB | 28.5692, 77.3938 | 3.3 | 8,490 (96.7%) | 11 |
+| ghaziabad | 28.67, 77.45 | site_5081 Sanjay Nagar, Ghaziabad - UPPCB | 28.6854, 77.4538 | 1.8 | 8,465 (96.4%) | 0 |
+| faridabad | 28.41, 77.31 | site_5340 New Industrial Town, Faridabad - HSPCB | 28.3907, 77.3006 | 2.3 | 7,964 (90.7%) | 0 |
+| greater_noida | 28.47, 77.51 | site_1541 Knowledge Park-III, Greater Noida - UPPCB | 28.4727, 77.4820 | 2.8 | 7,892 (89.8%) | 0 |
 
-Safdarjung delivered 2026-12-01. The station used is site_109 "IMD
-Lodhi Road, Delhi - IITM" at Mausam Bhawan. It is a different station
-from site_5395 "Lodhi Road, Delhi - IITM", about 0.7 km away, which was
-the original candidate. Source: CPCB CCR Data Repository raw 1-hour file
-`Raw_Data_2024_site_109_imd_lodhi_road_delhi_iitm_1Hr.csv`, downloaded
-by hand in a browser and saved in `data/cpcb/raw/`. Converted to
-`data/cpcb/cpcb_delhi_safdarjung.csv` (time,pm2_5; IST, labelled by hour
-start; NaN dropped; kept 0 < pm2_5 < 1000): 8,673 of 8,784 hours valid
-(98.7%), 2024-01-01 00:00 to 2024-12-31 23:00. The other 6 rows are still
-candidates.
+Source: CPCB CCR Data Repository raw 1-hour files for 2024
+(`Raw_Data_2024_site_<id>_<name>_1Hr.csv`), downloaded by hand in a
+browser by the user and saved in `data/cpcb/raw/`. The automated CPCB
+download endpoints return 404 (see below). Conversion QC, the same rule
+for every station, fixed before any scoring: drop NaN; keep
+0 < pm2_5 < 1000; drop flatlines (≥6 consecutive identical hourly
+values; this removed Gurugram 11 Aug 13 h at 30.0 and 7 Oct 24 h at 69.3,
+and Noida 24 Dec 11 h at 198.0). Station coordinates come from vayuayan's
+bundled directory (Noida's from OpenAQ location 6988).
+Safdarjung uses site_109, not the first candidate site_5395 "Lodhi
+Road, Delhi - IITM" (0.7 km away), because site_109 is the file the user
+downloaded.
+
+Whole days with no data (the trainer shifts by row, so these misalign
+the next-day target; see LOG): Greater Noida 17 (incl. 25 Dec),
+Faridabad 8, Gurugram 1, Noida 1 (25 Dec), others 0.
 
 Noida: CPCB's nearest-station lookup returned site_100427
 (Sector-110, Noida-UPPCB), but that station is not in the bundled

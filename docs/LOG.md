@@ -275,3 +275,63 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   (same manual download, concatenated into
   cpcb_<point>.csv) remains the strongest fix for the
   regime-shift problem.
+
+## 2026-12-01 — all 7 points on CPCB-measured truth: daily AQI (local agent)
+
+- **CPCB data in for all 7 points.** The user downloaded by hand the CPCB
+  CCR raw 1-hour 2024 files for the 6 remaining candidate stations. Every
+  site ID matches the mapping. Converted with the same QC for all
+  stations (NaN dropped, 0 < pm2_5 < 1000, flatlines of ≥6 identical
+  hours dropped: Gurugram 37 h, Noida 11 h). Hourly coverage after QC is
+  89.8–99.2%. Per-station table is in `DATA_SOURCES.md`.
+- Trainer at ef6878a (Kavi: per-row truth labels, utf-8, feature NaNs
+  kept so Jan–Jun is back in training, `--cv` mode). All 7 points now
+  report **CPCB-measured**; no CAMS rows remain.
+- **Dec 2024 test, truth CPCB-measured, default mode (committed
+  outputs):**
+
+| point | MAE model | MAE persist | cat acc | (persist) | alerts TP/FP/FN | trees |
+|---|---|---|---|---|---|---|
+| delhi_safdarjung | 27.2 | 28.1 | 70% | 60% | 11/1/1 | 8 |
+| delhi_palam | 30.3 | 32.3 | 57% | 53% | 12/4/3 | 8 |
+| gurugram | 30.7 | 31.5 | 53% | 57% | 10/1/2 | 13 |
+| noida | 41.0 | 47.9 | 52% | 38% | 9/2/3 | 30 |
+| ghaziabad | 21.9 | 22.5 | 53% | 50% | 3/2/2 | 4 |
+| faridabad | 21.8 | 23.1 | 47% | 43% | 4/1/1 | 13 |
+| greater_noida | 24.6 | 27.3 | 45% | 41% | 4/2/2 | 15 |
+
+  Mean: MAE 28.2 vs persistence 30.4 µg/m³; category accuracy 54% vs
+  49%. 66 alerts (AQI>300) over 7 points.
+- **`--cv` mode, same test:** mean MAE 29.2 vs 30.4; category 51% vs
+  49%. Per point: Safdarjung 28.1 (tie), Palam 31.9, Gurugram **32.3
+  (worse than persistence 31.5)**, Noida 43.4, Ghaziabad 20.6, Faridabad
+  21.3, Greater Noida 26.8. Outputs not committed; both modes write to
+  the same files.
+- **Which mode to commit:** the script default, because it was the
+  default before these scores existed. Picking whichever mode scores
+  better on December would be tuning on the test set. Any future
+  choice between modes must use pre-December criteria (e.g. the CV
+  folds' own scores).
+- **How to read this:** first measured-truth result. The model beats
+  persistence on MAE at all 7 points in default mode, by 0.6–6.9 µg/m³
+  (mean 2.2). That is small against 30 test days per point; no
+  significance test yet. Trees are few (4–30). The Safdarjung chart
+  shows the forecast is mostly yesterday's value, slightly damped, so
+  it does not anticipate onsets. The alerts are mostly persistence
+  alerts (e.g. 28 Dec false alarm: forecast 307, actual 107; 16 Dec
+  onset missed). Honest claim: "modest, consistent improvement over
+  persistence on CPCB truth". Do not claim skill at predicting
+  episode onsets.
+- **Trainer bug for Kavi:** `daily_frame` makes the target and lags with
+  row-wise `shift()`, so whole days missing from CPCB misalign them
+  (target becomes 2 days ahead). Affected rows: Greater Noida 17 empty
+  days, Faridabad 8, Gurugram 1, Noida 1. In the test set, 25 Dec is
+  empty at Noida and Greater Noida (n_test 29), so their 24 Dec row is
+  scored against 26 Dec. Fix: reindex daily data to a full calendar
+  before shifting. Also no minimum-hours rule for daily means (e.g.
+  ≥18 h, as for CPCB's 24-h average). Noida has 11 December days with
+  <18 valid hours.
+- Next: 2023 CPCB files (site_109 first, then all 7) to give training
+  a previous smog season, which is still the strongest fix (Kavi agrees).
+  Embassy CSV is priority #2.
+

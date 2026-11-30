@@ -17,7 +17,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from training.jobs import Registry
+from training.jobs import ROOT, Registry
 
 PAGE = """<!doctype html>
 <html><head><meta charset="utf-8"><title>ritu-weather training</title>
@@ -117,13 +117,35 @@ def make_handler(registry: Registry):
     return Handler
 
 
+def _auto_pull(interval: int) -> None:
+    """Background git pull so the other laptop's finished jobs appear
+    on this dashboard without anyone pulling by hand."""
+    import subprocess
+    import threading
+
+    def loop() -> None:
+        while True:
+            time.sleep(interval)
+            subprocess.run(["git", "pull", "--rebase"], cwd=ROOT,
+                           capture_output=True)
+
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--shared-dir", default="runs")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="0.0.0.0",
                     help="0.0.0.0 lets the other laptop view it on LAN")
+    ap.add_argument("--sync", choices=["none", "git"], default="none",
+                    help="git: auto-pull every --pull-seconds so the other "
+                         "laptop's finished jobs show up automatically")
+    ap.add_argument("--pull-seconds", type=int, default=30)
     args = ap.parse_args()
+    if args.sync == "git":
+        _auto_pull(args.pull_seconds)
+        print(f"[sync] auto-pulling every {args.pull_seconds}s")
     registry = Registry(args.shared_dir)
     server = ThreadingHTTPServer((args.host, args.port), make_handler(registry))
     print(f"Dashboard: http://localhost:{args.port}  "

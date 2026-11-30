@@ -72,12 +72,13 @@ git config user.email "you@example.com"
 The first `git push` (done for you by the launcher) opens Git
 Credential Manager — sign in to GitHub once and it remembers.
 
-**Dashboard caveat with git sync:** live progress (heartbeats) is
-per-laptop. Each laptop's dashboard shows its own live training;
-the *other* laptop's finished jobs appear after it pushes and you
-pull (the launcher pulls before every job; the dashboard reads the
-local files, so run `git pull` or restart the launcher to refresh
-cross-laptop results).
+**Dashboard with git sync:** live progress (heartbeats, every few
+seconds) is per-laptop — your dashboard shows *your* laptop's
+training live. The other laptop shows as `running` (from its claim
+file) without a live progress bar. Its **finished** jobs appear
+automatically: the dashboard auto-pulls git every 30 s
+(`--sync git` in `start_dashboard.bat`), so a result the other
+laptop pushes shows up on your screen within ~30 s, no manual pull.
 
 Alternatives if you ever want true live cross-laptop progress:
 point `--shared-dir` at a Windows shared folder on the same Wi-Fi

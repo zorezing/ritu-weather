@@ -1,0 +1,1915 @@
+{
+ "title": "Next-day air quality, Delhi NCR - December 2024 replay",
+ "truth": "CPCB measured, Dec 2024",
+ "units": "CPCB AQI from 24-h mean PM2.5 (PM2.5 sub-index only)",
+ "date_min": "2024-12-02",
+ "date_max": "2024-12-31",
+ "date_default": "2024-12-16",
+ "alert_threshold": 300,
+ "points": [
+  {
+   "id": "delhi_safdarjung",
+   "label": "Delhi (Safdarjung)",
+   "station": "IMD Lodhi Road, Delhi - IITM (site_109)"
+  },
+  {
+   "id": "delhi_palam",
+   "label": "Delhi (Palam)",
+   "station": "IGI Airport (T3), Delhi - IITM (site_106)"
+  },
+  {
+   "id": "gurugram",
+   "label": "Gurugram",
+   "station": "Vikas Sadan, Gurugram - HSPCB (site_146)"
+  },
+  {
+   "id": "noida",
+   "label": "Noida",
+   "station": "Sector-116, Noida - UPPCB (site_5122)"
+  },
+  {
+   "id": "ghaziabad",
+   "label": "Ghaziabad",
+   "station": "Sanjay Nagar, Ghaziabad - UPPCB (site_5081)"
+  },
+  {
+   "id": "faridabad",
+   "label": "Faridabad",
+   "station": "New Industrial Town, Faridabad - HSPCB (site_5340)"
+  },
+  {
+   "id": "greater_noida",
+   "label": "Greater Noida",
+   "station": "Knowledge Park-III, Greater Noida - UPPCB (site_1541)"
+  }
+ ],
+ "days": {
+  "2024-12-02": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 261,
+    "forecast_category": "Poor",
+    "actual_aqi": 264,
+    "actual_category": "Poor",
+    "persistence_aqi": 254,
+    "persistence_category": "Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 308,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 275,
+    "actual_category": "Poor",
+    "persistence_aqi": 311,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 172,
+    "forecast_category": "Moderate",
+    "actual_aqi": 188,
+    "actual_category": "Moderate",
+    "persistence_aqi": 169,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 139,
+    "forecast_category": "Moderate",
+    "actual_aqi": 120,
+    "actual_category": "Moderate",
+    "persistence_aqi": 137,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 209,
+    "forecast_category": "Poor",
+    "actual_aqi": 163,
+    "actual_category": "Moderate",
+    "persistence_aqi": 217,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-03": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 267,
+    "forecast_category": "Poor",
+    "actual_aqi": 202,
+    "actual_category": "Poor",
+    "persistence_aqi": 264,
+    "persistence_category": "Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 262,
+    "forecast_category": "Poor",
+    "actual_aqi": 235,
+    "actual_category": "Poor",
+    "persistence_aqi": 275,
+    "persistence_category": "Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 197,
+    "forecast_category": "Moderate",
+    "actual_aqi": 217,
+    "actual_category": "Poor",
+    "persistence_aqi": 188,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 120,
+    "forecast_category": "Moderate",
+    "actual_aqi": 97,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 120,
+    "persistence_category": "Moderate"
+   },
+   "faridabad": {
+    "forecast_aqi": 113,
+    "forecast_category": "Moderate",
+    "actual_aqi": 91,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 99,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 155,
+    "forecast_category": "Moderate",
+    "actual_aqi": 136,
+    "actual_category": "Moderate",
+    "persistence_aqi": 163,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-04": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 201,
+    "forecast_category": "Poor",
+    "actual_aqi": 151,
+    "actual_category": "Moderate",
+    "persistence_aqi": 202,
+    "persistence_category": "Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 222,
+    "forecast_category": "Poor",
+    "actual_aqi": 134,
+    "actual_category": "Moderate",
+    "persistence_aqi": 235,
+    "persistence_category": "Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 202,
+    "forecast_category": "Poor",
+    "actual_aqi": 93,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 217,
+    "persistence_category": "Poor"
+   },
+   "noida": {
+    "forecast_aqi": 109,
+    "forecast_category": "Moderate",
+    "actual_aqi": 61,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 127,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 98,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 46,
+    "actual_category": "Good",
+    "persistence_aqi": 97,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 97,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 52,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 91,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 128,
+    "forecast_category": "Moderate",
+    "actual_aqi": 63,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 136,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-05": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 160,
+    "forecast_category": "Moderate",
+    "actual_aqi": 62,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 151,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 129,
+    "forecast_category": "Moderate",
+    "actual_aqi": 111,
+    "actual_category": "Moderate",
+    "persistence_aqi": 134,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 96,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 84,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 93,
+    "persistence_category": "Satisfactory"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 50,
+    "forecast_category": "Good",
+    "actual_aqi": 56,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 46,
+    "persistence_category": "Good"
+   },
+   "faridabad": {
+    "forecast_aqi": 59,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 39,
+    "actual_category": "Good",
+    "persistence_aqi": 52,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 71,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 79,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 63,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-06": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 74,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 75,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 62,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 108,
+    "forecast_category": "Moderate",
+    "actual_aqi": 165,
+    "actual_category": "Moderate",
+    "persistence_aqi": 111,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 92,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 91,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 84,
+    "persistence_category": "Satisfactory"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 58,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 86,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 56,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 47,
+    "forecast_category": "Good",
+    "actual_aqi": 65,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 39,
+    "persistence_category": "Good"
+   },
+   "greater_noida": {
+    "forecast_aqi": 87,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 108,
+    "actual_category": "Moderate",
+    "persistence_aqi": 79,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-07": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 87,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 94,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 75,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 161,
+    "forecast_category": "Moderate",
+    "actual_aqi": 293,
+    "actual_category": "Poor",
+    "persistence_aqi": 165,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 96,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 199,
+    "actual_category": "Moderate",
+    "persistence_aqi": 91,
+    "persistence_category": "Satisfactory"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 87,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 132,
+    "actual_category": "Moderate",
+    "persistence_aqi": 86,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 72,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 146,
+    "actual_category": "Moderate",
+    "persistence_aqi": 65,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 116,
+    "forecast_category": "Moderate",
+    "actual_aqi": 211,
+    "actual_category": "Poor",
+    "persistence_aqi": 108,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-08": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 103,
+    "forecast_category": "Moderate",
+    "actual_aqi": 156,
+    "actual_category": "Moderate",
+    "persistence_aqi": 94,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 286,
+    "forecast_category": "Poor",
+    "actual_aqi": 305,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 293,
+    "persistence_category": "Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 199,
+    "forecast_category": "Poor",
+    "actual_aqi": 252,
+    "actual_category": "Poor",
+    "persistence_aqi": 199,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 129,
+    "forecast_category": "Moderate",
+    "actual_aqi": 135,
+    "actual_category": "Moderate",
+    "persistence_aqi": 132,
+    "persistence_category": "Moderate"
+   },
+   "faridabad": {
+    "forecast_aqi": 162,
+    "forecast_category": "Moderate",
+    "actual_aqi": 140,
+    "actual_category": "Moderate",
+    "persistence_aqi": 146,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 216,
+    "forecast_category": "Poor",
+    "actual_aqi": 213,
+    "actual_category": "Poor",
+    "persistence_aqi": 211,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-09": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 139,
+    "forecast_category": "Moderate",
+    "actual_aqi": 56,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 156,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 303,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 154,
+    "actual_category": "Moderate",
+    "persistence_aqi": 305,
+    "persistence_category": "Very Poor"
+   },
+   "noida": {
+    "forecast_aqi": 270,
+    "forecast_category": "Poor",
+    "actual_aqi": 90,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 289,
+    "persistence_category": "Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 138,
+    "forecast_category": "Moderate",
+    "actual_aqi": 51,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 135,
+    "persistence_category": "Moderate"
+   },
+   "faridabad": {
+    "forecast_aqi": 156,
+    "forecast_category": "Moderate",
+    "actual_aqi": 59,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 140,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 220,
+    "forecast_category": "Poor",
+    "actual_aqi": 71,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 213,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-10": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 69,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 88,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 56,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 164,
+    "forecast_category": "Moderate",
+    "actual_aqi": 170,
+    "actual_category": "Moderate",
+    "persistence_aqi": 154,
+    "persistence_category": "Moderate"
+   },
+   "noida": {
+    "forecast_aqi": 106,
+    "forecast_category": "Moderate",
+    "actual_aqi": 133,
+    "actual_category": "Moderate",
+    "persistence_aqi": 90,
+    "persistence_category": "Satisfactory"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 55,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 68,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 51,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 66,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 70,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 59,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-11": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 100,
+    "forecast_category": "Moderate",
+    "actual_aqi": 97,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 88,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 177,
+    "forecast_category": "Moderate",
+    "actual_aqi": 203,
+    "actual_category": "Poor",
+    "persistence_aqi": 170,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 104,
+    "forecast_category": "Moderate",
+    "actual_aqi": 234,
+    "actual_category": "Poor",
+    "persistence_aqi": 95,
+    "persistence_category": "Satisfactory"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 69,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 65,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 68,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 79,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 76,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 70,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-12": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 105,
+    "forecast_category": "Moderate",
+    "actual_aqi": 184,
+    "actual_category": "Moderate",
+    "persistence_aqi": 97,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 218,
+    "forecast_category": "Poor",
+    "actual_aqi": 313,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 203,
+    "persistence_category": "Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 204,
+    "forecast_category": "Poor",
+    "actual_aqi": 275,
+    "actual_category": "Poor",
+    "persistence_aqi": 234,
+    "persistence_category": "Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 66,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 89,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 65,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 85,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 134,
+    "actual_category": "Moderate",
+    "persistence_aqi": 76,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 136,
+    "forecast_category": "Moderate",
+    "actual_aqi": 215,
+    "actual_category": "Poor",
+    "persistence_aqi": 123,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-13": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 177,
+    "forecast_category": "Moderate",
+    "actual_aqi": 115,
+    "actual_category": "Moderate",
+    "persistence_aqi": 184,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 316,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 238,
+    "actual_category": "Poor",
+    "persistence_aqi": 313,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 232,
+    "forecast_category": "Poor",
+    "actual_aqi": 214,
+    "actual_category": "Poor",
+    "persistence_aqi": 275,
+    "persistence_category": "Poor"
+   },
+   "noida": {
+    "forecast_aqi": 284,
+    "forecast_category": "Poor",
+    "actual_aqi": 151,
+    "actual_category": "Moderate",
+    "persistence_aqi": 239,
+    "persistence_category": "Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 91,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 74,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 89,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 152,
+    "forecast_category": "Moderate",
+    "actual_aqi": 126,
+    "actual_category": "Moderate",
+    "persistence_aqi": 134,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 226,
+    "forecast_category": "Poor",
+    "actual_aqi": 110,
+    "actual_category": "Moderate",
+    "persistence_aqi": 215,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-14": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 139,
+    "forecast_category": "Moderate",
+    "actual_aqi": 92,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 115,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 251,
+    "forecast_category": "Poor",
+    "actual_aqi": 153,
+    "actual_category": "Moderate",
+    "persistence_aqi": 238,
+    "persistence_category": "Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 208,
+    "forecast_category": "Poor",
+    "actual_aqi": 120,
+    "actual_category": "Moderate",
+    "persistence_aqi": 214,
+    "persistence_category": "Poor"
+   },
+   "noida": {
+    "forecast_aqi": 171,
+    "forecast_category": "Moderate",
+    "actual_aqi": 146,
+    "actual_category": "Moderate",
+    "persistence_aqi": 151,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 77,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 200,
+    "actual_category": "Poor",
+    "persistence_aqi": 74,
+    "persistence_category": "Satisfactory"
+   },
+   "faridabad": {
+    "forecast_aqi": 141,
+    "forecast_category": "Moderate",
+    "actual_aqi": 87,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 126,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 128,
+    "forecast_category": "Moderate",
+    "actual_aqi": 97,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 110,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-15": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 119,
+    "forecast_category": "Moderate",
+    "actual_aqi": 198,
+    "actual_category": "Poor",
+    "persistence_aqi": 92,
+    "persistence_category": "Satisfactory"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 166,
+    "forecast_category": "Moderate",
+    "actual_aqi": 314,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 153,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 141,
+    "forecast_category": "Moderate",
+    "actual_aqi": 261,
+    "actual_category": "Poor",
+    "persistence_aqi": 120,
+    "persistence_category": "Moderate"
+   },
+   "noida": {
+    "forecast_aqi": 163,
+    "forecast_category": "Moderate",
+    "actual_aqi": 325,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 146,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 199,
+    "forecast_category": "Moderate",
+    "actual_aqi": 282,
+    "actual_category": "Poor",
+    "persistence_aqi": 200,
+    "persistence_category": "Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 115,
+    "forecast_category": "Moderate",
+    "actual_aqi": 304,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 97,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-16": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 216,
+    "forecast_category": "Poor",
+    "actual_aqi": 338,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 198,
+    "persistence_category": "Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 308,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 375,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 314,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 222,
+    "forecast_category": "Poor",
+    "actual_aqi": 351,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 261,
+    "persistence_category": "Poor"
+   },
+   "noida": {
+    "forecast_aqi": 326,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 405,
+    "actual_category": "Severe",
+    "persistence_aqi": 325,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 278,
+    "forecast_category": "Poor",
+    "actual_aqi": 318,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 282,
+    "persistence_category": "Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 301,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 353,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 304,
+    "persistence_category": "Very Poor"
+   }
+  },
+  "2024-12-17": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 335,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 377,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 338,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 369,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 414,
+    "actual_category": "Severe",
+    "persistence_aqi": 375,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 339,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 408,
+    "actual_category": "Severe",
+    "persistence_aqi": 351,
+    "persistence_category": "Very Poor"
+   },
+   "noida": {
+    "forecast_aqi": 392,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 387,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 405,
+    "persistence_category": "Severe"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 317,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 355,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 318,
+    "persistence_category": "Very Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 350,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 349,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 353,
+    "persistence_category": "Very Poor"
+   }
+  },
+  "2024-12-18": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 368,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 401,
+    "actual_category": "Severe",
+    "persistence_aqi": 377,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 410,
+    "forecast_category": "Severe",
+    "actual_aqi": 426,
+    "actual_category": "Severe",
+    "persistence_aqi": 414,
+    "persistence_category": "Severe"
+   },
+   "gurugram": {
+    "forecast_aqi": 402,
+    "forecast_category": "Severe",
+    "actual_aqi": 415,
+    "actual_category": "Severe",
+    "persistence_aqi": 408,
+    "persistence_category": "Severe"
+   },
+   "noida": {
+    "forecast_aqi": 370,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 343,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 387,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 354,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 327,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 355,
+    "persistence_category": "Very Poor"
+   },
+   "faridabad": {
+    "forecast_aqi": 328,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 329,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 324,
+    "persistence_category": "Very Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 344,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 330,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 349,
+    "persistence_category": "Very Poor"
+   }
+  },
+  "2024-12-19": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 379,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 389,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 401,
+    "persistence_category": "Severe"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 422,
+    "forecast_category": "Severe",
+    "actual_aqi": 420,
+    "actual_category": "Severe",
+    "persistence_aqi": 426,
+    "persistence_category": "Severe"
+   },
+   "gurugram": {
+    "forecast_aqi": 409,
+    "forecast_category": "Severe",
+    "actual_aqi": 388,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 415,
+    "persistence_category": "Severe"
+   },
+   "noida": {
+    "forecast_aqi": 334,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 374,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 343,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 326,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 340,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 327,
+    "persistence_category": "Very Poor"
+   },
+   "faridabad": {
+    "forecast_aqi": 332,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 343,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 329,
+    "persistence_category": "Very Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 328,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 315,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 330,
+    "persistence_category": "Very Poor"
+   }
+  },
+  "2024-12-20": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 367,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 387,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 389,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 416,
+    "forecast_category": "Severe",
+    "actual_aqi": 403,
+    "actual_category": "Severe",
+    "persistence_aqi": 420,
+    "persistence_category": "Severe"
+   },
+   "gurugram": {
+    "forecast_aqi": 376,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 376,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 388,
+    "persistence_category": "Very Poor"
+   },
+   "noida": {
+    "forecast_aqi": 364,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 303,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 374,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 339,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 231,
+    "actual_category": "Poor",
+    "persistence_aqi": 340,
+    "persistence_category": "Very Poor"
+   },
+   "faridabad": {
+    "forecast_aqi": 340,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 307,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 343,
+    "persistence_category": "Very Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 313,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 272,
+    "actual_category": "Poor",
+    "persistence_aqi": 315,
+    "persistence_category": "Very Poor"
+   }
+  },
+  "2024-12-21": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 381,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 327,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 387,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 398,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 352,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 403,
+    "persistence_category": "Severe"
+   },
+   "gurugram": {
+    "forecast_aqi": 364,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 356,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 376,
+    "persistence_category": "Very Poor"
+   },
+   "noida": {
+    "forecast_aqi": 307,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 184,
+    "actual_category": "Moderate",
+    "persistence_aqi": 303,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 233,
+    "forecast_category": "Poor",
+    "actual_aqi": 310,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 231,
+    "persistence_category": "Poor"
+   },
+   "faridabad": {
+    "forecast_aqi": 309,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 158,
+    "actual_category": "Moderate",
+    "persistence_aqi": 307,
+    "persistence_category": "Very Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 271,
+    "forecast_category": "Poor",
+    "actual_aqi": 210,
+    "actual_category": "Poor",
+    "persistence_aqi": 272,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-22": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 336,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 382,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 327,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 346,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 398,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 352,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 343,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 364,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 356,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 309,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 250,
+    "actual_category": "Poor",
+    "persistence_aqi": 310,
+    "persistence_category": "Very Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 213,
+    "forecast_category": "Poor",
+    "actual_aqi": 288,
+    "actual_category": "Poor",
+    "persistence_aqi": 210,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-23": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 375,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 380,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 382,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 392,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 361,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 398,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 352,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 321,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 364,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 252,
+    "forecast_category": "Poor",
+    "actual_aqi": 265,
+    "actual_category": "Poor",
+    "persistence_aqi": 250,
+    "persistence_category": "Poor"
+   },
+   "greater_noida": {
+    "forecast_aqi": 283,
+    "forecast_category": "Poor",
+    "actual_aqi": 197,
+    "actual_category": "Moderate",
+    "persistence_aqi": 288,
+    "persistence_category": "Poor"
+   }
+  },
+  "2024-12-24": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 356,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 323,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 380,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 355,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 337,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 361,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 311,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 317,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 321,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 267,
+    "forecast_category": "Poor",
+    "actual_aqi": 180,
+    "actual_category": "Moderate",
+    "persistence_aqi": 265,
+    "persistence_category": "Poor"
+   },
+   "faridabad": {
+    "forecast_aqi": 199,
+    "forecast_category": "Moderate",
+    "actual_aqi": 175,
+    "actual_category": "Moderate",
+    "persistence_aqi": 181,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-25": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 332,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 323,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 323,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 340,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 346,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 337,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 306,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 305,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 317,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 181,
+    "forecast_category": "Moderate",
+    "actual_aqi": 141,
+    "actual_category": "Moderate",
+    "persistence_aqi": 180,
+    "persistence_category": "Moderate"
+   },
+   "faridabad": {
+    "forecast_aqi": 190,
+    "forecast_category": "Moderate",
+    "actual_aqi": 114,
+    "actual_category": "Moderate",
+    "persistence_aqi": 175,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-26": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 329,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 331,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 323,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 340,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 328,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 346,
+    "persistence_category": "Very Poor"
+   },
+   "gurugram": {
+    "forecast_aqi": 288,
+    "forecast_category": "Poor",
+    "actual_aqi": 344,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 305,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 143,
+    "forecast_category": "Moderate",
+    "actual_aqi": 211,
+    "actual_category": "Poor",
+    "persistence_aqi": 141,
+    "persistence_category": "Moderate"
+   },
+   "faridabad": {
+    "forecast_aqi": 129,
+    "forecast_category": "Moderate",
+    "actual_aqi": 193,
+    "actual_category": "Moderate",
+    "persistence_aqi": 114,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-27": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 340,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 308,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 331,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 329,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 303,
+    "actual_category": "Very Poor",
+    "persistence_aqi": 328,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 213,
+    "forecast_category": "Poor",
+    "actual_aqi": 118,
+    "actual_category": "Moderate",
+    "persistence_aqi": 211,
+    "persistence_category": "Poor"
+   },
+   "faridabad": {
+    "forecast_aqi": 206,
+    "forecast_category": "Poor",
+    "actual_aqi": 153,
+    "actual_category": "Moderate",
+    "persistence_aqi": 193,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-28": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 319,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 107,
+    "actual_category": "Moderate",
+    "persistence_aqi": 308,
+    "persistence_category": "Very Poor"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 304,
+    "forecast_category": "Very Poor",
+    "actual_aqi": 133,
+    "actual_category": "Moderate",
+    "persistence_aqi": 303,
+    "persistence_category": "Very Poor"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 120,
+    "forecast_category": "Moderate",
+    "actual_aqi": 53,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 118,
+    "persistence_category": "Moderate"
+   },
+   "faridabad": {
+    "forecast_aqi": 163,
+    "forecast_category": "Moderate",
+    "actual_aqi": 37,
+    "actual_category": "Good",
+    "persistence_aqi": 153,
+    "persistence_category": "Moderate"
+   },
+   "greater_noida": {
+    "forecast_aqi": 157,
+    "forecast_category": "Moderate",
+    "actual_aqi": 63,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 165,
+    "persistence_category": "Moderate"
+   }
+  },
+  "2024-12-29": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 152,
+    "forecast_category": "Moderate",
+    "actual_aqi": 143,
+    "actual_category": "Moderate",
+    "persistence_aqi": 107,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 134,
+    "forecast_category": "Moderate",
+    "actual_aqi": 127,
+    "actual_category": "Moderate",
+    "persistence_aqi": 133,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 56,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 72,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 53,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 65,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 80,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 63,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-30": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 188,
+    "forecast_category": "Moderate",
+    "actual_aqi": 144,
+    "actual_category": "Moderate",
+    "persistence_aqi": 143,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 143,
+    "forecast_category": "Moderate",
+    "actual_aqi": 144,
+    "actual_category": "Moderate",
+    "persistence_aqi": 127,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 74,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 58,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 67,
+    "persistence_category": "Satisfactory"
+   },
+   "noida": {
+    "forecast_aqi": 187,
+    "forecast_category": "Moderate",
+    "actual_aqi": 144,
+    "actual_category": "Moderate",
+    "persistence_aqi": 175,
+    "persistence_category": "Moderate"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 76,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 69,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 72,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 81,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 74,
+    "actual_category": "Satisfactory",
+    "persistence_aqi": 80,
+    "persistence_category": "Satisfactory"
+   }
+  },
+  "2024-12-31": {
+   "delhi_safdarjung": {
+    "forecast_aqi": 186,
+    "forecast_category": "Moderate",
+    "actual_aqi": 292,
+    "actual_category": "Poor",
+    "persistence_aqi": 144,
+    "persistence_category": "Moderate"
+   },
+   "delhi_palam": {
+    "forecast_aqi": 154,
+    "forecast_category": "Moderate",
+    "actual_aqi": 268,
+    "actual_category": "Poor",
+    "persistence_aqi": 144,
+    "persistence_category": "Moderate"
+   },
+   "gurugram": {
+    "forecast_aqi": 62,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 180,
+    "actual_category": "Moderate",
+    "persistence_aqi": 58,
+    "persistence_category": "Satisfactory"
+   },
+   "ghaziabad": {
+    "forecast_aqi": 73,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 173,
+    "actual_category": "Moderate",
+    "persistence_aqi": 69,
+    "persistence_category": "Satisfactory"
+   },
+   "greater_noida": {
+    "forecast_aqi": 79,
+    "forecast_category": "Satisfactory",
+    "actual_aqi": 261,
+    "actual_category": "Poor",
+    "persistence_aqi": 74,
+    "persistence_category": "Satisfactory"
+   }
+  }
+ },
+ "alerts": [
+  {
+   "date": "2024-12-17",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 335,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 368,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 379,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 367,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-21",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 381,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-22",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 336,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-23",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 375,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-24",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 356,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-25",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 332,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-26",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 329,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-27",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 340,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-28",
+   "point": "delhi_safdarjung",
+   "forecast_aqi": 319,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-02",
+   "point": "delhi_palam",
+   "forecast_aqi": 308,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-09",
+   "point": "delhi_palam",
+   "forecast_aqi": 303,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-13",
+   "point": "delhi_palam",
+   "forecast_aqi": 316,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-16",
+   "point": "delhi_palam",
+   "forecast_aqi": 308,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-17",
+   "point": "delhi_palam",
+   "forecast_aqi": 369,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "delhi_palam",
+   "forecast_aqi": 410,
+   "category": "Severe"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "delhi_palam",
+   "forecast_aqi": 422,
+   "category": "Severe"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "delhi_palam",
+   "forecast_aqi": 416,
+   "category": "Severe"
+  },
+  {
+   "date": "2024-12-21",
+   "point": "delhi_palam",
+   "forecast_aqi": 398,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-22",
+   "point": "delhi_palam",
+   "forecast_aqi": 346,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-23",
+   "point": "delhi_palam",
+   "forecast_aqi": 392,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-24",
+   "point": "delhi_palam",
+   "forecast_aqi": 355,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-25",
+   "point": "delhi_palam",
+   "forecast_aqi": 340,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-26",
+   "point": "delhi_palam",
+   "forecast_aqi": 340,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-27",
+   "point": "delhi_palam",
+   "forecast_aqi": 329,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-28",
+   "point": "delhi_palam",
+   "forecast_aqi": 304,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-17",
+   "point": "gurugram",
+   "forecast_aqi": 339,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "gurugram",
+   "forecast_aqi": 402,
+   "category": "Severe"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "gurugram",
+   "forecast_aqi": 409,
+   "category": "Severe"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "gurugram",
+   "forecast_aqi": 376,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-21",
+   "point": "gurugram",
+   "forecast_aqi": 364,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-22",
+   "point": "gurugram",
+   "forecast_aqi": 343,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-23",
+   "point": "gurugram",
+   "forecast_aqi": 352,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-24",
+   "point": "gurugram",
+   "forecast_aqi": 311,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-25",
+   "point": "gurugram",
+   "forecast_aqi": 306,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-16",
+   "point": "noida",
+   "forecast_aqi": 326,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-17",
+   "point": "noida",
+   "forecast_aqi": 392,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "noida",
+   "forecast_aqi": 370,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "noida",
+   "forecast_aqi": 334,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "noida",
+   "forecast_aqi": 364,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-21",
+   "point": "noida",
+   "forecast_aqi": 307,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-17",
+   "point": "ghaziabad",
+   "forecast_aqi": 317,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "ghaziabad",
+   "forecast_aqi": 354,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "ghaziabad",
+   "forecast_aqi": 326,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "ghaziabad",
+   "forecast_aqi": 339,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-22",
+   "point": "ghaziabad",
+   "forecast_aqi": 309,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "faridabad",
+   "forecast_aqi": 328,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "faridabad",
+   "forecast_aqi": 332,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "faridabad",
+   "forecast_aqi": 340,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-21",
+   "point": "faridabad",
+   "forecast_aqi": 309,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-16",
+   "point": "greater_noida",
+   "forecast_aqi": 301,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-17",
+   "point": "greater_noida",
+   "forecast_aqi": 350,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-18",
+   "point": "greater_noida",
+   "forecast_aqi": 344,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-19",
+   "point": "greater_noida",
+   "forecast_aqi": 328,
+   "category": "Very Poor"
+  },
+  {
+   "date": "2024-12-20",
+   "point": "greater_noida",
+   "forecast_aqi": 313,
+   "category": "Very Poor"
+  }
+ ],
+ "scorecard": [
+  {
+   "point": "delhi_safdarjung",
+   "mae_model": 26.8,
+   "mae_persistence": 28.1,
+   "cat_acc_model": 0.667,
+   "cat_acc_persistence": 0.6,
+   "alert_tp": 11,
+   "alert_fp": 1,
+   "alert_fn": 1,
+   "n_days": 30
+  },
+  {
+   "point": "delhi_palam",
+   "mae_model": 30.9,
+   "mae_persistence": 32.3,
+   "cat_acc_model": 0.567,
+   "cat_acc_persistence": 0.533,
+   "alert_tp": 12,
+   "alert_fp": 4,
+   "alert_fn": 3,
+   "n_days": 30
+  },
+  {
+   "point": "gurugram",
+   "mae_model": 27.6,
+   "mae_persistence": 28.9,
+   "cat_acc_model": 0.56,
+   "cat_acc_persistence": 0.56,
+   "alert_tp": 9,
+   "alert_fp": 0,
+   "alert_fn": 2,
+   "n_days": 25
+  },
+  {
+   "point": "noida",
+   "mae_model": 42.2,
+   "mae_persistence": 45.6,
+   "cat_acc_model": 0.538,
+   "cat_acc_persistence": 0.385,
+   "alert_tp": 5,
+   "alert_fp": 1,
+   "alert_fn": 1,
+   "n_days": 13
+  },
+  {
+   "point": "ghaziabad",
+   "mae_model": 22.3,
+   "mae_persistence": 22.5,
+   "cat_acc_model": 0.467,
+   "cat_acc_persistence": 0.5,
+   "alert_tp": 3,
+   "alert_fp": 2,
+   "alert_fn": 2,
+   "n_days": 30
+  },
+  {
+   "point": "faridabad",
+   "mae_model": 20.1,
+   "mae_persistence": 19.5,
+   "cat_acc_model": 0.524,
+   "cat_acc_persistence": 0.571,
+   "alert_tp": 3,
+   "alert_fp": 1,
+   "alert_fn": 0,
+   "n_days": 21
+  },
+  {
+   "point": "greater_noida",
+   "mae_model": 24.4,
+   "mae_persistence": 26.0,
+   "cat_acc_model": 0.458,
+   "cat_acc_persistence": 0.458,
+   "alert_tp": 4,
+   "alert_fp": 1,
+   "alert_fn": 1,
+   "n_days": 24
+  }
+ ]
+}

@@ -41,7 +41,11 @@ and `docs/HANDOFF_FOR_APP_TEAM.md` before changing anything.
    absolute values. (Absolute training failed: ECMWF dewpoint
    MAE 4.18 vs raw 1.06.)
 3. Features come only from forecasts + calendar + static
-   point data. No truth-derived features (leakage).
+   point data, plus ONE approved exception (2026-11-30):
+   persistence = truth at (valid_time − lead_hours), the
+   latest observation available at issue time. Past-only, so
+   not leakage; live operation needs a recent-observations
+   feed. Any other truth-derived feature is leakage.
 4. Truth labelling: IMD/CPCB = headline truth. ERA5/CAMS =
    interim stand-ins; any score or UI text using them must
    say so. Never quote ERA5 scores as Delhi skill.

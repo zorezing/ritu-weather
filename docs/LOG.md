@@ -97,6 +97,25 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   MOS GFS (1.87). Next ideas: more training years for daily
   models; IMD hourly truth (Gate 0); CPCB from laptop.
 
+## 2026-11-30 — daily IMD models: all 7 points + 2023 data
+
+- Extended `src/train_daily_imd.py` to all 7 points and
+  fetched 2023 data (Previous Runs + IMD daily, all points).
+  Data findings: 2023 Previous Runs has GFS temperature only
+  (dewpoint/wind/precip all null) and NO ECMWF day1 at all —
+  so 2023 helps GFS only. Daily features reduced to
+  temperature-only for year consistency.
+- Result (Dec 2024 vs IMD, 7-point mean MAE): adding 2023
+  **fixed GFS daily** — Tmax 2.27→1.16 (raw 1.39,
+  persistence 1.15; beats persistence at 4/7 points), Tmin
+  2.38→1.08 (raw 5.96, persistence 1.00). ECMWF daily
+  unchanged (Tmax 1.27, Tmin 1.48; both beat raw). Best
+  single: ECMWF Tmax Safdarjung 1.05.
+- Lesson recorded: daily models were data-starved (256
+  train days); 619 days fixed them. More years = highest
+  leverage. 2022 GFS Previous Runs may exist — worth a
+  probe later.
+
 ## Open items
 
 - CPCB measured PM2.5 (retry from laptop / OpenAQ key).

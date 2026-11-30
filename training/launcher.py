@@ -81,10 +81,57 @@ def claim_owner(registry: Registry, job_id: str) -> str | None:
         return None
 
 
+def reclaim_stale_claims(registry: Registry, worker: str,
+                         timeout_seconds: float) -> list[str]:
+    """Take back jobs whose claim is older than the timeout and has
+    no result yet (the other laptop claimed but never finished --
+    e.g. it is off). Returns reclaimed job ids. Claims owned by
+    `worker` itself are never reclaimed."""
+    reclaimed = []
+    now = time.time()
+    for p in (registry.dir / "claims").glob("*.claim"):
+        job_id = p.stem
+        if (registry.dir / "results" / f"{job_id}.json").exists():
+            continue
+        try:
+            claim = json.loads(p.read_text())
+        except (OSError, json.JSONDecodeError):
+            claim = {}
+        if claim.get("worker") == worker:
+            continue
+        claimed_at = claim.get("at") or p.stat().st_mtime
+        if now - float(claimed_at) > timeout_seconds:
+            p.unlink(missing_ok=True)
+            reclaimed.append(job_id)
+            print(f"[{worker}] reclaimed stale claim {job_id} "
+                  f"(was {claim.get('worker')}, "
+                  f"{int(now - float(claimed_at))}s old)")
+    return reclaimed
+
+
+def target_counts(registry: Registry, kind: str | None,
+                  minimal: bool) -> dict:
+    """Status counts over the jobs this launcher is responsible for."""
+    entries = registry.load()
+    counts = {"pending": 0, "running": 0, "done": 0, "failed": 0}
+    for job_id, e in entries.items():
+        if minimal and job_id not in MINIMAL_JOB_IDS:
+            continue
+        if kind and e.get("kind") != kind:
+            continue
+        counts[e["status"]] = counts.get(e["status"], 0) + 1
+    return counts
+
+
 def run_one(registry: Registry, worker: str, kind: str | None,
-            minimal: bool = False, sync: str = "none") -> bool:
+            minimal: bool = False, sync: str = "none",
+            claim_timeout_seconds: float = 900) -> bool:
     if sync == "git":
         git_pull()
+    reclaimed = reclaim_stale_claims(registry, worker, claim_timeout_seconds)
+    if reclaimed and sync == "git":
+        git_commit_push(registry.dir,
+                        f"reclaim stale claims by {worker}: {', '.join(reclaimed)}")
     job = registry.claim_next(worker, kind=kind,
                               job_ids=MINIMAL_JOB_IDS if minimal else None)
     if job is None:
@@ -129,12 +176,16 @@ def main() -> None:
     ap.add_argument("--kind", choices=["mos", "convgru", "pollution"], default=None)
     ap.add_argument("--once", action="store_true", help="train one job then exit")
     ap.add_argument("--minimal", action="store_true",
-                    help="bare minimum: only the 4 headline jobs "
-                         "(Safdarjung temp+dewpoint, +24h, GFS+ECMWF)")
+                    help="bare minimum: only the 5 headline jobs "
+                         "(Safdarjung temp+dewpoint, +24h, GFS+ECMWF, plus PM2.5)")
     ap.add_argument("--list", action="store_true", help="print job status and exit")
     ap.add_argument("--sync", choices=["none", "git"], default="none")
     ap.add_argument("--poll-seconds", type=int, default=30,
                     help="wait between queue checks when no job is pending")
+    ap.add_argument("--claim-timeout-minutes", type=float, default=15,
+                    help="take over a job claimed by another laptop if it "
+                         "has no result after this many minutes "
+                         "(default 15; MOS jobs take seconds)")
     args = ap.parse_args()
 
     registry = Registry(args.shared_dir)
@@ -147,13 +198,22 @@ def main() -> None:
           f"(kind={args.kind or 'all'})")
     while True:
         did = run_one(registry, args.worker, args.kind,
-                      minimal=args.minimal, sync=args.sync)
+                      minimal=args.minimal, sync=args.sync,
+                      claim_timeout_seconds=args.claim_timeout_minutes * 60)
         if args.once:
             break
         if not did:
+            counts = target_counts(registry, args.kind, args.minimal)
+            if counts["pending"] == 0 and counts["running"] == 0:
+                print(f"[{args.worker}] all jobs finished "
+                      f"(done={counts['done']}, failed={counts['failed']}) -- exiting")
+                break
             registry.heartbeat(args.worker, {"job_id": None, "phase": "waiting",
                                              "progress": 0.0})
-            print(f"[{args.worker}] no pending jobs -- waiting {args.poll_seconds}s")
+            print(f"[{args.worker}] {counts['running']} job(s) claimed by other "
+                  f"laptop(s), none pending -- waiting {args.poll_seconds}s "
+                  f"(stale claims are taken over after "
+                  f"{args.claim_timeout_minutes:g} min)")
             time.sleep(args.poll_seconds)
 
 

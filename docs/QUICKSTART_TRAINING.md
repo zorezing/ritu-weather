@@ -10,8 +10,13 @@ temperature + dewpoint for GFS/ECMWF, plus PM2.5). No GPU needed.
 cd D:\games\project\ritu-weather
 git pull
 .venv\Scripts\activate
-pip install -r requirements.txt lightgbm
+pip install -r requirements-mos-minimal.txt
 ```
+
+That minimal file is enough for the 5 bare-minimum jobs and
+includes `truststore` (fixes the Windows SSL/antivirus fetch
+error) and `matplotlib` (learning-curve graphs). The full
+`requirements.txt` also works but pulls the heavier Phase 2 stack.
 
 ## 2. Data (one laptop only, then copy the `data\` folder to the other)
 
@@ -40,6 +45,13 @@ python -m training.launcher --worker laptop2 --shared-dir runs --sync git --mini
 The two laptops split the 5 jobs between themselves via git —
 no setup needed. Each job takes a few seconds. Check status
 anytime with `--list` instead of training.
+
+If only one laptop is on, it does all 5 jobs itself. If the
+other laptop claimed a job but never finished (e.g. it was
+switched off), the running laptop automatically takes the job
+over after 15 minutes (`--claim-timeout-minutes` to change).
+When everything is done the launcher exits on its own — no
+more endless "waiting" message.
 
 Do NOT double-click `start_training.bat` — that runs the full
 112-job queue, not the bare minimum.

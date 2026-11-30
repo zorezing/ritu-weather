@@ -26,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-from training.jobs import Registry
+from training.jobs import MINIMAL_JOB_IDS, Registry
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,8 +51,10 @@ def git_sync(shared_dir: Path, push: bool) -> None:
         print(f"[sync] git sync failed (continuing): {e}")
 
 
-def run_one(registry: Registry, worker: str, kind: str | None) -> bool:
-    job = registry.claim_next(worker, kind=kind)
+def run_one(registry: Registry, worker: str, kind: str | None,
+            minimal: bool = False) -> bool:
+    job = registry.claim_next(worker, kind=kind,
+                              job_ids=MINIMAL_JOB_IDS if minimal else None)
     if job is None:
         return False
     print(f"[{worker}] claimed {job.job_id}")
@@ -81,6 +83,9 @@ def main() -> None:
                     help="shared registry dir (LAN folder / synced folder / runs/)")
     ap.add_argument("--kind", choices=["mos", "convgru"], default=None)
     ap.add_argument("--once", action="store_true", help="train one job then exit")
+    ap.add_argument("--minimal", action="store_true",
+                    help="bare minimum: only the 4 headline jobs "
+                         "(Safdarjung temp+dewpoint, +24h, GFS+ECMWF)")
     ap.add_argument("--list", action="store_true", help="print job status and exit")
     ap.add_argument("--sync", choices=["none", "git"], default="none")
     ap.add_argument("--poll-seconds", type=int, default=30,
@@ -98,7 +103,7 @@ def main() -> None:
     while True:
         if args.sync == "git":
             git_sync(Path(args.shared_dir), push=False)
-        did = run_one(registry, args.worker, args.kind)
+        did = run_one(registry, args.worker, args.kind, minimal=args.minimal)
         if args.sync == "git" and did:
             git_sync(Path(args.shared_dir), push=True)
         if args.once:

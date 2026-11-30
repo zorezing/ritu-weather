@@ -68,6 +68,13 @@ python -m training.dashboard --port 8765          # http://localhost:8765
 
 On Windows just double-click `start_training.bat` and
 `start_dashboard.bat`.
+
+Bare-minimum mode (4 headline jobs only — Safdarjung temperature +
+dewpoint, +24 h, GFS + ECMWF):
+
+```bash
+python -m training.launcher --worker laptop-a --minimal --once  # x4
+```
 Planned stack: Python 3.11+, `requests`, `xarray`, `lightgbm`,
 `scikit-learn`, and PyTorch only if Phase 4 is gated in.
 

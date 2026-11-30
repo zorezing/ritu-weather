@@ -29,6 +29,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "configs" / "delhi_ncr.yaml"
 
+# Bare-minimum set: headline point, two targets, +24 h, both models.
+# Train only these when you want a quick sanity result instead of the
+# full 112-job MOS sweep (launcher --minimal).
+MINIMAL_JOB_IDS = [
+    f"mos-delhi_safdarjung-{target}-24h-{model}"
+    for target in ("temperature_2m", "dew_point_2m")
+    for model in ("gfs_seamless", "ecmwf_ifs025")
+]
+
 MOS_TARGETS = ["temperature_2m", "dew_point_2m", "relative_humidity_2m",
                "precipitation"]
 MOS_MODELS = ["gfs_seamless", "ecmwf_ifs025"]
@@ -102,7 +111,8 @@ class Registry:
         tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
         os.replace(tmp, self.path)
 
-    def claim_next(self, worker: str, kind: str | None = None) -> Job | None:
+    def claim_next(self, worker: str, kind: str | None = None,
+                   job_ids: list[str] | None = None) -> Job | None:
         """Atomically claim the next pending job for `worker`."""
         data = self.load()
         for job_id in sorted(data):
@@ -110,6 +120,8 @@ class Registry:
             if entry["status"] != "pending":
                 continue
             if kind and entry["kind"] != kind:
+                continue
+            if job_ids is not None and job_id not in job_ids:
                 continue
             claim = self.dir / "claims" / f"{job_id}.claim"
             try:

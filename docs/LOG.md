@@ -390,3 +390,53 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   results with per-point n and treat Noida's December as unreliable;
   (c) 2023 CPCB for the other 6 points only helps if (a) is solved.
 
+## 2026-12-01 — benchmark vs IITM official forecast, Dec 2024 (local agent) — APPROXIMATE
+
+- **Source:** CPCB daily "Air Quality Status for Delhi & NCR" bulletins
+  `AQ-NCR-DDMMYYYY.pdf`, 1–31 Dec 2024 + 1 Jan 2025 (32 PDFs, all
+  available). Note: **cpcb.nic.in's TLS certificate expired on
+  2026-11-17**. cpcb.nic.in redirects to **cpcb.gov.in**, which serves the
+  same `/uploads/AQM/` path with a valid certificate; certificate checks
+  were never disabled. Wayback has no Dec 2024 copies.
+- **Extracted:** from bulletin D, the "Forecast by IITM (Delhi)" category
+  for D+1 (the first column; the parser checks that its date is D+1); from
+  bulletin D+1, the actual Delhi AQI ("Average of past 24 hours at 4 PM",
+  city average of ~38 stations). 31 IITM pairs; 30 days in common with our
+  model (targets 2–31 Dec).
+- **Methods:** IITM official; **our model** = committed default-mode
+  daily AQI model (2055e50; the reproduction matched the committed MAEs
+  exactly), with Safdarjung + Palam predicted PM2.5 averaged, then
+  converted to CPCB AQI category; **persistence** = today's bulletin
+  category.
+- **Result (category accuracy vs actual Delhi city category, n=30):**
+
+| method | exact category | within 1 category | Severe days hit (of 6) | Very Poor+ alert TP/FP/FN |
+|---|---|---|---|---|
+| IITM official | **67%** (20/30) | 97% | 5 | 11/2/2 |
+| Our model (Safd+Palam) | 43% (13/30) | 93% | 1 | 11/1/2 |
+| Tomorrow = today | 40% (12/30) | 93% | 4 | 11/2/2 |
+
+  (IITM on all 31 pairs: 65%.)
+- **Why "approximate":** we forecast a different quantity.
+  (1) The city AQI is the worst sub-index across pollutants (PM10 often
+  co-prominent); ours is PM2.5 only. (2) City = ~38-station average;
+  ours = 2 stations. (3) City window ends at 4 PM; ours is a calendar day
+  (00–24 IST). (4) Issue time: IITM's forecast comes out ~4 PM on day D;
+  ours uses all of day D's data, which favours us.
+- **The mismatch is large:** a *perfect* forecast of our own target
+  (actual next-day Safd+Palam PM2.5 → category) scores only **67%**
+  against the city category, the same as IITM. Our target's AQI is lower
+  than the city AQI on 30/30 days (mean 250 vs 294). So this benchmark
+  cannot separate forecast skill from target mismatch.
+- **Honest reading:** on the official Delhi category, IITM beats us
+  clearly (67% vs 43%) and catches Severe days (5/6 vs 1/6) and the
+  28 Dec clean-out (forecast Moderate; we and persistence said Very
+  Poor). Our model is only slightly better than persistence here
+  (43% vs 40%), and our Very Poor+ alerts are equal to IITM's on TP/FN
+  with one fewer FP. **Do not claim we beat the official forecast.**
+  A fair comparison needs either a city-level target (mean of Delhi
+  CPCB stations, all pollutants, 4 PM window) or IITM point forecasts.
+- Scripts and per-day table are in the local agent's scratchpad, not
+  committed. A permanent `src/` scorer would need the model owner's
+  approval.
+

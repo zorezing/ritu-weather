@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| local | `docs/LOG.md` (CPCB bulletin / IITM forecast benchmark) | 2026-12-01 |
+| — | — | — |

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ritu Air</string>
+    <string name="widget_full_label">Ritu Air (4×2)</string>
+    <string name="widget_compact_label">Ritu Air (2×1)</string>
+    <string name="widget_full_description">Next 24 h air quality forecast with the CPCB scale</string>
+    <string name="widget_compact_description">Next 24 h AQI and category</string>
+</resources>

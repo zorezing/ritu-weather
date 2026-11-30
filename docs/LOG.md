@@ -526,3 +526,41 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   as written. Using tomorrow's forecast could improve the
   model; it needs re-evaluation on the same December test.
 
+## 2026-12-01 — Android app + home-screen widget (local agent)
+
+- **`android/`**: "Ritu Air" (`com.ritu.air`), Kotlin, minSdk 26,
+  target/compileSdk 37. It reads only
+  https://ritu-air-ncr.vercel.app/api/forecast.json (feed v1, exactly as
+  in `docs/API_CONTRACT.md`; unknown keys ignored; version ≠ 1 →
+  "Update the app"). Data order: network → DataStore cache → bundled
+  `sample_forecast.json` (copy of `web/api/forecast.json`, 2026-12-01,
+  labelled "Sample data" when shown). `status: "no data"` → grey "No
+  data", never a number.
+- **Widget** (Glance 1.2.0), 4×2 and 2×1: wind icon + "Air quality" +
+  area (default: chosen area, else the first alert, else Greater Noida);
+  "Next 24 h" (never "Tomorrow" / "Live") AQI in its category colour +
+  pill; 6-segment CPCB bar drawn as a bitmap with a marker; "Now …";
+  alert text or a category tip; "Station data until h:mm a, d MMM". Tap
+  opens the app. **App** (Compose M3): 7 rows (Now / Next 24 h), tap to
+  set the widget's area, per-area share (alert or category text + site
+  link), refresh, footer with `truth_note` + sources. WorkManager
+  hourly + on app open + when a widget is added.
+- **Build:** `./gradlew assembleDebug` succeeds → 
+  `android/app/build/outputs/apk/debug/app-debug.apk` (15.6 MB). 6 JVM
+  unit tests pass (sample parses; default area; no-data; version 2 →
+  update; garbage input never throws; categories/date format).
+  Stack: AGP 9.5.3 (built-in Kotlin), Kotlin 2.4.21, Gradle 9.6.0
+  (wrapper generated from the SHA-256-verified official zip and
+  pinned with `distributionSha256Sum`), Compose BOM 2026.09.00.
+- **Environment differences from the task brief:** SDK is at
+  `D:dfiles` (not `%LOCALAPPDATA%\Android\Sdk`; that's what
+  Android Studio is configured with). Android Studio's JBR is JDK 25,
+  not 17; it builds fine, emitting Java 17 bytecode. Only platform 37.0
+  is installed, but Compose BOM 2026.11.01 (Compose 1.13) needs
+  **platform 37.1**, so BOM 2026.09.00 (Compose 1.12.1) is used. Install
+  SDK Platform 37.1 to move up.
+- **Not verified on a device:** no phone was connected (`adb devices`
+  empty), and the emulator (`Medium_Phone_API_37.0`) cannot start: C:
+  has 4.7 GB free and the AVD needs 12 GB. The widget layout has not
+  been seen on a screen yet.
+

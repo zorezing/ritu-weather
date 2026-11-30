@@ -30,7 +30,7 @@ great-circle.
 
 | Point | Point lat, lon | CPCB station (used) | Station lat, lon | Dist (km) | Valid hours kept | Flatline h dropped |
 |---|---|---|---|---|---|---|
-| delhi_safdarjung | 28.58, 77.21 | site_109 IMD Lodhi Road, Delhi - IITM (Mausam Bhawan) | 28.5918, 77.2273 | 2.1 | 8,673 (98.7%) | 0 |
+| delhi_safdarjung | 28.58, 77.21 | site_109 IMD Lodhi Road, Delhi - IITM (Mausam Bhawan) — **2023 + 2024** | 28.5918, 77.2273 | 2.1 | 2024: 8,673 (98.7%); 2023: 8,552 (97.6%) | 2024: 0; 2023: 12 |
 | delhi_palam | 28.56, 77.10 | site_106 IGI Airport (T3), Delhi - IITM | 28.5628, 77.1180 | 1.8 | 8,711 (99.2%) | 0 |
 | gurugram | 28.46, 77.03 | site_146 Vikas Sadan, Gurugram - HSPCB | 28.4501, 77.0263 | 1.2 | 8,293 (94.4%) | 37 |
 | noida | 28.54, 77.39 | site_5122 Sector-116, Noida - UPPCB | 28.5692, 77.3938 | 3.3 | 8,490 (96.7%) | 11 |
@@ -51,8 +51,17 @@ Safdarjung uses site_109, not the first candidate site_5395 "Lodhi
 Road, Delhi - IITM" (0.7 km away), because site_109 is the file the user
 downloaded.
 
-Whole days with no data (the trainer shifts by row, so these misalign
-the next-day target; see LOG): Greater Noida 17 (incl. 25 Dec),
+Safdarjung 2023 (added 2026-12-01): CPCB CCR raw 1-hour file
+`Raw_Data_2023_site_109_imd_lodhi_road_delhi_iitm_1Hr.csv`, same station,
+downloaded by hand. Same QC, joined with 2024 into
+`cpcb_delhi_safdarjung.csv` (17,225 h, 2023-01-01 to 2024-12-31; the
+2024 part is byte-identical to before). Weather inputs for
+Safdarjung were refetched for 2023–2024 with `src/fetch_openmeteo.py` and
+`src/fetch_blh.py`; the 2024 values are identical. 2023 has no ECMWF
+day-1 forecast columns (all null; known Open-Meteo Previous Runs limitation).
+
+Whole days with no data (fixed in the trainer at dd3223d, which reindexes
+by calendar and requires ≥18 h per daily mean): Greater Noida 17 (incl. 25 Dec),
 Faridabad 8, Gurugram 1, Noida 1 (25 Dec), others 0.
 
 Noida: CPCB's nearest-station lookup returned site_100427

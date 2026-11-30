@@ -343,3 +343,50 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   NaN. Verified with synthetic gaps. CPCB scores from
   8ec099bb predate this fix — laptop re-run required;
   numbers may move slightly where days were missing/short.
+
+## 2026-12-01 — calendar fix re-run + 2023 CPCB for Safdarjung (local agent)
+
+- Re-ran on the laptop after Kavi's dd3223d (calendar reindex before
+  shift, ≥18 h daily-mean rule). Truth CPCB-measured, all 7 points,
+  Dec 2024, default mode:
+
+| point | MAE model | MAE persist | cat acc | (persist) | alerts TP/FP/FN | n test days |
+|---|---|---|---|---|---|---|
+| delhi_safdarjung (2024 only) | 26.4 | 28.1 | 70% | 60% | 11/0/1 | 30 |
+| delhi_palam | 30.9 | 32.3 | 57% | 53% | 12/4/3 | 30 |
+| gurugram | 27.6 | 28.9 | 56% | 56% | 9/0/2 | 25 |
+| noida | 42.2 | 45.6 | 54% | 38% | 5/1/1 | **13** |
+| ghaziabad | 22.3 | 22.5 | 47% | 50% | 3/2/2 | 30 |
+| faridabad | 20.1 | **19.5** | 52% | 57% | 3/1/0 | 21 |
+| greater_noida | 24.4 | 26.0 | 46% | 46% | 4/1/1 | 24 |
+
+  Mean MAE 27.7 vs persistence 29.0 µg/m³; category 54% vs 52%. The
+  model beats persistence on MAE at 6 of 7 points; **Faridabad is now
+  worse** (20.1 vs 19.5). Under the 18 h rule the test sets differ by
+  point (13–30 days). Noida has only 13 scorable December days, too few
+  to trust. Means across points with different n are rough.
+- **2023 CPCB for Safdarjung:** the user downloaded site_109 2023 by hand
+  (97.8% valid hours, smog season Nov 186 / Dec 146 µg/m³). Joined with
+  2024. Fetched Safdarjung weather inputs for 2023 (2024 values
+  identical). **Result: no improvement.** MAE 26.4 → **26.8** (persist
+  28.1), category 70% → 67%, alerts 11/0/1 → 11/1/1 (28 Dec false
+  alarm returns), trees 45 → 16. Other 6 points unchanged.
+- **Caveat:** 2023 has **no ECMWF day-1 forecasts** (Open-Meteo Previous
+  Runs limitation, see the 2026-11-30 IMD entry). The model saw the 2023
+  winter only through persistence, lags, calendar and lagged ERA5
+  BLH/wind; all forecast features were NaN. This is a weak test of
+  "a previous winter helps", not proof that it doesn't. The 0.4 µg/m³
+  change is within noise for 30 days.
+- **Committed outputs = with 2023** (the planned change, decided before
+  scoring). Reverting to 2024-only because it scored better on December
+  would be test-set selection. The 2024-only Safdarjung result is
+  recorded above for reference.
+- **Honest claim now:** next-day PM2.5 on CPCB truth is a small
+  improvement over persistence (mean ~1.3 µg/m³, 6/7 points). It does
+  not anticipate onsets (16 Dec missed) and alerts are mostly
+  persistence alerts.
+- Options for Kavi (model side): (a) a 2023 forecast source with ECMWF
+  or GFS weather fields, so 2023 rows have real features; (b) report
+  results with per-point n and treat Noida's December as unreliable;
+  (c) 2023 CPCB for the other 6 points only helps if (a) is solved.
+

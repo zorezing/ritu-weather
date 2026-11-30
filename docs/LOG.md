@@ -478,3 +478,51 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
 - Still open (unchanged): final hosting is a joint decision
   (HANDOFF §6); Open-Meteo free tier is non-commercial only.
 
+## 2026-12-01 — live forecast + /api/forecast.json (local agent)
+
+- **New `src/predict_live.py`** (user-approved, under claim). It uses
+  the same model as the Dec 2024 evaluation (`daily_frame` +
+  `fit_model`, default mode). December is still never trained on, so
+  the published scorecard describes this model. Writes
+  `web/api/forecast.json` (contract v1).
+- **Live inputs vs training:**
+  - PM2.5: the same 7 CPCB stations via OpenAQ v3, same QC, ≥18 h
+    per 24 h block.
+  - ECMWF day-1 forecast: same Previous Runs API and same definition
+    as training (exact match).
+  - **Source swap: BLH / 10 m wind come from the Open-Meteo forecast
+    API (`past_days`) instead of ERA5**, because ERA5 lags about 5 days.
+    Same variables, units (m, km/h) and one-day lag; different model.
+- **OpenAQ CPCB feed latency:** CPCB data arrives in batches.
+  At 03:00 IST on 1 Dec, every station's latest value was about
+  19:00 IST on 30 Nov (the US Embassy AirNow feed was ~1 h old). So
+  the forecast is anchored to each station's last observation
+  (`data_until`). "Today" = the 24 h up to it; "tomorrow" = the next 24 h.
+  More than 12 h stale → "no data" (never guessed).
+- **First live run (issued 2026-12-01 03:03 IST, data until 30 Nov
+  19:00–20:00):** all 7 points ok. Forecasts stay close to today's
+  values (as expected; persistence-like). Greater Noida 317 → 313
+  Very Poor = alert. **Check:** Faridabad today 64 (Satisfactory) is
+  much lower than its neighbours (183–317). It may be real; compare with
+  CPCB's dashboard before trusting it.
+- **Site:** home page now reads `/api/forecast.json` (the same source as
+  the app). The December replay moved to `december.html`.
+  `web/vercel.json` sets `Cache-Control: no-cache, max-age=0,
+  must-revalidate`, `Access-Control-Allow-Origin: *` and
+  `Content-Type: application/json; charset=utf-8` on
+  `/api/forecast.json`. Verified with `curl -i` on
+  https://ritu-air-ncr.vercel.app/api/forecast.json (200, all three
+  headers). `docs/API_CONTRACT.md` now documents this endpoint
+  exactly; the `/v1/...` endpoints are marked as planned.
+- **Not automated:** the feed is a snapshot. It updates only when
+  someone runs `python src/predict_live.py` (with `OPENAQ_API_KEY`) and
+  then `cd web && vercel --prod`. A schedule (e.g. a nightly job at
+  ~21:00 IST) is the next step for the app.
+- **Finding for Kavi (model side):** in `train_daily_aqi.daily_frame`
+  the comment says the `fcst_*` columns are "the +24h forecast valid
+  tomorrow", but the code joins them on date D, so they are the day-1
+  forecast **valid for day D (today)**. Not leakage, but the model
+  never sees tomorrow's weather. `predict_live.py` matches the code
+  as written. Using tomorrow's forecast could improve the
+  model; it needs re-evaluation on the same December test.
+

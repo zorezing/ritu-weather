@@ -60,6 +60,14 @@ Safdarjung were refetched for 2023–2024 with `src/fetch_openmeteo.py` and
 `src/fetch_blh.py`; the 2024 values are identical. 2023 has no ECMWF
 day-1 forecast columns (all null; known Open-Meteo Previous Runs limitation).
 
+Live feed (2026-12-01, `src/predict_live.py`): the same 7 stations
+via **OpenAQ v3** (locations 5634, 5650, 301, 6988, 10919, 10920, 6978;
+provider CPCB; newest PM2.5 sensor), with the same QC. OpenAQ receives CPCB
+data in batches (latest value often ~19:00 IST until the next batch).
+Live BLH and 10 m wind: **Open-Meteo forecast API** (`past_days`) in
+place of ERA5 (which lags ~5 days); ECMWF day-1 weather: Open-Meteo
+Previous Runs API (same as training).
+
 Whole days with no data (fixed in the trainer at dd3223d, which reindexes
 by calendar and requires ≥18 h per daily mean): Greater Noida 17 (incl. 25 Dec),
 Faridabad 8, Gurugram 1, Noida 1 (25 Dec), others 0.

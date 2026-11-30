@@ -74,6 +74,8 @@ button {
 button:hover { border-color: var(--text-2); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .reveal { margin-left: auto; font-weight: 600; }
+.status { font-size: 0.95rem; }
+a { color: var(--series-forecast); }
 .reveal[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
 
 .banner {

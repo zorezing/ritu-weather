@@ -1,5 +1,80 @@
 # API contract (v1 draft) — what the application receives
 
+## IMPLEMENTED: GET /api/forecast.json (feed version 1)
+
+**Live now** at `https://ritu-air-ncr.vercel.app/api/forecast.json`
+(static file, Vercel project `ritu-air-ncr`). This is the only
+endpoint that exists today. The website home page reads this same
+file, so the app and the site always show the same numbers.
+
+Produced by `src/predict_live.py` (writes `web/api/forecast.json`),
+then deployed with `cd web && vercel --prod`. It updates only when
+someone re-runs and redeploys (no schedule yet).
+
+Response headers (set in `web/vercel.json`):
+
+```
+Cache-Control: no-cache, max-age=0, must-revalidate
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+```
+
+Body (all keys always present; values may be `null` as stated):
+
+```json
+{
+  "version": 1,
+  "issued": "2026-12-01T03:03+05:30",
+  "forecast_for": "2026-12-01",
+  "truth_note": "Experimental. Today = CPCB measured PM2.5, last 24 h (via OpenAQ). ...",
+  "points": [
+    {
+      "id": "greater_noida",
+      "name": "Greater Noida",
+      "station": "Knowledge Park - III, Greater Noida - UPPCB (CPCB site_1541)",
+      "status": "ok",
+      "today_aqi": 317,
+      "today_category": "Very Poor",
+      "tomorrow_aqi": 313,
+      "tomorrow_category": "Very Poor",
+      "alert": "Very Poor air forecast for Greater Noida on 2026-12-01 (AQI 313). Limit time outdoors; ...",
+      "data_until": "2026-11-30T19:00+05:30",
+      "forecast_for": "2026-12-01"
+    }
+  ]
+}
+```
+
+| field | type | meaning |
+|---|---|---|
+| `version` | int | Feed version, `1`. A breaking change bumps it; additive fields do not. |
+| `issued` | string, ISO-8601 +05:30 | When the file was generated. |
+| `forecast_for` | string `YYYY-MM-DD` or null | Most common per-point `forecast_for`; null if no point has data. |
+| `truth_note` | string | Plain-language caveat; show it in the app. |
+| `points` | array, always 7 items, fixed order | One per point in `configs/delhi_ncr.yaml`. |
+| `points[].id` | string | Stable id (`delhi_safdarjung`, `delhi_palam`, `gurugram`, `noida`, `ghaziabad`, `faridabad`, `greater_noida`). |
+| `points[].name` | string | Display name. |
+| `points[].station` | string | CPCB station used as truth. |
+| `points[].status` | `"ok"` or `"no data"` | `"no data"` = station had < 18 valid hours in its last 24 h, or nothing in the last 12 h. Never guessed. |
+| `points[].today_aqi` | int or null | CPCB AQI (PM2.5 sub-index) of the measured 24 h mean ending at `data_until`. Null when `"no data"`. |
+| `points[].today_category` | string or null | Good / Satisfactory / Moderate / Poor / Very Poor / Severe. |
+| `points[].tomorrow_aqi` | int or null | Forecast AQI for the 24 h after `data_until`. Null when `"no data"`. |
+| `points[].tomorrow_category` | string or null | As above. |
+| `points[].alert` | string or null | Alert text when `tomorrow_aqi` > 300; **null otherwise, including when there is no data**. No probabilities. |
+| `points[].data_until` | string ISO-8601 or null | End of the last hourly station value used (anchor). Show it: CPCB data arrives in batches, so "tomorrow" can start in the past. |
+| `points[].forecast_for` | string `YYYY-MM-DD` or null | Calendar date mostly covered by this point's forecast window. |
+
+Semantics: "today" = measured 24 h ending at `data_until`;
+"tomorrow" = model forecast of the following 24 h. AQI = CPCB
+breakpoints, PM2.5 sub-index only (official city AQI also
+includes PM10 and many stations, so it usually reads higher).
+Experimental: in the Dec 2024 test the model was only modestly
+better than "tomorrow = today" (see `outputs/daily_aqi_scores.md`).
+
+---
+
+## PLANNED (not implemented): the /v1/... endpoints below
+
 Draft for review by the application team. The website/backend
 serves JSON over HTTPS; the app and widgets only render it.
 Base URL placeholder: `https://api.ritu-weather.example`

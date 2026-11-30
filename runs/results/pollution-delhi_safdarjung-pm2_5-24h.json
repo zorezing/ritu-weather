@@ -1,0 +1,14 @@
+{
+  "mae": 32.54372837274776,
+  "rmse": 44.79067023693452,
+  "bias": -6.018219229863364,
+  "mae_persistence": 33.825806451612905,
+  "rmse_persistence": 45.74797956640929,
+  "bias_persistence": -1.0459677419354834,
+  "best_iteration": 4,
+  "n_train": 5137,
+  "n_test": 744,
+  "truth": "CAMS-interim (modelled, NOT measured)",
+  "baseline": "persistence (PM2.5 24h ago)",
+  "split": "train<2024-10-01, val<2024-12-01, test>=Dec 2024"
+}

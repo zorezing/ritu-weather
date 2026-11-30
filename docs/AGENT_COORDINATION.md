@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| — | — | — |
+| local | `DATA_SOURCES.md`, `docs/LOG.md`, `data/cpcb/cpcb_<point>.csv` (CPCB fetch + station mapping) | 2026-11-30 23:45 |

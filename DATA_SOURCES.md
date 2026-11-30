@@ -22,6 +22,31 @@ therefore trains against CAMS as interim target and auto-switches to
 `data/cpcb/cpcb_<point>.csv` (time,pm2_5) when CPCB data lands —
 retry `src/fetch_cpcb.py` from an India network (laptop). OpenAQ v3
 is an alternative measured source but needs a free API key.
+
+CPCB station → point mapping (2026-11-30, local agent). **Candidate
+only: no CPCB data downloaded yet**, so no `data/cpcb/cpcb_<point>.csv`
+exists and the trainers still use CAMS. Nearest CAAQMS station per
+point, with coordinates from vayuayan's bundled directory and great-circle distance:
+
+| Point | Point lat, lon | CPCB station | Station lat, lon | Dist (km) |
+|---|---|---|---|---|
+| delhi_safdarjung | 28.58, 77.21 | site_5395 Lodhi Road, Delhi - IITM | 28.5883, 77.2217 | 1.5 |
+| delhi_palam | 28.56, 77.10 | site_106 IGI Airport (T3), Delhi - IITM | 28.5628, 77.1180 | 1.8 |
+| gurugram | 28.46, 77.03 | site_146 Vikas Sadan, Gurugram - HSPCB | 28.4501, 77.0263 | 1.2 |
+| noida | 28.54, 77.39 | site_5122 Sector-116, Noida - UPPCB | — | 3.3 |
+| ghaziabad | 28.67, 77.45 | site_5081 Sanjay Nagar, Ghaziabad - UPPCB | 28.6854, 77.4538 | 1.8 |
+| faridabad | 28.41, 77.31 | site_5340 New Industrial Town, Faridabad - HSPCB | 28.3907, 77.3006 | 2.3 |
+| greater_noida | 28.47, 77.51 | site_1541 Knowledge Park-III, Greater Noida - UPPCB | 28.4727, 77.4820 | 2.8 |
+
+Noida: CPCB's nearest-station lookup returned site_100427
+(Sector-110, Noida-UPPCB), but that station is not in the bundled
+directory and may not cover 2024. Sector-116 is used instead.
+Download status from the laptop's India network on 2026-11-30:
+airquality.cpcb.gov.in is reachable, and the `file-path` lookup returns
+`/Raw_data/1Hr/2024/site_<id>_1Hr.csv`. However, the
+`download-excel-file` endpoint returns **HTTP 404** for that hourly
+file and for the city/station daily AQI files, with vayuayan 2026 current release.
+The OpenAQ v3 fallback is blocked because `OPENAQ_API_KEY` is not set.
 | IMD gridded rainfall & temperature | Daily rain 0.25 deg, Tmax/Tmin 1 deg truth | IMD Pune; `imdlib` https://pypi.org/project/imdlib/0.4.0/ | Check IMD Data Supply Portal terms per series; commercial use needs permission |
 | IMD station data (Safdarjung/Palam) | Headline verification truth if obtainable | IMD Data Supply Portal | Some series open, others enrolment/charges — verify before use |
 | NASA IMERG (GPM) | Satellite rain verification, 0.1 deg half-hourly | https://registry.opendata.aws/nasa-gpm3imergde/ | CC BY 4.0, attribute NASA/JAXA GPM |

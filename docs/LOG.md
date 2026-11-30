@@ -156,3 +156,26 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   CPCB filename/format handoff (fetch_cpcb output must be
   mapped to `data/cpcb/cpcb_<point>.csv`, time,pm2_5),
   FIRMS file spec, no-tuning-against-CAMS rule.
+
+## 2026-11-30 — CPCB fetch attempt from laptop (local agent)
+
+- `pip install vayuayan`, then ran `python src/fetch_cpcb.py --city
+  Delhi --year 2024`. It failed with **HTTP 404**, not a timeout. CPCB
+  is reachable from the India network, but the city daily file
+  `/AQI_daily/city_level/delhi/2024/delhi_2024.xlsx` is missing.
+- Station level: the CPCB `file-path` lookup answers and returns
+  hourly raw paths, e.g. `/Raw_data/1Hr/2024/site_5395_1Hr.csv`.
+  However, `download-excel-file` returns 404 for those hourly files
+  and for the station daily AQI files. The cause is probably a
+  CPCB/vayuayan endpoint mismatch; this is unconfirmed.
+- OpenAQ v3 fallback was not run because `OPENAQ_API_KEY` is not set in
+  the process, user or machine environment.
+- Mapped the nearest CAAQMS station to each of the 7 points, all within 1.2–3.3 km.
+  The table is in `DATA_SOURCES.md` and is marked as candidates.
+- **No `data/cpcb/cpcb_<point>.csv` was written.** I did not re-run
+  `train_daily_aqi.py`, because it would still report
+  `CAMS-interim` as the truth source. No new scores. Gate 0 CPCB truth
+  is still open. Next step: set `OPENAQ_API_KEY`, then pull hourly
+  PM2.5 for the mapped stations through OpenAQ. CPCB data appears in
+  OpenAQ under provider "CPCB".
+

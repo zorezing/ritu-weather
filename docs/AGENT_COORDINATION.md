@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| — | — | — |
+| local | `src/predict_live.py` (new; user-approved), `docs/API_CONTRACT.md`, `web/`, `docs/LOG.md`, `DATA_SOURCES.md` (live forecast + /api/forecast.json) | 2026-12-01 |

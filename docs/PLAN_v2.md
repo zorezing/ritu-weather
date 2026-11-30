@@ -223,7 +223,7 @@ ritu-weather/
 ```
 
 **Tech stack:** Python 3.11+, `requests`, `xarray`, `rioxarray`, `cdsapi`, `boto3` (unsigned), `lightgbm`, `scikit-learn`, PyTorch (Phase 4 only), `matplotlib`/`plotly`.
-**Hardware (honest):** MOS phases run on any laptop. Phase 4 wants 16 GB RAM, ~50–100 GB SSD for cropped NetCDF/Zarr, and one consumer GPU (RTX 3060+) or Colab T4 with checkpointing for disconnects.
+**Hardware (honest):** MOS phases run on any laptop. Phase 4 wants 16 GB RAM, ~50–100 GB SSD for cropped NetCDF/Zarr, and one consumer GPU (RTX 3060+) or Colab T4 with checkpointing for disconnects. Update 2026-11-30: the user has two RTX 4050 laptops (6 GB VRAM each). The NCR grids are tiny (inner ~14×14, halo ~30×30), so ConvGRU-lite fits in ~2 GB VRAM with AMP + gradient accumulation (`configs/train_low_vram.yaml`). The two laptops split the job list via the shared registry in `training/` (no DDP — see `docs/TRAINING_2LAPTOP.md`); a stdlib dashboard (`training/dashboard.py`) shows live progress.
 
 ---
 

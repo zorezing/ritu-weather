@@ -1,0 +1,23 @@
+# Training settings sized for RTX 4050 laptops with 6 GB VRAM.
+# The NCR grids are tiny (inner ~14x14, halo ~30x30), so these
+# settings use well under 2 GB VRAM; the headroom is for Windows +
+# display + dataloader spikes.
+
+mos:
+  n_estimators: 2000
+  learning_rate: 0.05
+  num_leaves: 63
+  early_stopping: 100
+
+convgru:
+  batch_size: 8          # per GPU; effective batch = 8 x grad_accum
+  grad_accum: 2
+  amp: true              # fp16 mixed precision -- required on 6 GB
+  encoder_channels: 32
+  hidden_channels: 64
+  num_workers: 2         # keep low: laptop CPUs are shared with the OS
+  seq_len: 8             # input timesteps (3-hourly -> 24 h of context)
+  leads_hours: [6, 12, 24, 48]
+  epochs: 60
+  lr: 0.001
+  patience: 8

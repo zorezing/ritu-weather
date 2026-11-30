@@ -54,6 +54,20 @@ pytest tests/
 
 The first score table uses ERA5 as **interim** truth for plumbing only;
 Gate 0 (IMD/CPCB headline truth) is still open — see `docs/PLAN_v2.md`.
+
+Training (Phase 1 MOS now, Phase 4 ConvGRU-lite later) is set up for
+two RTX 4050 laptops (6 GB VRAM) training at the same time — one
+click per laptop, shared job queue, live dashboard. See
+`docs/TRAINING_2LAPTOP.md`:
+
+```bash
+pip install -r requirements.txt -r requirements-train.txt
+python -m training.launcher --worker laptop-a     # claim + train jobs
+python -m training.dashboard --port 8765          # http://localhost:8765
+```
+
+On Windows just double-click `start_training.bat` and
+`start_dashboard.bat`.
 Planned stack: Python 3.11+, `requests`, `xarray`, `lightgbm`,
 `scikit-learn`, and PyTorch only if Phase 4 is gated in.
 

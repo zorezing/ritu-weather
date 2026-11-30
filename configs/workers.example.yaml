@@ -1,0 +1,19 @@
+# Two-laptop worker setup. Copy the values into your start commands
+# (or just use start_training.bat, which uses your computer name).
+#
+# Both laptops must point --shared-dir at the SAME folder so they see
+# one job queue. Options, best first:
+#   1. A Windows shared folder on the same Wi-Fi (\\LAPTOP-A\ritu-runs)
+#   2. A OneDrive / Google Drive folder synced on both laptops
+#   3. The repo's own runs/ folder with --sync git (commit/push per job)
+#
+# Worker names must be unique per laptop.
+
+workers:
+  - name: laptop-a
+    kind: null        # null = all jobs; or "mos" / "convgru"
+  - name: laptop-b
+    kind: null
+
+shared_dir: runs      # replace with your shared folder path
+dashboard_port: 8765

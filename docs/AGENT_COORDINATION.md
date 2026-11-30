@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| local | `src/train_daily_aqi.py` (add per-day predictions CSV only; user-approved), `outputs/daily_aqi_*`, `web/` (new static demo site), `docs/LOG.md` | 2026-12-01 |
+| — | — | — |

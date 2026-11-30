@@ -440,3 +440,41 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   committed. A permanent `src/` scorer would need the model owner's
   approval.
 
+## 2026-12-01 — December 2024 demo site on Vercel (local agent)
+
+- **Live:** https://ritu-air-ncr.vercel.app (Vercel project
+  `ritu-air-ncr`, team dimensity, Hobby plan; deployed with
+  `vercel --prod` from `web/`). Static site with no backend. Not
+  connected to GitHub (Vercel's GitHub app has no access to the repo),
+  so redeploy by hand: `cd web && vercel --prod`.
+- **Model side (user-approved, under claim):** `src/train_daily_aqi.py`
+  now also writes `outputs/daily_aqi_predictions_dec2024.csv`: date,
+  point, truth, forecast/actual/persistence PM2.5 + AQI + category, one row
+  per scored point-day (173 rows; Noida 13). Write-only addition: the
+  model and the existing outputs are unchanged (byte-identical after
+  re-run). Per-point MAEs from the CSV match the scorecard; all 57
+  alerts match.
+- **App side:** `web/scripts/export_data.py` reads only the committed
+  outputs + `configs/delhi_ncr.yaml` (AGENTS.md: no re-running the model
+  in the app layer) and writes `web/data/forecast.json`. It refuses to
+  export if any truth label is not CPCB-measured. Alert probabilities
+  are deliberately dropped.
+- **Page:** date picker 2–31 Dec (default 16 Dec); 7 area cards with
+  forecast AQI + CPCB category colour; actual AQI hidden until
+  "Reveal"; alert banner when forecast AQI > 300 (no percentages);
+  forecast vs actual vs "tomorrow = today" chart per area (actuals
+  after the selected day hidden until reveal; hover tooltip; table
+  view); scorecard "CPCB measured, Dec 2024" with notes on the
+  18-hour rule, Noida's 13 days, and PM2.5-only AQI vs the official
+  city AQI. Labelled "December 2024 replay, not a live forecast" and
+  "research demo, not a health service". Checked at 1200 px and in a
+  390 px frame (light/dark tokens; chart colours validated for CVD).
+- **Not built (user decision):** live forecaster
+  (`src/predict_live.py`), live home page, WhatsApp share buttons,
+  PWA. Open issue if revisited: live boundary-layer height would come
+  from Open-Meteo's forecast, but the model was trained on lagged ERA5
+  observations, so live inputs would differ from training inputs.
+  Model-owner sign-off needed.
+- Still open (unchanged): final hosting is a joint decision
+  (HANDOFF §6); Open-Meteo free tier is non-commercial only.
+

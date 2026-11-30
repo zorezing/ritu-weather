@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi NCR Air Forecast</title>
+<meta name="description" content="Next-day AQI forecasts for 7 Delhi NCR areas, replayed for December 2024 and scored against CPCB measured data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Delhi NCR next-day air quality</h1>
+  <p class="sub"><strong>December 2024 replay</strong>, not a live forecast. Each forecast was made the evening before, then checked against CPCB measured data.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Date">
+    <button type="button" id="prev" aria-label="Previous day">&#8249;</button>
+    <label for="date">Forecast for</label>
+    <input type="date" id="date" min="2024-12-02" max="2024-12-31" value="2024-12-16">
+    <button type="button" id="next" aria-label="Next day">&#8250;</button>
+    <button type="button" id="reveal" class="reveal" aria-pressed="false">Reveal actual AQI</button>
+  </section>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <section aria-label="Areas">
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-head">
+      <h2 id="chart-title">Forecast vs actual vs "tomorrow = today"</h2>
+      <label class="area-pick">Area
+        <select id="area"></select>
+      </label>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="chart" class="chart"></div>
+    <p class="note" id="chart-note"></p>
+    <details>
+      <summary>Show as table</summary>
+      <div class="table-wrap"><table id="chart-table"></table></div>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="score-title">
+    <h2 id="score-title">Scorecard: CPCB measured, Dec 2024</h2>
+    <div class="table-wrap"><table id="score"></table></div>
+    <p class="note" id="score-note"></p>
+    <ul class="note fine">
+      <li>MAE is the average error in 24-hour mean PM2.5 (µg/m³); lower is better. "Tomorrow = today" (persistence) is the baseline to beat.</li>
+      <li>Alerts: forecast AQI above 300 (Very Poor or worse). Correct = the day really was above 300.</li>
+      <li>Days are scored only when the station recorded at least 18 hours, so some areas have fewer than 30 days (Noida has only 13, which is too few to trust).</li>
+      <li>AQI here uses only the PM2.5 sub-index at one CPCB station per area. The official city AQI also includes PM10 and many stations, so it usually reads higher.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Truth: CPCB CAAQMS station data (Central Pollution Control Board). Weather inputs: ECMWF via Open-Meteo (CC BY 4.0). Research demo, not a health service. Follow official CPCB/SAFAR advisories.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

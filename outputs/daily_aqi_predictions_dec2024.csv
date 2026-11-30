@@ -1,0 +1,174 @@
+date,point,truth,forecast_pm25,forecast_aqi,forecast_category,actual_pm25,actual_aqi,actual_category,persistence_pm25,persistence_aqi,persistence_category
+2024-12-02,delhi_safdarjung,CPCB-measured,108.5,261.0,Poor,109.3,264.0,Poor,106.7,254.0,Poor
+2024-12-03,delhi_safdarjung,CPCB-measured,110.2,267.0,Poor,91.3,202.0,Poor,109.3,264.0,Poor
+2024-12-04,delhi_safdarjung,CPCB-measured,91.1,201.0,Poor,75.8,151.0,Moderate,91.3,202.0,Poor
+2024-12-05,delhi_safdarjung,CPCB-measured,78.2,160.0,Moderate,37.5,62.0,Satisfactory,75.8,151.0,Moderate
+2024-12-06,delhi_safdarjung,CPCB-measured,44.7,74.0,Satisfactory,45.4,75.0,Satisfactory,37.5,62.0,Satisfactory
+2024-12-07,delhi_safdarjung,CPCB-measured,52.3,87.0,Satisfactory,56.2,94.0,Satisfactory,45.4,75.0,Satisfactory
+2024-12-08,delhi_safdarjung,CPCB-measured,61.6,103.0,Moderate,77.0,156.0,Moderate,56.2,94.0,Satisfactory
+2024-12-09,delhi_safdarjung,CPCB-measured,72.1,139.0,Moderate,33.8,56.0,Satisfactory,77.0,156.0,Moderate
+2024-12-10,delhi_safdarjung,CPCB-measured,41.8,69.0,Satisfactory,52.7,88.0,Satisfactory,33.8,56.0,Satisfactory
+2024-12-11,delhi_safdarjung,CPCB-measured,60.8,100.0,Moderate,58.3,97.0,Satisfactory,52.7,88.0,Satisfactory
+2024-12-12,delhi_safdarjung,CPCB-measured,62.1,105.0,Moderate,85.4,184.0,Moderate,58.3,97.0,Satisfactory
+2024-12-13,delhi_safdarjung,CPCB-measured,83.1,177.0,Moderate,65.2,115.0,Moderate,85.4,184.0,Moderate
+2024-12-14,delhi_safdarjung,CPCB-measured,72.1,139.0,Moderate,55.5,92.0,Satisfactory,65.2,115.0,Moderate
+2024-12-15,delhi_safdarjung,CPCB-measured,66.1,119.0,Moderate,90.1,198.0,Poor,55.5,92.0,Satisfactory
+2024-12-16,delhi_safdarjung,CPCB-measured,95.4,216.0,Poor,168.7,338.0,Very Poor,90.1,198.0,Poor
+2024-12-17,delhi_safdarjung,CPCB-measured,164.7,335.0,Very Poor,220.5,377.0,Very Poor,168.7,338.0,Very Poor
+2024-12-18,delhi_safdarjung,CPCB-measured,208.5,368.0,Very Poor,250.6,401.0,Severe,220.5,377.0,Very Poor
+2024-12-19,delhi_safdarjung,CPCB-measured,222.7,379.0,Very Poor,235.3,389.0,Very Poor,250.6,401.0,Severe
+2024-12-20,delhi_safdarjung,CPCB-measured,207.4,367.0,Very Poor,233.6,387.0,Very Poor,235.3,389.0,Very Poor
+2024-12-21,delhi_safdarjung,CPCB-measured,225.3,381.0,Very Poor,155.1,327.0,Very Poor,233.6,387.0,Very Poor
+2024-12-22,delhi_safdarjung,CPCB-measured,166.7,336.0,Very Poor,227.0,382.0,Very Poor,155.1,327.0,Very Poor
+2024-12-23,delhi_safdarjung,CPCB-measured,217.8,375.0,Very Poor,224.5,380.0,Very Poor,227.0,382.0,Very Poor
+2024-12-24,delhi_safdarjung,CPCB-measured,193.2,356.0,Very Poor,149.3,323.0,Very Poor,224.5,380.0,Very Poor
+2024-12-25,delhi_safdarjung,CPCB-measured,161.5,332.0,Very Poor,150.3,323.0,Very Poor,149.3,323.0,Very Poor
+2024-12-26,delhi_safdarjung,CPCB-measured,157.9,329.0,Very Poor,160.1,331.0,Very Poor,150.3,323.0,Very Poor
+2024-12-27,delhi_safdarjung,CPCB-measured,171.6,340.0,Very Poor,130.0,308.0,Very Poor,160.1,331.0,Very Poor
+2024-12-28,delhi_safdarjung,CPCB-measured,145.0,319.0,Very Poor,62.7,107.0,Moderate,130.0,308.0,Very Poor
+2024-12-29,delhi_safdarjung,CPCB-measured,75.9,152.0,Moderate,73.4,143.0,Moderate,62.7,107.0,Moderate
+2024-12-30,delhi_safdarjung,CPCB-measured,86.5,188.0,Moderate,73.7,144.0,Moderate,73.4,143.0,Moderate
+2024-12-31,delhi_safdarjung,CPCB-measured,85.9,186.0,Moderate,117.7,292.0,Poor,73.7,144.0,Moderate
+2024-12-02,delhi_palam,CPCB-measured,130.0,308.0,Very Poor,112.6,275.0,Poor,133.8,311.0,Very Poor
+2024-12-03,delhi_palam,CPCB-measured,108.8,262.0,Poor,101.0,235.0,Poor,112.6,275.0,Poor
+2024-12-04,delhi_palam,CPCB-measured,97.2,222.0,Poor,70.7,134.0,Moderate,101.0,235.0,Poor
+2024-12-05,delhi_palam,CPCB-measured,69.1,129.0,Moderate,64.1,111.0,Moderate,70.7,134.0,Moderate
+2024-12-06,delhi_palam,CPCB-measured,63.2,108.0,Moderate,79.9,165.0,Moderate,64.1,111.0,Moderate
+2024-12-07,delhi_palam,CPCB-measured,78.7,161.0,Moderate,117.8,293.0,Poor,79.9,165.0,Moderate
+2024-12-08,delhi_palam,CPCB-measured,116.0,286.0,Poor,126.1,305.0,Very Poor,117.8,293.0,Poor
+2024-12-09,delhi_palam,CPCB-measured,124.0,303.0,Very Poor,76.6,154.0,Moderate,126.1,305.0,Very Poor
+2024-12-10,delhi_palam,CPCB-measured,79.4,164.0,Moderate,81.2,170.0,Moderate,76.6,154.0,Moderate
+2024-12-11,delhi_palam,CPCB-measured,83.2,177.0,Moderate,91.6,203.0,Poor,81.2,170.0,Moderate
+2024-12-12,delhi_palam,CPCB-measured,96.0,218.0,Poor,137.1,313.0,Very Poor,91.6,203.0,Poor
+2024-12-13,delhi_palam,CPCB-measured,140.9,316.0,Very Poor,101.9,238.0,Poor,137.1,313.0,Very Poor
+2024-12-14,delhi_palam,CPCB-measured,105.7,251.0,Poor,76.1,153.0,Moderate,101.9,238.0,Poor
+2024-12-15,delhi_palam,CPCB-measured,80.0,166.0,Moderate,138.5,314.0,Very Poor,76.1,153.0,Moderate
+2024-12-16,delhi_palam,CPCB-measured,130.4,308.0,Very Poor,217.6,375.0,Very Poor,138.5,314.0,Very Poor
+2024-12-17,delhi_palam,CPCB-measured,209.3,369.0,Very Poor,282.9,414.0,Severe,217.6,375.0,Very Poor
+2024-12-18,delhi_palam,CPCB-measured,274.6,410.0,Severe,313.1,426.0,Severe,282.9,414.0,Severe
+2024-12-19,delhi_palam,CPCB-measured,304.8,422.0,Severe,297.8,420.0,Severe,313.1,426.0,Severe
+2024-12-20,delhi_palam,CPCB-measured,289.5,416.0,Severe,255.7,403.0,Severe,297.8,420.0,Severe
+2024-12-21,delhi_palam,CPCB-measured,247.5,398.0,Very Poor,187.6,352.0,Very Poor,255.7,403.0,Severe
+2024-12-22,delhi_palam,CPCB-measured,179.3,346.0,Very Poor,247.3,398.0,Very Poor,187.6,352.0,Very Poor
+2024-12-23,delhi_palam,CPCB-measured,239.0,392.0,Very Poor,199.3,361.0,Very Poor,247.3,398.0,Very Poor
+2024-12-24,delhi_palam,CPCB-measured,191.0,355.0,Very Poor,167.4,337.0,Very Poor,199.3,361.0,Very Poor
+2024-12-25,delhi_palam,CPCB-measured,171.4,340.0,Very Poor,179.5,346.0,Very Poor,167.4,337.0,Very Poor
+2024-12-26,delhi_palam,CPCB-measured,171.2,340.0,Very Poor,155.9,328.0,Very Poor,179.5,346.0,Very Poor
+2024-12-27,delhi_palam,CPCB-measured,157.2,329.0,Very Poor,123.4,303.0,Very Poor,155.9,328.0,Very Poor
+2024-12-28,delhi_palam,CPCB-measured,124.7,304.0,Very Poor,70.3,133.0,Moderate,123.4,303.0,Very Poor
+2024-12-29,delhi_palam,CPCB-measured,70.5,134.0,Moderate,68.6,127.0,Moderate,70.3,133.0,Moderate
+2024-12-30,delhi_palam,CPCB-measured,73.3,143.0,Moderate,73.6,144.0,Moderate,68.6,127.0,Moderate
+2024-12-31,delhi_palam,CPCB-measured,76.5,154.0,Moderate,110.5,268.0,Poor,73.6,144.0,Moderate
+2024-12-02,gurugram,CPCB-measured,81.7,172.0,Moderate,86.4,188.0,Moderate,80.8,169.0,Moderate
+2024-12-03,gurugram,CPCB-measured,89.2,197.0,Moderate,95.6,217.0,Poor,86.4,188.0,Moderate
+2024-12-04,gurugram,CPCB-measured,91.3,202.0,Poor,55.9,93.0,Satisfactory,95.6,217.0,Poor
+2024-12-05,gurugram,CPCB-measured,57.8,96.0,Satisfactory,50.4,84.0,Satisfactory,55.9,93.0,Satisfactory
+2024-12-06,gurugram,CPCB-measured,55.5,92.0,Satisfactory,54.9,91.0,Satisfactory,50.4,84.0,Satisfactory
+2024-12-07,gurugram,CPCB-measured,57.3,96.0,Satisfactory,89.7,199.0,Moderate,54.9,91.0,Satisfactory
+2024-12-08,gurugram,CPCB-measured,90.3,199.0,Poor,105.8,252.0,Poor,89.7,199.0,Moderate
+2024-12-11,gurugram,CPCB-measured,61.8,104.0,Moderate,100.7,234.0,Poor,57.1,95.0,Satisfactory
+2024-12-12,gurugram,CPCB-measured,92.0,204.0,Poor,112.5,275.0,Poor,100.7,234.0,Poor
+2024-12-13,gurugram,CPCB-measured,100.2,232.0,Poor,94.8,214.0,Poor,112.5,275.0,Poor
+2024-12-14,gurugram,CPCB-measured,92.9,208.0,Poor,66.7,120.0,Moderate,94.8,214.0,Poor
+2024-12-15,gurugram,CPCB-measured,72.7,141.0,Moderate,108.7,261.0,Poor,66.7,120.0,Moderate
+2024-12-16,gurugram,CPCB-measured,97.2,222.0,Poor,186.7,351.0,Very Poor,108.7,261.0,Poor
+2024-12-17,gurugram,CPCB-measured,170.7,339.0,Very Poor,268.9,408.0,Severe,186.7,351.0,Very Poor
+2024-12-18,gurugram,CPCB-measured,252.8,402.0,Severe,286.4,415.0,Severe,268.9,408.0,Severe
+2024-12-19,gurugram,CPCB-measured,270.4,409.0,Severe,234.4,388.0,Very Poor,286.4,415.0,Severe
+2024-12-20,gurugram,CPCB-measured,218.3,376.0,Very Poor,218.4,376.0,Very Poor,234.4,388.0,Very Poor
+2024-12-21,gurugram,CPCB-measured,203.5,364.0,Very Poor,192.2,356.0,Very Poor,218.4,376.0,Very Poor
+2024-12-22,gurugram,CPCB-measured,176.2,343.0,Very Poor,202.9,364.0,Very Poor,192.2,356.0,Very Poor
+2024-12-23,gurugram,CPCB-measured,186.8,352.0,Very Poor,146.9,321.0,Very Poor,202.9,364.0,Very Poor
+2024-12-24,gurugram,CPCB-measured,133.9,311.0,Very Poor,141.9,317.0,Very Poor,146.9,321.0,Very Poor
+2024-12-25,gurugram,CPCB-measured,127.0,306.0,Very Poor,126.8,305.0,Very Poor,141.9,317.0,Very Poor
+2024-12-26,gurugram,CPCB-measured,116.5,288.0,Poor,176.9,344.0,Very Poor,126.8,305.0,Very Poor
+2024-12-30,gurugram,CPCB-measured,44.6,74.0,Satisfactory,35.2,58.0,Satisfactory,40.2,67.0,Satisfactory
+2024-12-31,gurugram,CPCB-measured,37.3,62.0,Satisfactory,84.1,180.0,Moderate,35.2,58.0,Satisfactory
+2024-12-04,noida,CPCB-measured,63.2,109.0,Moderate,37.0,61.0,Satisfactory,68.6,127.0,Moderate
+2024-12-09,noida,CPCB-measured,111.2,270.0,Poor,54.2,90.0,Satisfactory,116.9,289.0,Poor
+2024-12-10,noida,CPCB-measured,62.6,106.0,Moderate,70.3,133.0,Moderate,54.2,90.0,Satisfactory
+2024-12-13,noida,CPCB-measured,115.2,284.0,Poor,75.6,151.0,Moderate,102.1,239.0,Poor
+2024-12-14,noida,CPCB-measured,81.4,171.0,Moderate,74.3,146.0,Moderate,75.6,151.0,Moderate
+2024-12-15,noida,CPCB-measured,79.1,163.0,Moderate,152.2,325.0,Very Poor,74.3,146.0,Moderate
+2024-12-16,noida,CPCB-measured,154.0,326.0,Very Poor,261.7,405.0,Severe,152.2,325.0,Very Poor
+2024-12-17,noida,CPCB-measured,239.9,392.0,Very Poor,232.6,387.0,Very Poor,261.7,405.0,Severe
+2024-12-18,noida,CPCB-measured,210.9,370.0,Very Poor,175.2,343.0,Very Poor,232.6,387.0,Very Poor
+2024-12-19,noida,CPCB-measured,164.3,334.0,Very Poor,216.0,374.0,Very Poor,175.2,343.0,Very Poor
+2024-12-20,noida,CPCB-measured,202.5,364.0,Very Poor,123.1,303.0,Very Poor,216.0,374.0,Very Poor
+2024-12-21,noida,CPCB-measured,128.6,307.0,Very Poor,85.3,184.0,Moderate,123.1,303.0,Very Poor
+2024-12-30,noida,CPCB-measured,86.3,187.0,Moderate,73.5,144.0,Moderate,82.7,175.0,Moderate
+2024-12-02,ghaziabad,CPCB-measured,72.0,139.0,Moderate,66.7,120.0,Moderate,71.7,137.0,Moderate
+2024-12-03,ghaziabad,CPCB-measured,66.6,120.0,Moderate,58.3,97.0,Satisfactory,66.7,120.0,Moderate
+2024-12-04,ghaziabad,CPCB-measured,58.9,98.0,Satisfactory,27.6,46.0,Good,58.3,97.0,Satisfactory
+2024-12-05,ghaziabad,CPCB-measured,29.7,50.0,Good,33.8,56.0,Satisfactory,27.6,46.0,Good
+2024-12-06,ghaziabad,CPCB-measured,35.3,58.0,Satisfactory,51.8,86.0,Satisfactory,33.8,56.0,Satisfactory
+2024-12-07,ghaziabad,CPCB-measured,52.3,87.0,Satisfactory,70.0,132.0,Moderate,51.8,86.0,Satisfactory
+2024-12-08,ghaziabad,CPCB-measured,69.2,129.0,Moderate,71.1,135.0,Moderate,70.0,132.0,Moderate
+2024-12-09,ghaziabad,CPCB-measured,71.7,138.0,Moderate,31.2,51.0,Satisfactory,71.1,135.0,Moderate
+2024-12-10,ghaziabad,CPCB-measured,33.1,55.0,Satisfactory,40.9,68.0,Satisfactory,31.2,51.0,Satisfactory
+2024-12-11,ghaziabad,CPCB-measured,41.9,69.0,Satisfactory,39.0,65.0,Satisfactory,40.9,68.0,Satisfactory
+2024-12-12,ghaziabad,CPCB-measured,40.2,66.0,Satisfactory,53.8,89.0,Satisfactory,39.0,65.0,Satisfactory
+2024-12-13,ghaziabad,CPCB-measured,54.9,91.0,Satisfactory,44.5,74.0,Satisfactory,53.8,89.0,Satisfactory
+2024-12-14,ghaziabad,CPCB-measured,46.6,77.0,Satisfactory,90.8,200.0,Poor,44.5,74.0,Satisfactory
+2024-12-15,ghaziabad,CPCB-measured,89.7,199.0,Moderate,114.7,282.0,Poor,90.8,200.0,Poor
+2024-12-16,ghaziabad,CPCB-measured,113.6,278.0,Poor,143.0,318.0,Very Poor,114.7,282.0,Poor
+2024-12-17,ghaziabad,CPCB-measured,141.9,317.0,Very Poor,191.2,355.0,Very Poor,143.0,318.0,Very Poor
+2024-12-18,ghaziabad,CPCB-measured,190.1,354.0,Very Poor,155.1,327.0,Very Poor,191.2,355.0,Very Poor
+2024-12-19,ghaziabad,CPCB-measured,154.0,326.0,Very Poor,172.0,340.0,Very Poor,155.1,327.0,Very Poor
+2024-12-20,ghaziabad,CPCB-measured,170.9,339.0,Very Poor,99.6,231.0,Poor,172.0,340.0,Very Poor
+2024-12-21,ghaziabad,CPCB-measured,100.3,233.0,Poor,132.6,310.0,Very Poor,99.6,231.0,Poor
+2024-12-22,ghaziabad,CPCB-measured,131.5,309.0,Very Poor,105.3,250.0,Poor,132.6,310.0,Very Poor
+2024-12-23,ghaziabad,CPCB-measured,106.0,252.0,Poor,109.6,265.0,Poor,105.3,250.0,Poor
+2024-12-24,ghaziabad,CPCB-measured,110.3,267.0,Poor,84.1,180.0,Moderate,109.6,265.0,Poor
+2024-12-25,ghaziabad,CPCB-measured,84.4,181.0,Moderate,72.8,141.0,Moderate,84.1,180.0,Moderate
+2024-12-26,ghaziabad,CPCB-measured,73.4,143.0,Moderate,94.1,211.0,Poor,72.8,141.0,Moderate
+2024-12-27,ghaziabad,CPCB-measured,94.4,213.0,Poor,65.9,118.0,Moderate,94.1,211.0,Poor
+2024-12-28,ghaziabad,CPCB-measured,66.4,120.0,Moderate,31.9,53.0,Satisfactory,65.9,118.0,Moderate
+2024-12-29,ghaziabad,CPCB-measured,34.1,56.0,Satisfactory,43.4,72.0,Satisfactory,31.9,53.0,Satisfactory
+2024-12-30,ghaziabad,CPCB-measured,45.6,76.0,Satisfactory,41.6,69.0,Satisfactory,43.4,72.0,Satisfactory
+2024-12-31,ghaziabad,CPCB-measured,43.7,73.0,Satisfactory,82.2,173.0,Moderate,41.6,69.0,Satisfactory
+2024-12-03,faridabad,CPCB-measured,64.7,113.0,Moderate,54.5,91.0,Satisfactory,60.3,99.0,Moderate
+2024-12-04,faridabad,CPCB-measured,58.2,97.0,Satisfactory,31.4,52.0,Satisfactory,54.5,91.0,Satisfactory
+2024-12-05,faridabad,CPCB-measured,35.7,59.0,Satisfactory,23.4,39.0,Good,31.4,52.0,Satisfactory
+2024-12-06,faridabad,CPCB-measured,28.3,47.0,Good,39.4,65.0,Satisfactory,23.4,39.0,Good
+2024-12-07,faridabad,CPCB-measured,43.7,72.0,Satisfactory,74.0,146.0,Moderate,39.4,65.0,Satisfactory
+2024-12-08,faridabad,CPCB-measured,78.9,162.0,Moderate,72.5,140.0,Moderate,74.0,146.0,Moderate
+2024-12-09,faridabad,CPCB-measured,77.0,156.0,Moderate,35.6,59.0,Satisfactory,72.5,140.0,Moderate
+2024-12-10,faridabad,CPCB-measured,40.1,66.0,Satisfactory,42.3,70.0,Satisfactory,35.6,59.0,Satisfactory
+2024-12-11,faridabad,CPCB-measured,47.6,79.0,Satisfactory,45.6,76.0,Satisfactory,42.3,70.0,Satisfactory
+2024-12-12,faridabad,CPCB-measured,51.4,85.0,Satisfactory,70.6,134.0,Moderate,45.6,76.0,Satisfactory
+2024-12-13,faridabad,CPCB-measured,75.8,152.0,Moderate,68.2,126.0,Moderate,70.6,134.0,Moderate
+2024-12-14,faridabad,CPCB-measured,72.8,141.0,Moderate,52.4,87.0,Satisfactory,68.2,126.0,Moderate
+2024-12-18,faridabad,CPCB-measured,156.8,328.0,Very Poor,157.2,329.0,Very Poor,151.5,324.0,Very Poor
+2024-12-19,faridabad,CPCB-measured,161.8,332.0,Very Poor,175.5,343.0,Very Poor,157.2,329.0,Very Poor
+2024-12-20,faridabad,CPCB-measured,171.3,340.0,Very Poor,128.4,307.0,Very Poor,175.5,343.0,Very Poor
+2024-12-21,faridabad,CPCB-measured,131.4,309.0,Very Poor,77.6,158.0,Moderate,128.4,307.0,Very Poor
+2024-12-24,faridabad,CPCB-measured,89.6,199.0,Moderate,82.6,175.0,Moderate,84.4,181.0,Moderate
+2024-12-25,faridabad,CPCB-measured,87.2,190.0,Moderate,64.7,114.0,Moderate,82.6,175.0,Moderate
+2024-12-26,faridabad,CPCB-measured,69.3,129.0,Moderate,87.9,193.0,Moderate,64.7,114.0,Moderate
+2024-12-27,faridabad,CPCB-measured,92.4,206.0,Poor,76.3,153.0,Moderate,87.9,193.0,Moderate
+2024-12-28,faridabad,CPCB-measured,79.1,163.0,Moderate,22.0,37.0,Good,76.3,153.0,Moderate
+2024-12-02,greater_noida,CPCB-measured,93.3,209.0,Poor,79.2,163.0,Moderate,95.6,217.0,Poor
+2024-12-03,greater_noida,CPCB-measured,76.9,155.0,Moderate,71.2,136.0,Moderate,79.2,163.0,Moderate
+2024-12-04,greater_noida,CPCB-measured,68.9,128.0,Moderate,38.3,63.0,Satisfactory,71.2,136.0,Moderate
+2024-12-05,greater_noida,CPCB-measured,42.8,71.0,Satisfactory,47.7,79.0,Satisfactory,38.3,63.0,Satisfactory
+2024-12-06,greater_noida,CPCB-measured,52.4,87.0,Satisfactory,63.2,108.0,Moderate,47.7,79.0,Satisfactory
+2024-12-07,greater_noida,CPCB-measured,65.5,116.0,Moderate,93.9,211.0,Poor,63.2,108.0,Moderate
+2024-12-08,greater_noida,CPCB-measured,95.4,216.0,Poor,94.6,213.0,Poor,93.9,211.0,Poor
+2024-12-09,greater_noida,CPCB-measured,96.6,220.0,Poor,43.1,71.0,Satisfactory,94.6,213.0,Poor
+2024-12-12,greater_noida,CPCB-measured,71.3,136.0,Moderate,95.0,215.0,Poor,67.4,123.0,Moderate
+2024-12-13,greater_noida,CPCB-measured,98.2,226.0,Poor,63.7,110.0,Moderate,95.0,215.0,Poor
+2024-12-14,greater_noida,CPCB-measured,68.8,128.0,Moderate,58.4,97.0,Satisfactory,63.7,110.0,Moderate
+2024-12-15,greater_noida,CPCB-measured,65.0,115.0,Moderate,124.6,304.0,Very Poor,58.4,97.0,Satisfactory
+2024-12-16,greater_noida,CPCB-measured,120.4,301.0,Very Poor,188.3,353.0,Very Poor,124.6,304.0,Very Poor
+2024-12-17,greater_noida,CPCB-measured,185.3,350.0,Very Poor,183.6,349.0,Very Poor,188.3,353.0,Very Poor
+2024-12-18,greater_noida,CPCB-measured,177.0,344.0,Very Poor,159.0,330.0,Very Poor,183.6,349.0,Very Poor
+2024-12-19,greater_noida,CPCB-measured,156.0,328.0,Very Poor,139.6,315.0,Very Poor,159.0,330.0,Very Poor
+2024-12-20,greater_noida,CPCB-measured,136.6,313.0,Very Poor,111.9,272.0,Poor,139.6,315.0,Very Poor
+2024-12-21,greater_noida,CPCB-measured,111.6,271.0,Poor,93.6,210.0,Poor,111.9,272.0,Poor
+2024-12-22,greater_noida,CPCB-measured,94.5,213.0,Poor,116.4,288.0,Poor,93.6,210.0,Poor
+2024-12-23,greater_noida,CPCB-measured,114.9,283.0,Poor,89.1,197.0,Moderate,116.4,288.0,Poor
+2024-12-28,greater_noida,CPCB-measured,77.4,157.0,Moderate,37.9,63.0,Satisfactory,79.7,165.0,Moderate
+2024-12-29,greater_noida,CPCB-measured,39.3,65.0,Satisfactory,48.3,80.0,Satisfactory,37.9,63.0,Satisfactory
+2024-12-30,greater_noida,CPCB-measured,48.8,81.0,Satisfactory,44.8,74.0,Satisfactory,48.3,80.0,Satisfactory
+2024-12-31,greater_noida,CPCB-measured,47.8,79.0,Satisfactory,108.5,261.0,Poor,44.8,74.0,Satisfactory

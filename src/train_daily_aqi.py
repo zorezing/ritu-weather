@@ -20,6 +20,7 @@ layer height (ERA5 archive) and ventilation index
 Usage:  python src/train_daily_aqi.py
 Outputs: outputs/daily_aqi_scores.{csv,md}
          outputs/daily_aqi_alerts_dec2024.csv
+         outputs/daily_aqi_predictions_dec2024.csv (per day, per point)
          outputs/presentation/06_aqi_error_chart.png
 """
 
@@ -190,6 +191,7 @@ def main() -> None:
     points = [p["name"] for p in
               yaml.safe_load((ROOT / "configs" / "delhi_ncr.yaml").read_text())["points"]]
     rows, alert_rows, test_frames = [], [], {}
+    pred_frames = []
     for point in points:
         df, truth_src = daily_frame(point)
         y = df["target"] - df["pm25_mean"]  # residual over persistence
@@ -257,6 +259,20 @@ def main() -> None:
         tf["pred_category"] = [a[1] for a in pred_aqi]
         tf["prob_very_poor"] = prob_vp
         test_frames[point] = tf
+        # Per-day test predictions for the app/demo site (read-only
+        # consumers must not re-run the model; AGENTS.md).
+        pred_frames.append(pd.DataFrame({
+            "date": tf["target_date"].dt.strftime("%Y-%m-%d").to_numpy(),
+            "point": point, "truth": truth_src,
+            "forecast_pm25": np.round(pred, 1),
+            "forecast_aqi": np.round([a[0] for a in pred_aqi]),
+            "forecast_category": [a[1] for a in pred_aqi],
+            "actual_pm25": np.round(truth, 1),
+            "actual_aqi": np.round([a[0] for a in true_aqi]),
+            "actual_category": [a[1] for a in true_aqi],
+            "persistence_pm25": np.round(persist, 1),
+            "persistence_aqi": np.round([a[0] for a in pers_aqi]),
+            "persistence_category": [a[1] for a in pers_aqi]}))
         for _, r in tf[tf.pred_aqi > 300].iterrows():
             alert_rows.append({
                 "date": str(r.target_date.date()), "point": point,
@@ -275,6 +291,8 @@ def main() -> None:
     out.to_csv(ROOT / "outputs" / "daily_aqi_scores.csv", index=False)
     pd.DataFrame(alert_rows).to_csv(
         ROOT / "outputs" / "daily_aqi_alerts_dec2024.csv", index=False)
+    pd.concat(pred_frames, ignore_index=True).to_csv(
+        ROOT / "outputs" / "daily_aqi_predictions_dec2024.csv", index=False)
 
     # Truth is PER POINT (CPCB where measured data exists,
     # CAMS interim elsewhere) — never label the whole table

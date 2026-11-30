@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| — | — | — |
+| local | `DATA_SOURCES.md`, `docs/LOG.md`, `data/cpcb/cpcb_delhi_safdarjung.csv`, `outputs/daily_aqi_*` (2023 Lodhi Road + AQI re-run) | 2026-12-01 |

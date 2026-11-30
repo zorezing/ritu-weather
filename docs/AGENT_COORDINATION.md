@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| Kavi | `src/train_daily_aqi.py` (quantile alert probabilities + optional FIRMS wiring), `docs/LOG.md` | 2026-11-30 23:40 |
+| — | — | — |

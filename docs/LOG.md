@@ -148,3 +148,11 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
 - Push laptop 1's local results + learning-curve records.
 - Daily-AQI pollution product (offered, not yet approved).
 - ConvGRU Phase 2 data prep — gated, not started.
+- Quantile alert probabilities added to `train_daily_aqi.py`
+  (q10/q50/q90 LightGBM → P(AQI>300) in alert text) +
+  optional FIRMS fire-count feature (activates when
+  `data/firms/fires_daily.csv` exists). Local agent's
+  coordination updates accepted: claim-before-edit table,
+  CPCB filename/format handoff (fetch_cpcb output must be
+  mapped to `data/cpcb/cpcb_<point>.csv`, time,pm2_5),
+  FIRMS file spec, no-tuning-against-CAMS rule.

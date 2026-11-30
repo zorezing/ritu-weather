@@ -1,78 +1,78 @@
-date,point,forecast_aqi,category,alert,actual_aqi
-2024-12-17,delhi_safdarjung,328,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 328) — limit outdoor exposure,369
-2024-12-18,delhi_safdarjung,368,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 368) — limit outdoor exposure,338
-2024-12-19,delhi_safdarjung,337,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 337) — limit outdoor exposure,356
-2024-12-20,delhi_safdarjung,356,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 356) — limit outdoor exposure,325
-2024-12-21,delhi_safdarjung,324,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 324) — limit outdoor exposure,322
-2024-12-22,delhi_safdarjung,321,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 321) — limit outdoor exposure,348
-2024-12-23,delhi_safdarjung,347,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 347) — limit outdoor exposure,304
-2024-12-24,delhi_safdarjung,304,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 304) — limit outdoor exposure,301
-2024-12-26,delhi_safdarjung,309,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 309) — limit outdoor exposure,335
-2024-12-27,delhi_safdarjung,335,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 335) — limit outdoor exposure,303
-2024-12-28,delhi_safdarjung,303,Very Poor,AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 303) — limit outdoor exposure,265
-2024-12-17,delhi_palam,329,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 329) — limit outdoor exposure,369
-2024-12-18,delhi_palam,369,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 369) — limit outdoor exposure,338
-2024-12-19,delhi_palam,338,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 338) — limit outdoor exposure,356
-2024-12-20,delhi_palam,357,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 357) — limit outdoor exposure,325
-2024-12-21,delhi_palam,325,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 325) — limit outdoor exposure,322
-2024-12-22,delhi_palam,322,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 322) — limit outdoor exposure,348
-2024-12-23,delhi_palam,348,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 348) — limit outdoor exposure,304
-2024-12-24,delhi_palam,305,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 305) — limit outdoor exposure,301
-2024-12-25,delhi_palam,301,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 301) — limit outdoor exposure,310
-2024-12-26,delhi_palam,310,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 310) — limit outdoor exposure,335
-2024-12-27,delhi_palam,335,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 335) — limit outdoor exposure,303
-2024-12-28,delhi_palam,303,Very Poor,AQI Very Poor tomorrow at delhi_palam (forecast AQI 303) — limit outdoor exposure,265
-2024-12-17,gurugram,329,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 329) — limit outdoor exposure,369
-2024-12-18,gurugram,368,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 368) — limit outdoor exposure,338
-2024-12-19,gurugram,337,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 337) — limit outdoor exposure,356
-2024-12-20,gurugram,356,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 356) — limit outdoor exposure,325
-2024-12-21,gurugram,325,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 325) — limit outdoor exposure,322
-2024-12-22,gurugram,322,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 322) — limit outdoor exposure,348
-2024-12-23,gurugram,347,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 347) — limit outdoor exposure,304
-2024-12-24,gurugram,305,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 305) — limit outdoor exposure,301
-2024-12-25,gurugram,301,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 301) — limit outdoor exposure,310
-2024-12-26,gurugram,309,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 309) — limit outdoor exposure,335
-2024-12-27,gurugram,335,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 335) — limit outdoor exposure,303
-2024-12-28,gurugram,303,Very Poor,AQI Very Poor tomorrow at gurugram (forecast AQI 303) — limit outdoor exposure,265
-2024-12-17,noida,330,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 330) — limit outdoor exposure,369
-2024-12-18,noida,369,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 369) — limit outdoor exposure,338
-2024-12-19,noida,338,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 338) — limit outdoor exposure,356
-2024-12-20,noida,357,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 357) — limit outdoor exposure,325
-2024-12-21,noida,326,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 326) — limit outdoor exposure,322
-2024-12-22,noida,323,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 323) — limit outdoor exposure,348
-2024-12-23,noida,348,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 348) — limit outdoor exposure,304
-2024-12-24,noida,305,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 305) — limit outdoor exposure,301
-2024-12-25,noida,301,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 301) — limit outdoor exposure,310
-2024-12-26,noida,310,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 310) — limit outdoor exposure,335
-2024-12-27,noida,336,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 336) — limit outdoor exposure,303
-2024-12-28,noida,304,Very Poor,AQI Very Poor tomorrow at noida (forecast AQI 304) — limit outdoor exposure,265
-2024-12-17,ghaziabad,325,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 325) — limit outdoor exposure,344
-2024-12-18,ghaziabad,344,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 344) — limit outdoor exposure,316
-2024-12-19,ghaziabad,316,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 316) — limit outdoor exposure,345
-2024-12-20,ghaziabad,345,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 345) — limit outdoor exposure,307
-2024-12-21,ghaziabad,306,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 306) — limit outdoor exposure,302
-2024-12-22,ghaziabad,301,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 301) — limit outdoor exposure,340
-2024-12-23,ghaziabad,339,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 339) — limit outdoor exposure,307
-2024-12-24,ghaziabad,306,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 306) — limit outdoor exposure,252
-2024-12-27,ghaziabad,321,Very Poor,AQI Very Poor tomorrow at ghaziabad (forecast AQI 321) — limit outdoor exposure,271
-2024-12-17,faridabad,328,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 328) — limit outdoor exposure,369
-2024-12-18,faridabad,368,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 368) — limit outdoor exposure,338
-2024-12-19,faridabad,337,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 337) — limit outdoor exposure,356
-2024-12-20,faridabad,356,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 356) — limit outdoor exposure,325
-2024-12-21,faridabad,324,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 324) — limit outdoor exposure,322
-2024-12-22,faridabad,321,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 321) — limit outdoor exposure,348
-2024-12-23,faridabad,347,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 347) — limit outdoor exposure,304
-2024-12-24,faridabad,304,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 304) — limit outdoor exposure,301
-2024-12-26,faridabad,309,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 309) — limit outdoor exposure,335
-2024-12-27,faridabad,335,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 335) — limit outdoor exposure,303
-2024-12-28,faridabad,303,Very Poor,AQI Very Poor tomorrow at faridabad (forecast AQI 303) — limit outdoor exposure,265
-2024-12-17,greater_noida,333,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 333) — limit outdoor exposure,363
-2024-12-18,greater_noida,363,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 363) — limit outdoor exposure,334
-2024-12-19,greater_noida,334,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 334) — limit outdoor exposure,352
-2024-12-20,greater_noida,352,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 352) — limit outdoor exposure,313
-2024-12-21,greater_noida,313,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 313) — limit outdoor exposure,312
-2024-12-22,greater_noida,312,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 312) — limit outdoor exposure,344
-2024-12-23,greater_noida,344,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 344) — limit outdoor exposure,301
-2024-12-24,greater_noida,300,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 300) — limit outdoor exposure,264
-2024-12-26,greater_noida,301,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 301) — limit outdoor exposure,325
-2024-12-27,greater_noida,325,Very Poor,AQI Very Poor tomorrow at greater_noida (forecast AQI 325) — limit outdoor exposure,270
+date,point,forecast_aqi,category,prob_very_poor_pct,alert,actual_aqi
+2024-12-17,delhi_safdarjung,328,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 328, 95% chance of Very Poor or worse) — limit outdoor exposure",369
+2024-12-18,delhi_safdarjung,368,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 368, 95% chance of Very Poor or worse) — limit outdoor exposure",338
+2024-12-19,delhi_safdarjung,337,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 337, 95% chance of Very Poor or worse) — limit outdoor exposure",356
+2024-12-20,delhi_safdarjung,356,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 356, 95% chance of Very Poor or worse) — limit outdoor exposure",325
+2024-12-21,delhi_safdarjung,324,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 324, 95% chance of Very Poor or worse) — limit outdoor exposure",322
+2024-12-22,delhi_safdarjung,321,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 321, 95% chance of Very Poor or worse) — limit outdoor exposure",348
+2024-12-23,delhi_safdarjung,347,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 347, 95% chance of Very Poor or worse) — limit outdoor exposure",304
+2024-12-24,delhi_safdarjung,304,Very Poor,64,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 304, 64% chance of Very Poor or worse) — limit outdoor exposure",301
+2024-12-26,delhi_safdarjung,309,Very Poor,74,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 309, 74% chance of Very Poor or worse) — limit outdoor exposure",335
+2024-12-27,delhi_safdarjung,335,Very Poor,95,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 335, 95% chance of Very Poor or worse) — limit outdoor exposure",303
+2024-12-28,delhi_safdarjung,303,Very Poor,56,"AQI Very Poor tomorrow at delhi_safdarjung (forecast AQI 303, 56% chance of Very Poor or worse) — limit outdoor exposure",265
+2024-12-17,delhi_palam,329,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 329, 95% chance of Very Poor or worse) — limit outdoor exposure",369
+2024-12-18,delhi_palam,369,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 369, 95% chance of Very Poor or worse) — limit outdoor exposure",338
+2024-12-19,delhi_palam,338,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 338, 95% chance of Very Poor or worse) — limit outdoor exposure",356
+2024-12-20,delhi_palam,357,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 357, 95% chance of Very Poor or worse) — limit outdoor exposure",325
+2024-12-21,delhi_palam,325,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 325, 95% chance of Very Poor or worse) — limit outdoor exposure",322
+2024-12-22,delhi_palam,322,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 322, 95% chance of Very Poor or worse) — limit outdoor exposure",348
+2024-12-23,delhi_palam,348,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 348, 95% chance of Very Poor or worse) — limit outdoor exposure",304
+2024-12-24,delhi_palam,305,Very Poor,65,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 305, 65% chance of Very Poor or worse) — limit outdoor exposure",301
+2024-12-25,delhi_palam,301,Very Poor,58,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 301, 58% chance of Very Poor or worse) — limit outdoor exposure",310
+2024-12-26,delhi_palam,310,Very Poor,74,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 310, 74% chance of Very Poor or worse) — limit outdoor exposure",335
+2024-12-27,delhi_palam,335,Very Poor,95,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 335, 95% chance of Very Poor or worse) — limit outdoor exposure",303
+2024-12-28,delhi_palam,303,Very Poor,59,"AQI Very Poor tomorrow at delhi_palam (forecast AQI 303, 59% chance of Very Poor or worse) — limit outdoor exposure",265
+2024-12-17,gurugram,329,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 329, 95% chance of Very Poor or worse) — limit outdoor exposure",369
+2024-12-18,gurugram,368,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 368, 95% chance of Very Poor or worse) — limit outdoor exposure",338
+2024-12-19,gurugram,337,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 337, 95% chance of Very Poor or worse) — limit outdoor exposure",356
+2024-12-20,gurugram,356,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 356, 95% chance of Very Poor or worse) — limit outdoor exposure",325
+2024-12-21,gurugram,325,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 325, 95% chance of Very Poor or worse) — limit outdoor exposure",322
+2024-12-22,gurugram,322,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 322, 95% chance of Very Poor or worse) — limit outdoor exposure",348
+2024-12-23,gurugram,347,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 347, 95% chance of Very Poor or worse) — limit outdoor exposure",304
+2024-12-24,gurugram,305,Very Poor,63,"AQI Very Poor tomorrow at gurugram (forecast AQI 305, 63% chance of Very Poor or worse) — limit outdoor exposure",301
+2024-12-25,gurugram,301,Very Poor,57,"AQI Very Poor tomorrow at gurugram (forecast AQI 301, 57% chance of Very Poor or worse) — limit outdoor exposure",310
+2024-12-26,gurugram,309,Very Poor,74,"AQI Very Poor tomorrow at gurugram (forecast AQI 309, 74% chance of Very Poor or worse) — limit outdoor exposure",335
+2024-12-27,gurugram,335,Very Poor,95,"AQI Very Poor tomorrow at gurugram (forecast AQI 335, 95% chance of Very Poor or worse) — limit outdoor exposure",303
+2024-12-28,gurugram,303,Very Poor,58,"AQI Very Poor tomorrow at gurugram (forecast AQI 303, 58% chance of Very Poor or worse) — limit outdoor exposure",265
+2024-12-17,noida,330,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 330, 95% chance of Very Poor or worse) — limit outdoor exposure",369
+2024-12-18,noida,369,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 369, 95% chance of Very Poor or worse) — limit outdoor exposure",338
+2024-12-19,noida,338,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 338, 95% chance of Very Poor or worse) — limit outdoor exposure",356
+2024-12-20,noida,357,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 357, 95% chance of Very Poor or worse) — limit outdoor exposure",325
+2024-12-21,noida,326,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 326, 95% chance of Very Poor or worse) — limit outdoor exposure",322
+2024-12-22,noida,323,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 323, 95% chance of Very Poor or worse) — limit outdoor exposure",348
+2024-12-23,noida,348,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 348, 95% chance of Very Poor or worse) — limit outdoor exposure",304
+2024-12-24,noida,305,Very Poor,63,"AQI Very Poor tomorrow at noida (forecast AQI 305, 63% chance of Very Poor or worse) — limit outdoor exposure",301
+2024-12-25,noida,301,Very Poor,56,"AQI Very Poor tomorrow at noida (forecast AQI 301, 56% chance of Very Poor or worse) — limit outdoor exposure",310
+2024-12-26,noida,310,Very Poor,74,"AQI Very Poor tomorrow at noida (forecast AQI 310, 74% chance of Very Poor or worse) — limit outdoor exposure",335
+2024-12-27,noida,336,Very Poor,95,"AQI Very Poor tomorrow at noida (forecast AQI 336, 95% chance of Very Poor or worse) — limit outdoor exposure",303
+2024-12-28,noida,304,Very Poor,59,"AQI Very Poor tomorrow at noida (forecast AQI 304, 59% chance of Very Poor or worse) — limit outdoor exposure",265
+2024-12-17,ghaziabad,325,Very Poor,95,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 325, 95% chance of Very Poor or worse) — limit outdoor exposure",344
+2024-12-18,ghaziabad,344,Very Poor,95,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 344, 95% chance of Very Poor or worse) — limit outdoor exposure",316
+2024-12-19,ghaziabad,316,Very Poor,95,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 316, 95% chance of Very Poor or worse) — limit outdoor exposure",345
+2024-12-20,ghaziabad,345,Very Poor,95,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 345, 95% chance of Very Poor or worse) — limit outdoor exposure",307
+2024-12-21,ghaziabad,306,Very Poor,70,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 306, 70% chance of Very Poor or worse) — limit outdoor exposure",302
+2024-12-22,ghaziabad,301,Very Poor,59,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 301, 59% chance of Very Poor or worse) — limit outdoor exposure",340
+2024-12-23,ghaziabad,339,Very Poor,95,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 339, 95% chance of Very Poor or worse) — limit outdoor exposure",307
+2024-12-24,ghaziabad,306,Very Poor,70,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 306, 70% chance of Very Poor or worse) — limit outdoor exposure",252
+2024-12-27,ghaziabad,321,Very Poor,95,"AQI Very Poor tomorrow at ghaziabad (forecast AQI 321, 95% chance of Very Poor or worse) — limit outdoor exposure",271
+2024-12-17,faridabad,328,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 328, 95% chance of Very Poor or worse) — limit outdoor exposure",369
+2024-12-18,faridabad,368,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 368, 95% chance of Very Poor or worse) — limit outdoor exposure",338
+2024-12-19,faridabad,337,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 337, 95% chance of Very Poor or worse) — limit outdoor exposure",356
+2024-12-20,faridabad,356,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 356, 95% chance of Very Poor or worse) — limit outdoor exposure",325
+2024-12-21,faridabad,324,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 324, 95% chance of Very Poor or worse) — limit outdoor exposure",322
+2024-12-22,faridabad,321,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 321, 95% chance of Very Poor or worse) — limit outdoor exposure",348
+2024-12-23,faridabad,347,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 347, 95% chance of Very Poor or worse) — limit outdoor exposure",304
+2024-12-24,faridabad,304,Very Poor,63,"AQI Very Poor tomorrow at faridabad (forecast AQI 304, 63% chance of Very Poor or worse) — limit outdoor exposure",301
+2024-12-26,faridabad,309,Very Poor,75,"AQI Very Poor tomorrow at faridabad (forecast AQI 309, 75% chance of Very Poor or worse) — limit outdoor exposure",335
+2024-12-27,faridabad,335,Very Poor,95,"AQI Very Poor tomorrow at faridabad (forecast AQI 335, 95% chance of Very Poor or worse) — limit outdoor exposure",303
+2024-12-28,faridabad,303,Very Poor,58,"AQI Very Poor tomorrow at faridabad (forecast AQI 303, 58% chance of Very Poor or worse) — limit outdoor exposure",265
+2024-12-17,greater_noida,333,Very Poor,95,"AQI Very Poor tomorrow at greater_noida (forecast AQI 333, 95% chance of Very Poor or worse) — limit outdoor exposure",363
+2024-12-18,greater_noida,363,Very Poor,95,"AQI Very Poor tomorrow at greater_noida (forecast AQI 363, 95% chance of Very Poor or worse) — limit outdoor exposure",334
+2024-12-19,greater_noida,334,Very Poor,95,"AQI Very Poor tomorrow at greater_noida (forecast AQI 334, 95% chance of Very Poor or worse) — limit outdoor exposure",352
+2024-12-20,greater_noida,352,Very Poor,95,"AQI Very Poor tomorrow at greater_noida (forecast AQI 352, 95% chance of Very Poor or worse) — limit outdoor exposure",313
+2024-12-21,greater_noida,313,Very Poor,80,"AQI Very Poor tomorrow at greater_noida (forecast AQI 313, 80% chance of Very Poor or worse) — limit outdoor exposure",312
+2024-12-22,greater_noida,312,Very Poor,77,"AQI Very Poor tomorrow at greater_noida (forecast AQI 312, 77% chance of Very Poor or worse) — limit outdoor exposure",344
+2024-12-23,greater_noida,344,Very Poor,95,"AQI Very Poor tomorrow at greater_noida (forecast AQI 344, 95% chance of Very Poor or worse) — limit outdoor exposure",301
+2024-12-24,greater_noida,300,Very Poor,56,"AQI Very Poor tomorrow at greater_noida (forecast AQI 300, 56% chance of Very Poor or worse) — limit outdoor exposure",264
+2024-12-26,greater_noida,301,Very Poor,55,"AQI Very Poor tomorrow at greater_noida (forecast AQI 301, 55% chance of Very Poor or worse) — limit outdoor exposure",325
+2024-12-27,greater_noida,325,Very Poor,95,"AQI Very Poor tomorrow at greater_noida (forecast AQI 325, 95% chance of Very Poor or worse) — limit outdoor exposure",270

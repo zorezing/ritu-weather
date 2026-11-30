@@ -93,6 +93,16 @@ def daily_frame(point: str) -> tuple[pd.DataFrame, str]:
 
     df = daily_pm.merge(wx, on="date").merge(blh_daily, on="date").merge(
         wind_daily, on="date").sort_values("date").reset_index(drop=True)
+    # Optional FIRMS stubble-fire counts (local agent delivers
+    # data/firms/fires_daily.csv; absent -> feature skipped).
+    firms_path = ROOT / "data" / "firms" / "fires_daily.csv"
+    if firms_path.exists():
+        fires = pd.read_csv(firms_path, parse_dates=["date"])
+        fires["fires_total"] = (fires["fire_count_punjab"] +
+                                fires["fire_count_haryana"])
+        df = df.merge(fires[["date", "fires_total"]], on="date", how="left")
+        df["fires_lag1"] = df["fires_total"].shift(1)
+        df = df.drop(columns=["fires_total"])
     df["ventilation"] = df["wind_today"] * df["blh_mean"]
     df["pm25_lag2"] = df["pm25_mean"].shift(1)
     df["pm25_7d"] = df["pm25_mean"].rolling(7).mean()
@@ -133,6 +143,27 @@ def main() -> None:
         pred = df.loc[test, "pm25_mean"].to_numpy() + m.predict(
             X[test], num_iteration=m.best_iteration)
         pred = np.clip(pred, 0, None)
+        # Quantile models -> P(tomorrow AQI > 300), i.e.
+        # P(PM2.5 > 120). CDF interpolated from q10/q50/q90.
+        quantiles = {}
+        for alpha in (0.1, 0.5, 0.9):
+            qp = dict(params, objective="quantile", alpha=alpha)
+            qm = lgb.train(qp, lgb.Dataset(X[train], y[train]),
+                           num_boost_round=cfg["n_estimators"],
+                           valid_sets=[lgb.Dataset(X[val], y[val])],
+                           callbacks=[lgb.early_stopping(
+                               cfg["early_stopping"], verbose=False)])
+            quantiles[alpha] = np.clip(
+                df.loc[test, "pm25_mean"].to_numpy() +
+                qm.predict(X[test], num_iteration=qm.best_iteration), 0, None)
+        q10, q50, q90 = quantiles[0.1], quantiles[0.5], quantiles[0.9]
+        thr = 120.0
+        prob_vp = np.where(
+            thr <= q10, 0.95,
+            np.where(thr <= q50, 0.9 - 0.4 * (thr - q10) / np.maximum(q50 - q10, 1e-6),
+                     np.where(thr <= q90, 0.5 - 0.4 * (thr - q50) / np.maximum(q90 - q50, 1e-6),
+                              0.05)))
+        prob_vp = np.clip(prob_vp, 0.01, 0.99)
         truth = df.loc[test, "target"].to_numpy()
         persist = df.loc[test, "pm25_mean"].to_numpy()
 
@@ -163,15 +194,18 @@ def main() -> None:
         tf["pred_aqi"] = [a[0] for a in pred_aqi]
         tf["true_aqi"] = [a[0] for a in true_aqi]
         tf["pred_category"] = [a[1] for a in pred_aqi]
+        tf["prob_very_poor"] = prob_vp
         test_frames[point] = tf
         for _, r in tf[tf.pred_aqi > 300].iterrows():
             alert_rows.append({
                 "date": str(r.target_date.date()), "point": point,
                 "forecast_aqi": round(r.pred_aqi),
                 "category": r.pred_category,
+                "prob_very_poor_pct": round(100 * r.prob_very_poor),
                 "alert": f"AQI {r.pred_category} tomorrow at {point} "
-                         f"(forecast AQI {round(r.pred_aqi)}) — "
-                         f"limit outdoor exposure",
+                         f"(forecast AQI {round(r.pred_aqi)}, "
+                         f"{round(100 * r.prob_very_poor)}% chance of "
+                         f"Very Poor or worse) — limit outdoor exposure",
                 "actual_aqi": round(r.true_aqi)})
         print(f"{point}: MAE {mae(pred):.1f} vs persist {mae(persist):.1f}, "
               f"cat acc {cat_acc:.0%} vs {cat_acc_p:.0%}, alerts tp{tp}/fp{fp}/fn{fn}")

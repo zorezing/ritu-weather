@@ -335,3 +335,11 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   a previous smog season, which is still the strongest fix (Kavi agrees).
   Embassy CSV is priority #2.
 
+- Missing-day bug fixed (Kavi, 2026-12-01): daily frames in
+  `train_daily_aqi.py` and `score_aqi_embassy.py` now
+  reindex to a full calendar before shift() (row shifts
+  across gaps silently misaligned lag/target), and daily
+  PM2.5 means require >= 18 valid hours (CPCB rule), else
+  NaN. Verified with synthetic gaps. CPCB scores from
+  8ec099bb predate this fix — laptop re-run required;
+  numbers may move slightly where days were missing/short.

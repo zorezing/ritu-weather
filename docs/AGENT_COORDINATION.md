@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| Kavi | `src/train_daily_aqi.py`, `src/score_aqi_embassy.py` (missing-day reindex + 18h rule), `docs/LOG.md` | 2026-12-01 01:50 |
+| — | — | — |

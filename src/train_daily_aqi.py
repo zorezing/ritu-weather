@@ -66,7 +66,12 @@ def daily_frame(point: str) -> tuple[pd.DataFrame, str]:
         truth_src = "CAMS-interim (modelled, NOT measured)"
     pm["date"] = pm["time"].dt.normalize()
     daily_pm = pm.groupby("date")["pm2_5"].agg(
-        pm25_mean="mean", pm25_max="max").reset_index()
+        pm25_mean="mean", pm25_max="max", pm25_hours="count").reset_index()
+    # CPCB daily-mean rule: a day needs >= 18 valid hours,
+    # else the daily mean is not reported.
+    short = daily_pm["pm25_hours"] < 18
+    daily_pm.loc[short, ["pm25_mean", "pm25_max"]] = np.nan
+    daily_pm = daily_pm.drop(columns=["pm25_hours"])
 
     prev = pd.read_csv(ROOT / "data" / "openmeteo" /
                        f"previous_runs_{point}.csv.gz", parse_dates=["time"])
@@ -93,6 +98,11 @@ def daily_frame(point: str) -> tuple[pd.DataFrame, str]:
 
     df = daily_pm.merge(wx, on="date").merge(blh_daily, on="date").merge(
         wind_daily, on="date").sort_values("date").reset_index(drop=True)
+    # Reindex to a full calendar BEFORE any shift(): with
+    # missing days, row shifts would silently use the wrong
+    # day's values as "yesterday"/"tomorrow".
+    full = pd.date_range(df["date"].min(), df["date"].max(), freq="D")
+    df = df.set_index("date").reindex(full).rename_axis("date").reset_index()
     # Optional FIRMS stubble-fire counts (local agent delivers
     # data/firms/fires_daily.csv; absent -> feature skipped).
     firms_path = ROOT / "data" / "firms" / "fires_daily.csv"

@@ -48,7 +48,10 @@ def daily_frame() -> pd.DataFrame:
     pm = pd.read_csv(EMBASSY_CSV, parse_dates=["time"])
     pm["date"] = pm["time"].dt.normalize()
     daily_pm = pm.groupby("date")["pm2_5"].agg(
-        pm25_mean="mean", pm25_max="max").reset_index()
+        pm25_mean="mean", pm25_max="max", pm25_hours="count").reset_index()
+    short = daily_pm["pm25_hours"] < 18
+    daily_pm.loc[short, ["pm25_mean", "pm25_max"]] = np.nan
+    daily_pm = daily_pm.drop(columns=["pm25_hours"])
 
     prev = pd.read_csv(ROOT / "data" / "openmeteo" /
                        f"previous_runs_{POINT}.csv.gz", parse_dates=["time"])
@@ -75,6 +78,8 @@ def daily_frame() -> pd.DataFrame:
 
     df = daily_pm.merge(wx, on="date").merge(blh_daily, on="date").merge(
         wind_daily, on="date").sort_values("date").reset_index(drop=True)
+    full = pd.date_range(df["date"].min(), df["date"].max(), freq="D")
+    df = df.set_index("date").reindex(full).rename_axis("date").reset_index()
     firms_path = ROOT / "data" / "firms" / "fires_daily.csv"
     if firms_path.exists():
         fires = pd.read_csv(firms_path, parse_dates=["date"])

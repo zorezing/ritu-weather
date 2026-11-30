@@ -1,8 +1,8 @@
-point,truth,mae_model,mae_persistence,aqi_cat_accuracy,aqi_cat_accuracy_persistence,alert_tp,alert_fp,alert_fn,n_test_days,best_iteration
-delhi_safdarjung,"CAMS-interim (modelled, NOT measured)",23.95149350928947,25.650972222222226,0.7,0.6666666666666666,11,0,2,30,31
-delhi_palam,"CAMS-interim (modelled, NOT measured)",23.469960854868024,25.650972222222226,0.7,0.6666666666666666,10,0,3,30,45
-gurugram,"CAMS-interim (modelled, NOT measured)",23.968809908521077,25.650972222222226,0.7333333333333333,0.6666666666666666,11,0,2,30,26
-noida,"CAMS-interim (modelled, NOT measured)",25.245984648145843,25.650972222222226,0.6666666666666666,0.6666666666666666,11,1,2,30,14
-ghaziabad,"CAMS-interim (modelled, NOT measured)",23.808927389755137,24.646527777777774,0.5,0.5,7,2,3,30,9
-faridabad,"CAMS-interim (modelled, NOT measured)",24.76714062313193,25.650972222222226,0.6666666666666666,0.6666666666666666,10,0,3,30,20
-greater_noida,"CAMS-interim (modelled, NOT measured)",24.242484127879948,24.459583333333335,0.6,0.6,8,2,3,30,29
+point,truth,mae_model,mae_persistence,aqi_cat_accuracy,aqi_cat_accuracy_persistence,alert_tp,alert_fp,alert_fn,n_test_days,best_iteration,fit_mode
+delhi_safdarjung,"CAMS-interim (modelled, NOT measured)",25.181768119551847,25.650972222222226,0.6666666666666666,0.6666666666666666,11,1,2,30,4,early_stopping
+delhi_palam,"CAMS-interim (modelled, NOT measured)",25.519302517335415,25.650972222222226,0.6666666666666666,0.6666666666666666,11,1,2,30,3,early_stopping
+gurugram,"CAMS-interim (modelled, NOT measured)",25.312213682115143,25.650972222222226,0.6666666666666666,0.6666666666666666,11,1,2,30,5,early_stopping
+noida,"CAMS-interim (modelled, NOT measured)",25.24739495727379,25.650972222222226,0.6666666666666666,0.6666666666666666,11,1,2,30,6,early_stopping
+ghaziabad,"CAMS-interim (modelled, NOT measured)",24.615373784876297,24.646527777777774,0.5,0.5,7,2,3,30,1,early_stopping
+faridabad,"CAMS-interim (modelled, NOT measured)",25.373915352947517,25.650972222222226,0.6666666666666666,0.6666666666666666,11,1,2,30,5,early_stopping
+greater_noida,"CAMS-interim (modelled, NOT measured)",24.461889458630953,24.459583333333335,0.6,0.6,8,2,3,30,1,early_stopping

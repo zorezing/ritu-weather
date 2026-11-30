@@ -120,11 +120,61 @@ def daily_frame(point: str) -> tuple[pd.DataFrame, str]:
     # wx columns are the +24h forecast valid tomorrow.
     df["target"] = df["pm25_mean"].shift(-1)
     df["target_date"] = df["date"].shift(-1)
-    return df.dropna().reset_index(drop=True), truth_src
+    # Drop only rows without a target/persistence value.
+    # Feature NaNs are kept: LightGBM handles them natively,
+    # and ERA5 archive BLH is null Jan-Jun 2024 (dropping
+    # those rows would halve the training set).
+    return df.dropna(subset=["target", "pm25_mean"]).reset_index(drop=True), truth_src
+
+
+CV_FOLDS = [("2024-05-01", "2024-07-01"),
+            ("2024-07-01", "2024-09-01"),
+            ("2024-09-01", "2024-11-01"),
+            ("2024-10-01", "2024-12-01")]
+
+
+def fit_model(lgb, params, X, y, dates, cfg, use_cv: bool):
+    """Train one LightGBM model. Default: single Oct-Nov val
+    early stopping. With use_cv: expanding-window CV inside
+    <2024-12-01 picks the iteration count (median), then
+    retrain on all pre-December data. December is never used
+    for selection either way."""
+    train = dates < TRAIN_END
+    val = (dates >= TRAIN_END) & (dates < VAL_END)
+    if not use_cv:
+        m = lgb.train(params, lgb.Dataset(X[train], y[train]),
+                      num_boost_round=cfg["n_estimators"],
+                      valid_sets=[lgb.Dataset(X[val], y[val])],
+                      callbacks=[lgb.early_stopping(cfg["early_stopping"],
+                                                    verbose=False)])
+        return m, int(m.best_iteration), "early_stopping"
+    best_iters = []
+    for f_train_end, f_val_end in CV_FOLDS:
+        f_train = dates < f_train_end
+        f_val = (dates >= f_train_end) & (dates < f_val_end)
+        fm = lgb.train(params, lgb.Dataset(X[f_train], y[f_train]),
+                       num_boost_round=cfg["n_estimators"],
+                       valid_sets=[lgb.Dataset(X[f_val], y[f_val])],
+                       callbacks=[lgb.early_stopping(cfg["early_stopping"],
+                                                     verbose=False)])
+        best_iters.append(int(fm.best_iteration))
+    n_rounds = max(10, int(np.median(best_iters)))
+    pre_dec = dates < VAL_END
+    m = lgb.train(params, lgb.Dataset(X[pre_dec], y[pre_dec]),
+                  num_boost_round=n_rounds)
+    return m, n_rounds, f"cv(median of {best_iters})"
 
 
 def main() -> None:
+    import argparse
+
     import lightgbm as lgb
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--cv", action="store_true",
+                    help="expanding-window CV iteration selection "
+                         "(default: single Oct-Nov early stopping)")
+    args = ap.parse_args()
 
     cfg = yaml.safe_load((ROOT / "configs" / "train_low_vram.yaml").read_text())["mos"]
     points = [p["name"] for p in
@@ -142,27 +192,21 @@ def main() -> None:
                       num_leaves=cfg["num_leaves"],
                       feature_fraction=0.9, bagging_fraction=0.9,
                       bagging_freq=1, verbose=-1, seed=42)
-        m = lgb.train(params, lgb.Dataset(X[train], y[train]),
-                      num_boost_round=cfg["n_estimators"],
-                      valid_sets=[lgb.Dataset(X[val], y[val])],
-                      callbacks=[lgb.early_stopping(cfg["early_stopping"],
-                                                    verbose=False)])
+        m, n_iter, fit_mode = fit_model(lgb, params, X, y, df["date"],
+                                        cfg, args.cv)
         pred = df.loc[test, "pm25_mean"].to_numpy() + m.predict(
-            X[test], num_iteration=m.best_iteration)
+            X[test], num_iteration=n_iter)
         pred = np.clip(pred, 0, None)
         # Quantile models -> P(tomorrow AQI > 300), i.e.
         # P(PM2.5 > 120). CDF interpolated from q10/q50/q90.
         quantiles = {}
         for alpha in (0.1, 0.5, 0.9):
             qp = dict(params, objective="quantile", alpha=alpha)
-            qm = lgb.train(qp, lgb.Dataset(X[train], y[train]),
-                           num_boost_round=cfg["n_estimators"],
-                           valid_sets=[lgb.Dataset(X[val], y[val])],
-                           callbacks=[lgb.early_stopping(
-                               cfg["early_stopping"], verbose=False)])
+            qm, q_iter, _ = fit_model(lgb, qp, X, y, df["date"],
+                                      cfg, args.cv)
             quantiles[alpha] = np.clip(
                 df.loc[test, "pm25_mean"].to_numpy() +
-                qm.predict(X[test], num_iteration=qm.best_iteration), 0, None)
+                qm.predict(X[test], num_iteration=q_iter), 0, None)
         q10, q50, q90 = quantiles[0.1], quantiles[0.5], quantiles[0.9]
         thr = 120.0
         prob_vp = np.where(
@@ -194,7 +238,7 @@ def main() -> None:
             "aqi_cat_accuracy": cat_acc, "aqi_cat_accuracy_persistence": cat_acc_p,
             "alert_tp": tp, "alert_fp": fp, "alert_fn": fn,
             "n_test_days": int(test.sum()),
-            "best_iteration": int(m.best_iteration)})
+            "best_iteration": n_iter, "fit_mode": fit_mode})
         tf = df.loc[test, ["target_date"]].copy()
         tf["pred_pm25"] = pred
         tf["true_pm25"] = truth
@@ -222,31 +266,41 @@ def main() -> None:
     pd.DataFrame(alert_rows).to_csv(
         ROOT / "outputs" / "daily_aqi_alerts_dec2024.csv", index=False)
 
-    truth_note = out["truth"].iloc[0]
+    # Truth is PER POINT (CPCB where measured data exists,
+    # CAMS interim elsewhere) — never label the whole table
+    # with one point's truth, and never average across truth
+    # sources.
+    truth_by_point = dict(zip(out.point, out.truth))
+    saf_truth = truth_by_point.get("delhi_safdarjung", "")
     lines = [
         "# Next-day AQI forecaster — December 2024 test",
         "",
-        f"Truth: **{truth_note}**. Target: tomorrow's 24h-mean",
-        "PM2.5 → CPCB AQI/category. Residual LightGBM over",
-        "persistence; ECMWF weather + boundary layer height +",
-        "ventilation features.",
+        "Target: tomorrow's 24h-mean PM2.5 → CPCB AQI/category.",
+        "Residual LightGBM over persistence; ECMWF weather +",
+        "boundary layer height + ventilation features.",
+        "Truth differs by point — see the truth column.",
         "",
-        "| point | MAE model | MAE persistence | AQI category acc. | (persistence) | alerts TP/FP/FN |",
-        "|---|---|---|---|---|---|",
+        "| point | truth | MAE model | MAE persistence | AQI category acc. | (persistence) | alerts TP/FP/FN |",
+        "|---|---|---|---|---|---|---|",
     ]
     for _, r in out.iterrows():
         lines.append(
-            f"| {r.point} | {r.mae_model:.1f} | {r.mae_persistence:.1f} | "
-            f"{r.aqi_cat_accuracy:.0%} | {r.aqi_cat_accuracy_persistence:.0%} | "
+            f"| {r.point} | {r.truth} | {r.mae_model:.1f} | "
+            f"{r.mae_persistence:.1f} | {r.aqi_cat_accuracy:.0%} | "
+            f"{r.aqi_cat_accuracy_persistence:.0%} | "
             f"{r.alert_tp}/{r.alert_fp}/{r.alert_fn} |")
-    lines += ["",
-              f"Mean MAE: model {out.mae_model.mean():.1f} vs persistence "
-              f"{out.mae_persistence.mean():.1f} µg/m³. Mean category "
-              f"accuracy: {out.aqi_cat_accuracy.mean():.0%} vs "
-              f"{out.aqi_cat_accuracy_persistence.mean():.0%}.",
-              "Alerts (AQI>300) for Dec 2024: "
+    lines.append("")
+    for truth_src, grp in out.groupby("truth"):
+        lines.append(
+            f"Mean over {len(grp)} point(s) with truth "
+            f"**{truth_src}**: MAE model {grp.mae_model.mean():.1f} vs "
+            f"persistence {grp.mae_persistence.mean():.1f} µg/m³; "
+            f"category accuracy {grp.aqi_cat_accuracy.mean():.0%} vs "
+            f"{grp.aqi_cat_accuracy_persistence.mean():.0%}.")
+    lines += ["", "Alerts (AQI>300) for Dec 2024: "
               "`daily_aqi_alerts_dec2024.csv`.", ""]
-    (ROOT / "outputs" / "daily_aqi_scores.md").write_text("\n".join(lines))
+    (ROOT / "outputs" / "daily_aqi_scores.md").write_text(
+        "\n".join(lines), encoding="utf-8")
 
     # Error chart: Safdarjung predicted vs actual AQI + per-point MAE
     import matplotlib
@@ -258,7 +312,7 @@ def main() -> None:
     axes[0].plot(tf.target_date, tf.pred_aqi, label="Forecast AQI", lw=2)
     axes[0].axhline(300, color="red", ls="--", lw=1, label="Alert threshold (300)")
     axes[0].set_title(f"Next-day AQI forecast vs actual — Safdarjung, Dec 2024\n"
-                      f"truth: {truth_note}")
+                      f"truth: {saf_truth}")
     axes[0].set_ylabel("AQI")
     axes[0].legend()
     axes[0].tick_params(axis="x", rotation=30)

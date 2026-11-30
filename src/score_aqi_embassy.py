@@ -95,7 +95,9 @@ def daily_frame() -> pd.DataFrame:
     df["doy_cos"] = np.cos(2 * np.pi * doy / 365.25)
     df["target"] = df["pm25_mean"].shift(-1)
     df["target_date"] = df["date"].shift(-1)
-    return df.dropna().reset_index(drop=True)
+    # Keep feature NaNs (LightGBM handles them; ERA5 BLH is
+    # null Jan-Jun 2024).
+    return df.dropna(subset=["target", "pm25_mean"]).reset_index(drop=True)
 
 
 def main() -> None:
@@ -197,7 +199,7 @@ def main() -> None:
         "Caveats: single site, ~6 km from the Safdarjung point;",
         "December only (31 days). Other 6 points still scored",
         "against CAMS interim until CPCB data lands.", ""]
-    (ROOT / "outputs" / "daily_aqi_embassy_scores.md").write_text("\n".join(lines))
+    (ROOT / "outputs" / "daily_aqi_embassy_scores.md").write_text("\n".join(lines), encoding="utf-8")
 
     import matplotlib
     matplotlib.use("Agg")

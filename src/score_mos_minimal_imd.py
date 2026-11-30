@@ -130,7 +130,7 @@ def main() -> None:
         "Open-Meteo.com (CC BY 4.0), non-commercial free tier; IMD via imdlib.",
         "",
     ]
-    (out_dir / "mos_minimal_imd_daily_scores.md").write_text("\n".join(lines))
+    (out_dir / "mos_minimal_imd_daily_scores.md").write_text("\n".join(lines), encoding="utf-8")
     print(scores.to_string(index=False))
     print("\nHours per day (should be 24):")
     print(df[[c for c in df.columns if c.startswith("n_hours")]].describe().to_string())

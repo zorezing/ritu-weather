@@ -259,3 +259,19 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   (2) `write_text()` has no `encoding=` and crashes on Windows (cp1252
   cannot encode "→"); the run on the laptop needed `PYTHONUTF8=1`.
 
+- Trainer fixes (Kavi, 2026-12-01): (1) truth labelled per
+  row in daily_aqi_scores.md + chart; CPCB and CAMS means
+  reported separately, never averaged together. (2)
+  encoding="utf-8" on all write_text (Windows cp1252 crash).
+  (3) Root cause found for tiny training set: ERA5 archive
+  BLH is null Jan-Jun 2024, and dropna() was discarding
+  those rows (train effectively Jul-Sep only). Trainers now
+  keep feature NaNs (LightGBM handles them); only
+  target/persistence NaNs drop. (4) Optional `--cv` mode:
+  expanding-window CV (4 folds, all pre-December) selects
+  iteration count, retrain on Jan-Nov, test Dec once. On
+  CAMS: MAE 23.9 vs persistence 25.3 (default mode 25.1).
+  CPCB path must be re-run on the laptop; 2023 CPCB data
+  (same manual download, concatenated into
+  cpcb_<point>.csv) remains the strongest fix for the
+  regime-shift problem.

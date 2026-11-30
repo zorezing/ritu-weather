@@ -153,7 +153,7 @@ def main() -> None:
     lines += ["", "Per-point detail: `daily_imd_scores.csv`.",
               "Caveats: 31 December days only; IMD gridded is a",
               "1-degree cell average, not station readings.", ""]
-    (ROOT / "outputs" / "daily_imd_scores.md").write_text("\n".join(lines))
+    (ROOT / "outputs" / "daily_imd_scores.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines[9:]))
 
 

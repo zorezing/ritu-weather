@@ -1,10 +1,13 @@
 """Phase 1 LightGBM MOS trainer (CPU, minutes per job).
 
-One job = one (point, target, lead, model). Features come only from
-the raw forecast at valid time + calendar + static point info -- no
-truth-derived features, so there is no leakage (see
-tests/test_no_leakage.py). Chronological split: train < Oct 2024,
-validate Oct-Nov 2024 (early stopping), test Dec 2024.
+One job = one (point, target, lead, model). Features come from the
+raw forecast at valid time + calendar + static point info + one
+observation-derived feature: persistence = truth at
+(valid_time - lead_hours), i.e. the latest observation available at
+issue time. That is not leakage (it uses only the past; see
+tests/test_no_leakage.py), but live operation needs a recent-
+observations feed to supply it. Chronological split: train < Oct
+2024, validate Oct-Nov 2024 (early stopping), test Dec 2024.
 
 Regression targets are trained as RESIDUALS (truth - raw forecast)
 and the prediction is raw + correction. This matters: ECMWF dewpoint
@@ -59,6 +62,12 @@ def build_frame(point: dict, target: str, lead_hours: int, model: str) -> pd.Dat
     feats["doy_sin"], feats["doy_cos"] = np.sin(2 * np.pi * doy / 365.25), np.cos(2 * np.pi * doy / 365.25)
     feats["lat"], feats["lon"] = point["lat"], point["lon"]
     feats["lead_hours"] = lead_hours
+    # Persistence: observed value at issue time (valid_time - lead).
+    # df is hourly with no gaps (8,784 rows for 2024), so a row shift
+    # of lead_hours is a time shift of lead_hours. Past-only -> no
+    # leakage. Added 2026-11-30: persistence beats raw models on IMD
+    # daily Tmax/Tmin, so the corrector should see it.
+    feats["persistence"] = df[target].shift(lead_hours)
     out = pd.DataFrame(feats)
     out["time"] = df["time"]
     out["truth"] = df[target]

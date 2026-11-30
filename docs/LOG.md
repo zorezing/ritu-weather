@@ -1,0 +1,108 @@
+# Project log
+
+Chronological record of what was built, measured, decided, and
+learned. Newest entries at the bottom. Numbers are measured
+unless marked as estimates. Truth sources are always named:
+IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
+
+## 2026-11-30 — project start
+
+- Reviewed the original generic India-wide plan; replaced with
+  `docs/PLAN_v2.md`: 7 NCR points, MOS-first with ConvGRU
+  gated (≥5% margin), IMD/CPCB as headline truth, fog/heat/
+  AQI targets. Repo: `zorezing/ritu-weather` (public).
+- **Phase 0 done:** fetched 2024 Open-Meteo Previous Runs
+  (GFS + ECMWF, +24/+48 h) + ERA5 archive for all 7 points;
+  IMD gridded daily truth via imdlib. Key findings (Safdarjung
+  +24 h): GFS T2m bias +4.3 °C vs ERA5 (Tmin +6.1 °C vs IMD),
+  ECMWF near-unbiased (MAE 0.81 °C); persistence beats both
+  raw models on IMD daily Tmax/Tmin. GFS anomaly checked: not
+  timezone/elevation; cause (GFS vs serving layer) unproven.
+- CPCB PM2.5 download failed (site unreachable from server);
+  retry pending from laptop network. OpenAQ needs API key.
+
+## 2026-11-30 — training system
+
+- Two-laptop (RTX 4050 ×2) training built: git-synced job
+  queue, atomic claims, no DDP. 112 MOS + 4 ConvGRU + 7
+  pollution jobs defined; **bare-minimum scope only** (user
+  decision): 5 jobs — Safdarjung temp+dewpoint +24 h (GFS +
+  ECMWF) + PM2.5.
+- MOS must be residual (truth − raw): absolute-value MOS
+  failed (ECMWF dewpoint MAE 4.18 vs raw 1.06) due to missing
+  Jan–Feb 2024 ECMWF dewpoint. Residual fixed it.
+- Minimal results (Dec 2024 vs ERA5 interim): GFS temp
+  3.77→2.10, GFS dewpoint 9.53→2.12, ECMWF temp 0.67→0.63,
+  ECMWF dewpoint 0.79→0.84 (slightly worse).
+- Pollution added: CAMS PM2.5 fetched (interim); PM2.5 model
+  MAE 32.5 vs persistence 33.8 µg/m³ (vs CAMS) — marginal.
+- Laptop fetch hit SSL CERTIFICATE_VERIFY_FAILED (AV HTTPS
+  inspection); fixed with `truststore` + retries + resume.
+- Learning-curve recorder built: retrains minimal jobs with
+  Apr/Jun/Aug/Oct cutoffs vs fixed Dec test; records to
+  `runs/metrics/learning_curve.jsonl`, regenerates CSV/MD/PNG.
+  First run: GFS temp 3.32→2.10 with more data; ECMWF flat;
+  PM2.5 noisy.
+- Dashboard (port 8765) auto-pulls git every 30 s.
+- Launcher fix: stale claims (>15 min, no result) are taken
+  over by the running laptop; launcher exits when all jobs
+  done instead of waiting forever. Verified on VM.
+- Laptop 1 ("king") ran minimal training + learning curve:
+  numbers reproduce the VM run exactly.
+
+## 2026-11-30 — docs & presentation
+
+- `docs/PROJECT.md`, `docs/HOW_IT_WORKS.md`,
+  `docs/PRODUCT_AND_USERS.md`, `docs/QUICKSTART_TRAINING.md`,
+  `docs/WORKFLOW.md` + flowchart, 4 presentation graphs
+  (3 measured + 1 labelled ESTIMATE projection).
+- Competitor check: no existing app does the full combination
+  (per-point correction + published IMD/CPCB scorecard +
+  fog/heat/AQI products + WhatsApp/widgets). IITM EWS is
+  air-quality-only, government/GRAP audience. MOS itself is
+  not new (1970s); the difference is open local application
+  + published scorecard.
+- Team split: partner builds app/widgets; user continues
+  model + website/API. Handoff docs pushed:
+  `HANDOFF_FOR_APP_TEAM.md`, `API_CONTRACT.md` (v1 draft),
+  `AGENTS.md`, `AI_GUIDE.md` (touch/don't-touch rules).
+
+## 2026-11-30 — IMD scoring: the Tmax problem
+
+- Bare-minimum MOS scored vs IMD gridded daily (Dec 2024,
+  Safdarjung): Tmin fix holds (GFS 7.39→1.97, ECMWF
+  2.51→1.94); **Tmax correction hurts** (GFS 1.42→3.12,
+  ECMWF 1.55→1.70); persistence still best (1.15/1.00).
+- Likely cause: ERA5-trained models inherit ERA5's ~−1.1 °C
+  December Tmax offset vs IMD. ERA5 scores must not be
+  quoted as Delhi skill.
+
+## 2026-11-30 — persistence feature + IMD-direct daily models
+
+- Added persistence feature (truth at valid_time − lead) to
+  hourly MOS; retrained 4 jobs. Vs ERA5: mixed (GFS dewpoint
+  2.12→1.95 better; GFS temp 2.10→2.30, ECMWF dewpoint
+  0.84→1.05 worse). Vs IMD daily: Tmax NOT fixed (GFS 3.31,
+  ECMWF 1.94); Tmin slightly better (1.87/1.90). Conclusion:
+  the offset lives in the training target, not the features.
+- Built IMD-direct daily Tmax/Tmin models
+  (`src/train_daily_imd.py`, Safdarjung, 4 models). Dec 2024
+  vs IMD: **ECMWF Tmax 1.03 — beats raw (1.55) and
+  persistence (1.15), first model to beat persistence on IMD
+  daily.** GFS Tmax 2.45 still worse than raw (1.42). Tmin:
+  daily models beat raw but not hourly MOS (1.87) or
+  persistence (1.00).
+- Current best per target (IMD daily, Dec): Tmax = ECMWF
+  daily MOS (1.03); Tmin = persistence (1.00), then hourly
+  MOS GFS (1.87). Next ideas: more training years for daily
+  models; IMD hourly truth (Gate 0); CPCB from laptop.
+
+## Open items
+
+- CPCB measured PM2.5 (retry from laptop / OpenAQ key).
+- IMD hourly station truth access (Gate 0).
+- Commercial vs non-commercial licence decision (blocks
+  public launch; Open-Meteo free tier is non-commercial).
+- Push laptop 1's local results + learning-curve records.
+- Daily-AQI pollution product (offered, not yet approved).
+- ConvGRU Phase 2 data prep — gated, not started.

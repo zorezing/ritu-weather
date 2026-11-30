@@ -47,6 +47,11 @@ airquality.cpcb.gov.in is reachable, and the `file-path` lookup returns
 `download-excel-file` endpoint returns **HTTP 404** for that hourly
 file and for the city/station daily AQI files, with vayuayan 2026 current release.
 The OpenAQ v3 fallback is blocked because `OPENAQ_API_KEY` is not set.
+Update 2026-12-01: OpenAQ v3 has **no CPCB data for 2024**. Its CPCB
+sensors stop in late 2022 and restart on 2025-02-18. The only 2024 NCR
+PM2.5 series on OpenAQ is AirNow "New Delhi" (US Embassy, location
+8118, sensor 23534). It is measured but not CPCB, so it is not used as
+CPCB truth.
 | IMD gridded rainfall & temperature | Daily rain 0.25 deg, Tmax/Tmin 1 deg truth | IMD Pune; `imdlib` https://pypi.org/project/imdlib/0.4.0/ | Check IMD Data Supply Portal terms per series; commercial use needs permission |
 | IMD station data (Safdarjung/Palam) | Headline verification truth if obtainable | IMD Data Supply Portal | Some series open, others enrolment/charges — verify before use |
 | NASA IMERG (GPM) | Satellite rain verification, 0.1 deg half-hourly | https://registry.opendata.aws/nasa-gpm3imergde/ | CC BY 4.0, attribute NASA/JAXA GPM |

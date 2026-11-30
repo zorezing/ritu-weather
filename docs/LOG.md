@@ -179,3 +179,29 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   PM2.5 for the mapped stations through OpenAQ. CPCB data appears in
   OpenAQ under provider "CPCB".
 
+## 2026-12-01 — OpenAQ v3 fallback: no 2024 CPCB data (local agent)
+
+- Set the OpenAQ key (user env var, not in git) and looked up the
+  7 mapped CAAQMS stations on OpenAQ v3. All are present (provider
+  "CPCB").
+- **OpenAQ has a gap in CPCB data that covers all of 2024.** Each
+  station has an older sensor that ends in Aug–Oct 2022 and a newer
+  sensor that starts on 2025-02-18. For the 7 mapped stations, all 19
+  PM2.5 sensors (old and new) returned 0 hourly rows for 2024. Spot
+  checks of Anand Vihar, R K Puram, ITO and Gurugram Sector-51 for
+  Jan, Jun and Dec 2024 also returned 0 rows.
+- The only NCR PM2.5 series on OpenAQ with 2024 data is **AirNow
+  "New Delhi"** (US Embassy, 28.636, 77.224; sensor 23534), ~6 km
+  from the Safdarjung point. It is measured, but it is **not CPCB**
+  and covers one point only. I did not use it, because the trainer
+  would label it "CPCB-measured".
+- **No `data/cpcb/cpcb_<point>.csv` written; `train_daily_aqi.py`
+  not re-run; no new scores.** Truth is still CAMS-interim. Gate 0
+  CPCB truth is still open.
+- Options: (a) download the CPCB CCR 2024 hourly station files by
+  hand in a browser (airquality.cpcb.gov.in → Data Repository), then
+  convert them; (b) use the US Embassy series for Safdarjung only,
+  with its own truth label (needs a trainer change by Kavi); (c) score
+  on 2025 instead, using the new CPCB sensors on OpenAQ. That moves
+  the test period away from Dec 2024 and needs a human decision.
+

@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| — | — | — |
+| local | `android/` (Figma restyle: widget + forecast notification), `docs/LOG.md` | 2026-12-01 |

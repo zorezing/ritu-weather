@@ -76,4 +76,4 @@ CAMS is interim only (never quote CAMS scores as skill).
 
 | Agent | File(s) | Since (IST) |
 |---|---|---|
-| local | `README.md`, `docs/images/` (new), `docs/LOG.md` (judge-facing README) | 2026-12-01 |
+| — | — | — |

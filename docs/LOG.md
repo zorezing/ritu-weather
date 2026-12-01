@@ -616,3 +616,15 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   includes humidity, wind direction and day-of-week; training is Jan–Sep
   (Oct–Nov is used only for early stopping).
 
+## 2026-12-01 — judge-facing README (local agent)
+
+- Rewrote `README.md` (it still described "planning / Phase 0"). It now
+  covers: the problem statement + the 3 required features with links,
+  live links (site, December replay, JSON feed, Android), how it works
+  (plain language + Mermaid flow + model table with the *actual*
+  features), results with CPCB/IMD truth (scorecard, replay, IITM
+  benchmark, GFS correction) including where we lose, a repo map,
+  how to run each part, data sources, limits and next steps.
+- Screenshots in `docs/images/` (website live page 03:03 IST, December
+  replay, Android app). All 44 README links/images checked to exist.
+

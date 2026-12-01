@@ -45,54 +45,54 @@ import com.ritu.air.data.aqiBarBitmap
 import com.ritu.air.data.choosePoint
 import com.ritu.air.data.formatDataUntil
 
-private val CARD = Color(0xFF1B1D21)
+// Figma "AQI · Expanded" palette
 private val TEXT = Color(0xFFF2F2F2)
-private val TEXT_2 = Color(0xFFA8ABB2)
-private val GREY = Color(0xFF8A8D93)
+private val TEXT_2 = Color(0xFF9A9CA3)
+private val GREY = Color(0xFF7D8088)
+private val NEUTRAL_ICON = Color(0xFF9A9CA3)
 
 private fun cp(c: Color) = ColorProvider(c)
 private fun cp(argb: Long) = ColorProvider(Color(argb))
 
-/** Everything a widget layout needs, computed once per update. */
+/** Everything a widget (or the notification) shows, computed once per update. */
 data class WidgetModel(
-    val title: String,                 // point name or a status message
-    val aqi: Int?,                     // null -> "No data"
+    val title: String,          // area name or a status message
+    val aqi: Int?,              // tomorrow (next 24 h); null -> "No data"
     val category: AqiCategory?,
-    val nowLine: String?,
+    val nowAqi: Int?,
     val advice: String,
-    val footer: String,
+    val until: String?,         // "Data until 7:00 PM, 30 Nov" (prefixed "Sample · " for bundled data)
     val bar: Bitmap?,
+    val alert: Boolean = false,
+    val key: String = "",       // changes when the shown forecast changes
 )
 
 suspend fun buildWidgetModel(context: Context): WidgetModel {
     return when (val state = ForecastRepository.load(context)) {
         is FeedState.UnsupportedVersion -> WidgetModel(
-            "Update the app", null, null, null,
-            "The forecast feed has changed. Please update Ritu Air.", "", null)
+            "Update the app", null, null, null, "The forecast feed has changed. Please update Ritu Air.", null, null)
         FeedState.Unavailable -> WidgetModel(
-            "Air quality", null, null, null, "No forecast available yet.", "", null)
+            "Air quality", null, null, null, "No forecast available yet.", null, null)
         is FeedState.Ready -> {
             val p = choosePoint(state.feed, ForecastRepository.selectedPointId(context))
-            if (p == null) {
-                WidgetModel("Air quality", null, null, null, "No forecast available yet.", "", null)
+                ?: return WidgetModel("Air quality", null, null, null, "No forecast available yet.", null, null)
+            val untilTime = formatDataUntil(p.dataUntil)
+            val sample = if (state.source == Source.SAMPLE) "Sample · " else ""
+            val until = untilTime?.let { "${sample}Data until $it" } ?: sample.removeSuffix(" · ").ifEmpty { null }
+            val key = "${state.feed.issued}|${p.id}"
+            if (!p.hasForecast) {
+                WidgetModel(p.name, null, null, p.todayAqi, "No recent station data. No forecast shown.", until,
+                    aqiBarBitmap(null), key = key)
             } else {
-                val until = formatDataUntil(p.dataUntil)
-                val sample = if (state.source == Source.SAMPLE) "Sample data · " else ""
-                val footer = if (until != null) "${sample}Station data until $until" else sample.trimEnd(' ', '·')
-                if (!p.hasForecast) {
-                    WidgetModel(p.name, null, null, null,
-                        "No recent station data. No forecast shown.", footer, aqiBarBitmap(null))
-                } else {
-                    val cat = AqiCategory.fromLabel(p.tomorrowCategory) ?: AqiCategory.fromAqi(p.tomorrowAqi!!)
-                    val now = if (p.todayAqi != null) "Now ${p.todayAqi} · ${p.todayCategory ?: ""}".trimEnd(' ', '·') else "Now: no data"
-                    WidgetModel(p.name, p.tomorrowAqi, cat, now, adviceLine(p), footer, aqiBarBitmap(p.tomorrowAqi))
-                }
+                val cat = AqiCategory.fromLabel(p.tomorrowCategory) ?: AqiCategory.fromAqi(p.tomorrowAqi!!)
+                WidgetModel(p.name, p.tomorrowAqi, cat, p.todayAqi, adviceLine(p), until,
+                    aqiBarBitmap(p.tomorrowAqi), alert = p.alert != null, key = key)
             }
         }
     }
 }
 
-/** 4x2: full card. */
+/** 4x2: Figma "Expanded" card. */
 class AqiWidgetFull : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val m = buildWidgetModel(context)
@@ -100,15 +100,15 @@ class AqiWidgetFull : GlanceAppWidget() {
     }
 }
 
-/** 2x1: compact (name, AQI, category). */
+/** 2x1: Figma "before click" pill. */
 class AqiWidgetCompact : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val m = buildWidgetModel(context)
-        provideContent { CompactCard(m) }
+        provideContent { PillCard(m) }
     }
 }
 
-/** Redraw every widget instance of both sizes (after a refresh or a new point choice). */
+/** Redraw every widget instance of both sizes (after a refresh or a new area choice). */
 suspend fun updateAllWidgets(context: Context) {
     try {
         AqiWidgetFull().updateAll(context)
@@ -121,85 +121,96 @@ suspend fun updateAllWidgets(context: Context) {
 }
 
 @Composable
-private fun CardFrame(content: @Composable () -> Unit) {
+private fun CategoryPill(cat: AqiCategory) {
+    // Tinted pill: category colour at low opacity behind category-coloured text (Figma).
+    Box(
+        modifier = GlanceModifier
+            .background(ImageProvider(R.drawable.pill_bg), colorFilter = ColorFilter.tint(cp(cat.pillBgArgb)))
+            .padding(horizontal = 14.dp, vertical = 5.dp),
+    ) {
+        Text(cat.label, maxLines = 1, style = TextStyle(color = cp(cat.onDarkArgb), fontSize = 13.sp, fontWeight = FontWeight.Bold))
+    }
+}
+
+@Composable
+private fun FullCard(m: WidgetModel) {
+    val accent = m.category?.let { Color(it.onDarkArgb) } ?: NEUTRAL_ICON
     Box(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(ImageProvider(R.drawable.widget_bg))
-            .cornerRadius(20.dp)
+            .cornerRadius(22.dp)
             .clickable(actionStartActivity<MainActivity>())
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-    ) { content() }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Column(modifier = GlanceModifier.fillMaxSize()) {
+            // header: wind icon + "Air quality" / area name
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
+                Image(ImageProvider(R.drawable.ic_wind), contentDescription = null,
+                    modifier = GlanceModifier.size(20.dp), colorFilter = ColorFilter.tint(cp(accent)))
+                Spacer(GlanceModifier.width(10.dp))
+                Column {
+                    Text("Air quality", style = TextStyle(color = cp(TEXT), fontSize = 13.sp, fontWeight = FontWeight.Bold))
+                    val sub = if (m.nowAqi != null) "${m.title} · Now ${m.nowAqi}" else m.title
+                    Text(sub, maxLines = 1, style = TextStyle(color = cp(TEXT_2), fontSize = 11.sp))
+                }
+            }
+            Spacer(GlanceModifier.height(4.dp))
+            // big number + "AQI · next 24 h" + pill on the right
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
+                if (m.aqi != null && m.category != null) {
+                    Text(m.aqi.toString(), style = TextStyle(color = cp(accent), fontSize = 40.sp, fontWeight = FontWeight.Medium))
+                    Spacer(GlanceModifier.width(8.dp))
+                    Text("AQI · next 24 h", style = TextStyle(color = cp(TEXT_2), fontSize = 11.sp))
+                    Spacer(GlanceModifier.defaultWeight())
+                    CategoryPill(m.category)
+                } else {
+                    Text("No data", style = TextStyle(color = cp(GREY), fontSize = 26.sp, fontWeight = FontWeight.Bold))
+                }
+            }
+            m.bar?.let {
+                Image(ImageProvider(it),
+                    contentDescription = if (m.aqi != null) "CPCB AQI scale, marker at ${m.aqi}" else "CPCB AQI scale",
+                    contentScale = ContentScale.FillBounds,
+                    modifier = GlanceModifier.fillMaxWidth().height(12.dp))
+            }
+            Spacer(GlanceModifier.height(3.dp))
+            // range on the left, data time on the right (never "Live")
+            Row(modifier = GlanceModifier.fillMaxWidth()) {
+                Text(m.category?.rangeLabel ?: "", maxLines = 1, style = TextStyle(color = cp(TEXT_2), fontSize = 10.sp))
+                Spacer(GlanceModifier.defaultWeight())
+                Text(m.until ?: "", maxLines = 1, style = TextStyle(color = cp(accent), fontSize = 10.sp))
+            }
+            Spacer(GlanceModifier.height(5.dp))
+            Text(m.advice, maxLines = 2, style = TextStyle(color = cp(TEXT), fontSize = 12.sp))
+        }
+    }
 }
 
 @Composable
-private fun Pill(cat: AqiCategory?) {
-    if (cat == null) return
+private fun PillCard(m: WidgetModel) {
+    val accent = m.category?.let { Color(it.onDarkArgb) } ?: NEUTRAL_ICON
     Box(
         modifier = GlanceModifier
-            .background(ImageProvider(R.drawable.pill_bg), colorFilter = ColorFilter.tint(cp(cat.argb)))
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .fillMaxSize()
+            .background(ImageProvider(R.drawable.pill_card_bg))
+            .cornerRadius(999.dp)
+            .clickable(actionStartActivity<MainActivity>())
+            .padding(horizontal = 14.dp, vertical = 4.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(cat.label, style = TextStyle(color = cp(cat.onArgb), fontSize = 12.sp, fontWeight = FontWeight.Bold))
-    }
-}
-
-@Composable
-private fun FullCard(m: WidgetModel) = CardFrame {
-    Column(modifier = GlanceModifier.fillMaxSize()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
-            Image(ImageProvider(R.drawable.ic_wind), contentDescription = null,
-                modifier = GlanceModifier.size(16.dp), colorFilter = ColorFilter.tint(cp(TEXT_2)))
-            Spacer(GlanceModifier.width(6.dp))
-            Text("Air quality", style = TextStyle(color = cp(TEXT_2), fontSize = 12.sp))
-            Spacer(GlanceModifier.width(6.dp))
-            Text(m.title, maxLines = 1, style = TextStyle(color = cp(TEXT), fontSize = 13.sp, fontWeight = FontWeight.Bold))
-        }
-        Spacer(GlanceModifier.height(2.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
-            Column {
-                Text("Next 24 h", style = TextStyle(color = cp(TEXT_2), fontSize = 11.sp))
+            Image(ImageProvider(R.drawable.ic_wind), contentDescription = "Air quality, ${m.title}",
+                modifier = GlanceModifier.size(20.dp), colorFilter = ColorFilter.tint(cp(accent)))
+            Spacer(GlanceModifier.defaultWeight())
+            Column(horizontalAlignment = Alignment.End) {
                 if (m.aqi != null && m.category != null) {
-                    Text(m.aqi.toString(), style = TextStyle(color = cp(m.category.argb), fontSize = 34.sp, fontWeight = FontWeight.Bold))
+                    Text(m.aqi.toString(), style = TextStyle(color = cp(accent), fontSize = 18.sp, fontWeight = FontWeight.Bold))
+                    Text(m.category.label, maxLines = 1, style = TextStyle(color = cp(accent), fontSize = 10.sp))
                 } else {
-                    Text("No data", style = TextStyle(color = cp(GREY), fontSize = 24.sp, fontWeight = FontWeight.Bold))
+                    Text("No data", style = TextStyle(color = cp(GREY), fontSize = 13.sp, fontWeight = FontWeight.Bold))
+                    Text(m.title, maxLines = 1, style = TextStyle(color = cp(GREY), fontSize = 9.sp))
                 }
-            }
-            Spacer(GlanceModifier.width(10.dp))
-            Column {
-                Pill(m.category)
-                if (m.nowLine != null) {
-                    Spacer(GlanceModifier.height(4.dp))
-                    Text(m.nowLine, maxLines = 1, style = TextStyle(color = cp(TEXT_2), fontSize = 12.sp))
-                }
-            }
-        }
-        m.bar?.let {
-            Image(ImageProvider(it),
-                contentDescription = if (m.aqi != null) "CPCB AQI scale, marker at ${m.aqi}" else "CPCB AQI scale",
-                contentScale = ContentScale.FillBounds,
-                modifier = GlanceModifier.fillMaxWidth().height(14.dp))
-        }
-        Spacer(GlanceModifier.height(4.dp))
-        Text(m.advice, maxLines = 2, style = TextStyle(color = cp(TEXT), fontSize = 12.sp))
-        Spacer(GlanceModifier.defaultWeight())
-        if (m.footer.isNotEmpty()) {
-            Text(m.footer, maxLines = 1, style = TextStyle(color = cp(GREY), fontSize = 10.sp))
-        }
-    }
-}
-
-@Composable
-private fun CompactCard(m: WidgetModel) = CardFrame {
-    Column(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-        Text(m.title, maxLines = 1, style = TextStyle(color = cp(TEXT_2), fontSize = 11.sp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (m.aqi != null && m.category != null) {
-                Text(m.aqi.toString(), style = TextStyle(color = cp(m.category.argb), fontSize = 24.sp, fontWeight = FontWeight.Bold))
-                Spacer(GlanceModifier.width(6.dp))
-                Pill(m.category)
-            } else {
-                Text("No data", style = TextStyle(color = cp(GREY), fontSize = 16.sp, fontWeight = FontWeight.Bold))
             }
         }
     }

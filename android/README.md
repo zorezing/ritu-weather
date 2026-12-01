@@ -22,6 +22,23 @@ The app only renders the feed. It never computes forecasts.
   shown). `status: "no data"` is shown as grey "No data", never a number.
   If the feed's `version` is not 1, the app says "Update the app".
 - **Refresh:** WorkManager every hour (when online), on app open, and when a widget is added.
+- **Design (Figma "AQI · before / after click"):**
+  - 4×2 widget = the "after click" card: tinted wind icon, "Air quality" / area · Now,
+    big category-coloured number, "AQI · next 24 h", tinted pill, CPCB bar with a white
+    marker, range ("201–300 · Poor") and "Data until …", tip.
+  - 2×1 widget = the "before click" pill.
+
+  It uses CPCB's 6 categories (not the Figma's 3 levels) and never says "Live".
+- **Forecast notification (opt-in switch in the app):** collapsed = the pill,
+  expanded = the card. It only re-posts when the forecast or area changes, so a
+  dismissed card stays dismissed. It plays a sound only for a *new* Very Poor+ alert.
+- **Status-bar chip (experiment, debug builds only):**
+  `adb shell am start --activity-single-top -n com.ritu.air/.MainActivity --ez status_chip true|false`
+  posts or removes an ongoing notification that requests Android 16 "Live Updates"
+  promotion (`setRequestPromotedOngoing`, chip text "AQI 231"). Tested on a realme
+  RMX3750 (Android 15, 2026-12-01): **not promoted**. The record shows only
+  ONGOING_EVENT, the wind icon appears top-left, and the centre capsule stays
+  system-owned (realme Fluid Cloud). It should work on Android 16+.
 
 ## Build
 

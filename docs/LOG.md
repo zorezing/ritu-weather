@@ -564,3 +564,29 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   has 4.7 GB free and the AVD needs 12 GB. The widget layout has not
   been seen on a screen yet.
 
+## 2026-12-01 — Android: Figma restyle, forecast notification, status-bar test (local agent)
+
+- **Installed on the user's phone** (realme RMX3750, Android 15) via
+  `adb install -r`: the app runs, fetches the live feed, and shows no crashes.
+  A 4×2 widget was placed; screenshot checked.
+- **Figma design applied** (user's "before click" / "after click" frames),
+  using CPCB's 6 categories instead of the Figma's 3 levels, and "Data until …"
+  instead of "Live" (user decision):
+  - 4×2 widget = expanded card.
+  - 2×1 widget = pill.
+  - New opt-in **forecast notification**: collapsed = pill, expanded = card. It
+    re-posts only when the forecast/area changes; sound only for a new
+    Very Poor+ alert.
+  - Category pill uses a pre-blended opaque colour (the translucent tint
+    rendered pale on the realme launcher).
+- **Status-bar centre pill:** apps can't draw there on Android 15.
+  We tested the legitimate route once: an ongoing notification with
+  `setRequestPromotedOngoing(true)` + `setShortCriticalText("AQI 231")`.
+  Result on the phone: no promotion (record flags = ONGOING_EVENT only).
+  The wind icon appears top-left; the centre capsule stays realme's
+  (Fluid Cloud, which logs suggest is gated by realme's "Seedling" SDK).
+  The test notification was removed. The code is kept behind a debug-only
+  intent for Android 16+. Not done: an accessibility-overlay
+  "fake island" (powerful permission, Play policy risk, can cover system
+  pills and privacy dots).
+

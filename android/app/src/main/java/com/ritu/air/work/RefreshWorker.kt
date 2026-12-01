@@ -11,6 +11,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.ritu.air.data.ForecastRepository
+import com.ritu.air.notify.AqiNotifier
 import com.ritu.air.widget.updateAllWidgets
 import java.util.concurrent.TimeUnit
 
@@ -19,6 +20,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
     override suspend fun doWork(): Result {
         ForecastRepository.refresh(applicationContext)
         updateAllWidgets(applicationContext)
+        AqiNotifier.update(applicationContext)
         return Result.success()
     }
 }

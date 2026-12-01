@@ -1,7 +1,13 @@
 package com.ritu.air
 
+import android.Manifest
 import android.content.Intent
 import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
+import androidx.compose.material3.Switch
+import com.ritu.air.notify.AqiNotifier
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -72,7 +78,22 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Refresh.schedule(this)
+        handleDebugIntent(intent)
         setContent { RituTheme { MainScreen() } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleDebugIntent(intent)
+    }
+
+    /** Debug builds only: `adb shell am start -n com.ritu.air/.MainActivity --ez status_chip true|false`. */
+    private fun handleDebugIntent(intent: Intent?) {
+        if (!BuildConfig.DEBUG || intent?.hasExtra("status_chip") != true) return
+        val on = intent.getBooleanExtra("status_chip", false)
+        lifecycleScope.launch {
+            if (on) AqiNotifier.postStatusChip(this@MainActivity) else AqiNotifier.cancelStatusChip(this@MainActivity)
+        }
     }
 }
 
@@ -98,18 +119,35 @@ private fun MainScreen() {
     var selected by remember { mutableStateOf<String?>(null) }
     var refreshing by remember { mutableStateOf(false) }
 
+    var notifOn by remember { mutableStateOf(false) }
+
     suspend fun refresh(showResult: Boolean) {
         refreshing = true
         val fresh = ForecastRepository.refresh(ctx)
         state = ForecastRepository.load(ctx, freshFromNetwork = fresh)
         refreshing = false
         updateAllWidgets(ctx)
+        AqiNotifier.update(ctx)
         if (showResult && !fresh) snackbar.showSnackbar("Offline. Showing the last saved forecast.")
+    }
+
+    suspend fun setNotif(on: Boolean) {
+        ForecastRepository.setNotificationsEnabled(ctx, on)
+        notifOn = on
+        if (on) AqiNotifier.update(ctx, force = true) else AqiNotifier.cancel(ctx)
+    }
+
+    val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        scope.launch {
+            if (granted) setNotif(true)
+            else snackbar.showSnackbar("Notifications are blocked. Allow them in Settings to see the forecast card.")
+        }
     }
 
     LaunchedEffect(Unit) {
         state = ForecastRepository.load(ctx)          // instant: cache or bundled sample
         selected = ForecastRepository.selectedPointId(ctx)
+        notifOn = ForecastRepository.notificationsEnabled(ctx) && AqiNotifier.canPost(ctx)
         refresh(showResult = true)                    // then the network
     }
 
@@ -139,6 +177,16 @@ private fun MainScreen() {
                 val widgetPoint = choosePoint(s.feed, selected)?.id
                 LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.padding(pad)) {
                     item { SourceLine(s) }
+                    item {
+                        NotificationToggle(on = notifOn) { want ->
+                            scope.launch {
+                                if (!want) setNotif(false)
+                                else if (AqiNotifier.canPost(ctx)) setNotif(true)
+                                else if (Build.VERSION.SDK_INT >= 33) askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+                        }
+                        HorizontalDivider()
+                    }
                     items(s.feed.points, key = { it.id }) { p ->
                         PointRow(
                             p = p,
@@ -148,6 +196,7 @@ private fun MainScreen() {
                                     ForecastRepository.setSelectedPoint(ctx, p.id)
                                     selected = p.id
                                     updateAllWidgets(ctx)
+                                    AqiNotifier.update(ctx, force = true)
                                     snackbar.showSnackbar("Widget now shows ${p.name}")
                                 }
                             },
@@ -159,6 +208,21 @@ private fun MainScreen() {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun NotificationToggle(on: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("Forecast in notifications", fontWeight = FontWeight.SemiBold)
+            Text("Card for your widget area. Sound only for new Very Poor+ alerts.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = on, onCheckedChange = onChange)
     }
 }
 

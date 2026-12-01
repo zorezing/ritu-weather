@@ -605,3 +605,14 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   headers. Scores/training still use the 18 h rule; this only affects
   which live stations are shown.
 
+## 2026-12-01 — presentation material committed (local agent)
+
+- Added `docs/PRESENTATION_BRIEF.md` (slide brief) and
+  `outputs/presentation/slides/01–04_*.png`: replay, 7-area scorecard,
+  vs IITM, GFS correction. Slide numbers match the logged results
+  (CPCB/IMD truth, Dec 2024). The Android app was already pushed.
+- Brief needs fixing before use (§4–5): the ECMWF features are the
+  forecast for *today* (day D), not tomorrow; the input list wrongly
+  includes humidity, wind direction and day-of-week; training is Jan–Sep
+  (Oct–Nov is used only for early stopping).
+

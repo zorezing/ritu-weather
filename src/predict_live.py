@@ -166,7 +166,12 @@ def weather_features(lat: float, lon: float, t_end: pd.Timestamp) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=str(ROOT / "web" / "api" / "forecast.json"))
+    ap.add_argument("--min-hours", type=int, default=18,
+                    help="valid hours needed per 24 h block (CPCB rule: 18). Lower values are "
+                         "disclosed in truth_note; use only to bridge feed gaps.")
     args = ap.parse_args()
+    global MIN_HOURS
+    MIN_HOURS = max(1, min(24, args.min_hours))
     key = os.environ.get("OPENAQ_API_KEY")
     if not key:
         raise SystemExit("OPENAQ_API_KEY is not set.")
@@ -254,7 +259,10 @@ def main() -> None:
         "truth_note": ("Experimental. Today = CPCB measured PM2.5, last 24 h (via OpenAQ). "
                        "Tomorrow = model forecast of the next 24 h mean PM2.5, PM2.5 sub-index only "
                        "(official city AQI also uses PM10 and many stations). Only modestly better than "
-                       "'tomorrow = today' in a Dec 2024 test. Not a health service."),
+                       "'tomorrow = today' in a Dec 2024 test. Not a health service."
+                       + ("" if MIN_HOURS >= 18 else
+                          f" This run accepted {MIN_HOURS} of 24 valid hours per day "
+                          "(CPCB rule: 18) to bridge a data-feed gap.")),
         "points": out_points,
     }
     outp = Path(args.out)

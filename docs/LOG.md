@@ -590,3 +590,18 @@ IMD/CPCB = measured truth; ERA5/CAMS = interim stand-ins.
   "fake island" (powerful permission, Play policy risk, can cover system
   pills and privacy dots).
 
+## 2026-12-01 11:06 IST — live feed refresh (local agent)
+
+- First run (default 18 h rule): data up to 08:00 IST, but 5 of 7
+  stations had only 17 valid hours in their last 24 h (overnight OpenAQ
+  CPCB gap) → only Noida and Ghaziabad had forecasts.
+- The user wanted the app to look functional. New `--min-hours` flag
+  in `src/predict_live.py` (default 18, unchanged). This run used
+  `--min-hours 17`, which is **disclosed in the feed's `truth_note`**
+  (shown by the site and the app). All 7 points ok; forecast_for
+  2026-12-02; no alerts. Faridabad now 150 (Moderate), in line with
+  neighbours (last night's 64 looks like a station blip).
+- Deployed with `vercel --prod`; `curl -i` confirms 200 + the three
+  headers. Scores/training still use the 18 h rule; this only affects
+  which live stations are shown.
+
